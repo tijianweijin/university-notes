@@ -122,30 +122,30 @@
 
 \section{随机变量$X$}
 
-随机变量是定义在样本空间上的函数$X(\omega),\, \omega \in \varOmega$，将事件映射为实数。
+随机变量是定义在样本空间上的函数$X(\omega),\, \omega \in \varOmega$，将样本点映射为实数。
 
 随机变量包括离散型随机变量、连续型随机变量等。
 
-\subsection{概率分布函数$F(x)$}
+\subsection{随机变量的分布}
 
-\begin{enumerate}
-  \item 啊啊
+\subsubsection{概率分布函数$F(x)$}
 
 \begin{center}
   \begin{tabularx}{0.92\textwidth}{>{\bfseries}p{2.3cm}X X}
     \toprule
     概念 & 一元随机变量$X$ & 多元随机变量$\vect X$ \\
     \midrule
-    概率分布函数 & $F(x)$ & $F(\vect x)$ \\
-    单调性 & 非严格单调增加 & 对$x,\, y$分别非严格单调增加 \\
+    符号 & $F(x)$ & $F(\vect x)$ \\
+    单调性 & 单调不减 & 对$x,\, y$分别单调不减 \\
+    正则性 & $F(-\infty)=0,\,F(+\infty)=1$ & $F(-\infty,\cdots,-\infty)=0,\,F(+\infty,\cdots,+\infty)=1$ \\
+    右连续 & $\displaystyle \lim_{x\to x_0^+} F(x)=F(x_0)$ & 对每一个分量，$F(\vect x)$存在右极限，且等于$F(\vect x_0)$ \\
     有界性 & $F(x) \in \left[ 0,\, 1 \right]$ & $F(\vect x) \in \left[ 0,\, 1 \right]$ \\
     非负性 & 可由单调性给出 & $\Delta_{a_n}^{b_n} \cdots \Delta_{a_1}^{b_1}F(\vect x) \geq 0$ \\
-    正则性 & $F(-\infty)=0,\,F(+\infty)=1$ & $F(-\infty,\cdots,-\infty)=0,\,F(+\infty,\cdots,+\infty)=1$ \\
     \bottomrule
   \end{tabularx}
 \end{center}
 
-此外，概率分布函数是右连续的。
+此外，一维概率分布函数是右连续的，即$\displaystyle \lim_{x\to x_0^+} F(x)=F(x_0)$。
 
 \begin{methodbox}[【注意】]
 二元随机变量的联合分布函数$F(x,y)$还满足
@@ -162,9 +162,9 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
 \]
 \end{methodbox}
 
-  \item 分布律
+\subsubsection{分布律}
 
-  \item 概率密度函数$f(x)$
+\subsubsection{概率密度函数$f(x)$}
 
 \begin{center}
   \begin{tabularx}{0.92\textwidth}{>{\bfseries}p{2.3cm}X X}
@@ -201,7 +201,7 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
     \end{enumerate}
   \end{methodbox}
 
-  \item 联合分布与边缘分布
+  \subsubsection{联合分布与边缘分布}
   
   \[
   F_X(x) = F(x,\, \infty) = \int_{-\infty}^{+\infty} \dd x \int_{-\infty}^{x} f(x, y) \dd y
@@ -211,15 +211,16 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
   f_X(x) = \int_{-\infty}^{+\infty} f(x,y)\dd y
   \]
 
+  \subsubsection{条件分布}
   考虑到概率密度函数常常有大部分值为0，计算时通常不从负无穷积分到正无穷，
   而是先画图求出积分域上下界，随后求积分。
 
-  \item 条件分布
+  
 
   \[
   f_{X|Y}(x|y) = \frac{f_{X,Y}(x,y)}{f_Y(y)}
   \]
-\end{enumerate}
+
 
 \subsubsection{随机变量函数}
   一般随机变量函数
