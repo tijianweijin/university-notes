@@ -84,6 +84,7 @@
 }
 
 \newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
 \newcommand{\vect}[1]{\bm{#1}}
 \newcommand{\dif}{\mathop{}\!\mathrm{d}}
 \newcommand{\s}{def}
@@ -1048,6 +1049,27 @@ $ \\
 
 \subsection{振动}
 
+\subsubsection{振动的描述}
+
+\begin{enumerate}
+  \item 振动函数
+  \[
+  y(t)=A\cos\left(\omega t + \varphi_0 \right)
+  \]
+
+
+  \item 振动方程
+  \[
+  \frac{\partial^2 x}{\partial t^2} + \omega^2 x=0
+  \]
+
+  \item 旋转矢量法
+  \[
+  x = A \operatorname{Re}\left\{\ee^{\ii(\omega t + \varphi_0)}\right\}
+  \]
+
+\end{enumerate}
+
 \subsection{波动}
 
 \subsubsection{波的描述}
@@ -1061,16 +1083,57 @@ $ \\
 
   \item 波动方程
   \[
-  \nabla^2\xi+\frac{1}{u^2}\frac{\partial^2\xi}{\partial t^2}=0
+  \frac{\partial^2\xi}{\partial t^2}=u^2 \nabla^2\xi
   \]
 
-  \item 旋转矢量法
-  
-  \[
-  x=\Re\ee^{\ii(\omega t-kx)}
-  \]
 \end{enumerate}
 
+\begin{enumerate}
+  \item 能流与能流密度
+
+  \[
+  I=\frac{\dif W}{\dif t}
+  \]
+
+  \item 波能量密度
+
+  \[
+  w=\frac{1}{2}\rho\omega^2A^2
+  \]
+
+\end{enumerate}
+
+\section{波动光学}
+
+\subsection{光的波动描述}
+
+\begin{enumerate}
+  \item 能流密度$w=\dfrac{S}{c}$
+  
+  \item 电场强度振幅$E_\mathrm{m}=\sqrt{\dfrac{2S}{\varepsilon_0c}}$
+  
+  \item 磁感应强度振幅$B_\mathrm{m}=\dfrac{E_\mathrm{m}}{c}=\dfrac{1}{c}\sqrt{\dfrac{2S}{\mu_0c}}$ 
+\end{enumerate}
+
+\subsection{干涉}
+
+\subsubsection{分波阵面干涉}
+
+\subsubsection{分波阵面干涉实验}
+
+\begin{enumerate}
+  \item Young干涉实验
+  \item Lloyd干涉实验
+  \item Fresnel双镜干涉实验
+\end{enumerate}
+
+\subsubsection{薄膜干涉——分振幅干涉}
+
+\noindent\textbf{等厚干涉}
+
+\noindent\textbf{等倾干涉}
+
+\subsection{衍射}
 
 \section{热学}
 
