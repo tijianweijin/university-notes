@@ -766,7 +766,7 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
   \item 
 \end{enumerate}
 
-\textbf{离散Fourier变换应用}
+\textbf{离散\headingfont{Fourier}变换应用}
 
 \begin{enumerate}
   \item 频谱分析
@@ -775,6 +775,44 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
 \end{enumerate}
 
 \subsubsection{快速Fourier变换（Fast Fourier Transform）}
+
+\begin{enumerate}
+  \item $W_N$性质
+  
+  周期性：$W_N^{nk} = W_N^{(n+N)k} = W_N^{n(k+N)} $
+
+  对称性：$W_N^{nk} = W_N^{(N-n)k} = W_N^{n(N-k)}$
+
+  可约性：$W_N^{nk} = W_{mN}^{mnk}$
+
+  特殊点：$W_N^0 = 1$，$W_N^{N/2} = -1$
+
+  \item $\vect{W}_N$性质
+  
+  实对称矩阵：$\vect{W}_N^\mathsf{T} = \vect{W}_N$
+
+  \item 基2时间抽选法
+  
+  要求$N=2^r,\,r \in \ZZ$
+
+  \textbf{第一步}：奇偶分别作$\dfrac{N}{2}$点DFT变换。
+
+  记偶数项为$X_1[k]$，奇数项为$X_2[k]$。
+
+  \textbf{第二步}：合并结果。
+  \[
+  \left\{\begin{aligned}
+  X[k] &= X_1[k] + W_N^k X_2[k], \quad k=0,1,\cdots,\frac{N}{2}-1\\
+  X\left[k+\frac{N}{2}\right] &= X_1[k] - W_N^k X_2[k], \quad k=0,1,\cdots,\frac{N}{2}-1
+  \end{aligned}\right.
+  \]
+  
+  结果是将$N$点DFT变换为两个$\dfrac{N}{2}$点DFT变换和一级蝶形复合。
+
+  蝶形图
+
+  \item 基2频率抽选法
+\end{enumerate}
 
 乘法次数$\dfrac{N}{2}\log_2 N$
 
