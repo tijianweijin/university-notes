@@ -41,6 +41,38 @@
   }
 }
 
+\definecolor{upperline}{HTML}{20558B}
+\definecolor{lowerline}{HTML}{4C91B8}
+\definecolor{ink}{HTML}{172738}
+
+\tikzset{
+  wire/.style={line width=.65pt},
+  signal/.style={wire,-{Stealth[length=3.3pt,width=3pt]},shorten >=1pt},
+  sample/.style={circle,fill=ink,inner sep=0pt,minimum size=3.3pt},
+  weight/.style={above=1pt,inner sep=1pt,text=lowerline,font=\small}
+}
+
+% 参数依次为左横坐标、右横坐标、上路行号、下路行号、W_8 的指数。
+% 行号从 0 开始，由上往下递增。
+\newcommand{\butterfly}[5]{%
+  \pgfmathsetmacro{\splitx}{#1+1.02}%
+  \draw[wire,upperline] (#1,-#3) -- (\splitx,-#3);
+  \draw[wire,lowerline] (#1,-#4) --
+    node[weight,midway] {$W_8^{#5}$} (\splitx,-#4);
+
+  % 上路送往两个输出，下路乘权后送往上输出。
+  \draw[signal,upperline] (\splitx,-#3) -- (#2,-#3);
+  \draw[signal,upperline] (\splitx,-#3) -- (#2,-#4);
+  \draw[signal,lowerline] (\splitx,-#4) -- (#2,-#3);
+
+  % 下输出减去已乘权的下路信号。
+  \draw[signal,lowerline,dash pattern=on 2.4pt off 1.5pt]
+    (\splitx,-#4) -- (#2,-#4);
+
+  \fill[upperline] (\splitx,-#3) circle[radius=1.2pt];
+  \fill[lowerline] (\splitx,-#4) circle[radius=1.2pt];
+}
+
 \DeclareTextFontCommand{\textbf}{\heiti\color{main}}
 
 \definecolor{main}{HTML}{4C7FB3}
@@ -386,7 +418,7 @@
 
 \subsection{连续频域分析}
 
-\subsubsection{离散时间Fourier变换，DTFT}
+\subsubsection{离散时间Fourier变换（Discrete Time Fourier Transform，DTFT）}
 
 \[
 X(e^{\jj\omega}) = \FF \left\{ x[n] \right\} = \sum_{n=-\infty}^{\infty} x[n] e^{-\jj\omega n}
@@ -658,9 +690,19 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
     0, \quad &r \neq m
   \end{aligned}\right.
   \]
+
+  \item 旋转因子$W_N$性质
+  
+  周期性：$W_N^{nk} = W_N^{(n+N)k} = W_N^{n(k+N)} $
+
+  对称性：$W_N^{nk} = W_N^{(N-n)k} = W_N^{n(N-k)}$
+
+  可约性：$W_N^{nk} = W_{mN}^{mnk}$
+
+  特殊点：$W_N^0 = 1$，$W_N^{N/2} = -1$
 \end{enumerate}
 
-\subsubsection{离散Fourier级数（Discrete Fourier Series）}
+\subsubsection{离散Fourier级数（Discrete Fourier Series，DFS）}
 
 离散Fourier级数的变换对象是时域周期信号。
 
@@ -726,6 +768,8 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
   \end{bmatrix}
   \]
 
+  $\vect W_N$为实对称矩阵, 即$\vect W_N^\mathsf{T} = \vect W_N$。
+
   \item 性质
   \begin{center}
   \begin{table}[H]
@@ -745,7 +789,7 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
   \end{center}
 \end{enumerate}
 
-\subsubsection{离散Fourier变换（Discrete Fourier Transform）}
+\subsubsection{离散Fourier变换（Discrete Fourier Transform，DFT）}
 
 离散Fourier变换的变换对象是时限信号。这是离散Fourier级数和离散Fourier变换的主要区别。
 
@@ -774,23 +818,9 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
   \item 栅栏效应
 \end{enumerate}
 
-\subsubsection{快速Fourier变换（Fast Fourier Transform）}
+\subsubsection{快速Fourier变换（Fast Fourier Transform，FFT）}
 
 \begin{enumerate}
-  \item $W_N$性质
-  
-  周期性：$W_N^{nk} = W_N^{(n+N)k} = W_N^{n(k+N)} $
-
-  对称性：$W_N^{nk} = W_N^{(N-n)k} = W_N^{n(N-k)}$
-
-  可约性：$W_N^{nk} = W_{mN}^{mnk}$
-
-  特殊点：$W_N^0 = 1$，$W_N^{N/2} = -1$
-
-  \item $\vect{W}_N$性质
-  
-  实对称矩阵：$\vect{W}_N^\mathsf{T} = \vect{W}_N$
-
   \item 基2时间抽选法
   
   要求$N=2^r,\,r \in \ZZ$
@@ -799,7 +829,7 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
 
   记偶数项为$X_1[k]$，奇数项为$X_2[k]$。
 
-  \textbf{第二步}：合并结果。
+  \textbf{第二步}：蝶形复合。
   \[
   \left\{\begin{aligned}
   X[k] &= X_1[k] + W_N^k X_2[k], \quad k=0,1,\cdots,\frac{N}{2}-1\\
@@ -807,14 +837,69 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
   \end{aligned}\right.
   \]
   
-  结果是将$N$点DFT变换为两个$\dfrac{N}{2}$点DFT变换和一级蝶形复合。
+  \indent 一次抽选法结果是将$N$点DFT为两个$\dfrac{N}{2}$点DFT和一级蝶形复合。
 
-  蝶形图
+  \indent 分别对两个$\dfrac{N}{2}$点DFT进行抽选，得到四个$\dfrac{N}{4}$点DFT和两级蝶形复合，可以如此迭代下去。
+  
+  蝶形复合的次数与$N$的幂次有关。若$N=2^r$，则蝶形复合的次数为$r=\log_2 N$，
+  每级蝶形复合需要$\dfrac{N}{2}$次蝶形运算。
+
+  \indent 其乘法次数为$m_\mathrm{F} = \dfrac{N}{2}\log_2 N$，
+  加法次数为$a_\mathrm{F} = N\log_2 N$。
+
+  \centering\textbf{蝶形图}
+
+  \begin{tikzpicture}[x=1cm,y=.80cm,text=ink]
+  \node[font=\bfseries\large] at (5.4,1.55)
+    {8 点基 2 时间抽选 FFT 信号流图};
+
+  \node[font=\small,align=center] at (-.10,.69) {输入\\[-1pt]位倒序};
+  \node[font=\small,align=center] at (10.9,.69) {输出\\[-1pt]自然序};
+  \foreach \x/\stage/\size in {1.8/1/2,5.4/2/4,9/3/8}{
+    \node[font=\small] at (\x,.69) {第 \stage 级（\size 点组）};
+  }
+
+  % 行号 / 对应的输入样本下标
+  \foreach \row/\index in {0/0,1/4,2/2,3/6,4/1,5/5,6/3,7/7}{
+    \node[left=4pt]  at (0,-\row)    {$x[\index]$};
+    \node[right=4pt] at (10.8,-\row) {$X[\row]$};
+  }
+
+  % 第一级：组长 2，配对间隔 1
+  \foreach \a/\b in {0/1,2/3,4/5,6/7}{
+    \butterfly{0}{3.6}{\a}{\b}{0}
+  }
+
+  % 第二级：组长 4，配对间隔 2
+  \foreach \a/\b/\k in {0/2/0,1/3/2,4/6/0,5/7/2}{
+    \butterfly{3.6}{7.2}{\a}{\b}{\k}
+  }
+
+  % 第三级：组长 8，配对间隔 4
+  \foreach \a/\b/\k in {0/4/0,1/5/1,2/6/2,3/7/3}{
+    \butterfly{7.2}{10.8}{\a}{\b}{\k}
+  }
+
+  \foreach \x in {0,3.6,7.2,10.8}{
+    \foreach \row in {0,...,7}{
+      \node[sample] at (\x,-\row) {};
+    }
+  }
+
+  \node[font=\small] at (5.4,-7.64) {
+    \textcolor{upperline}{上路 \(u\)}，%
+    \textcolor{lowerline}{下路 \(v\) 先乘 \(W_8^k\)}，%
+    虚线支路取负，交叉处无圆点即不相连
+  };
+  \node[font=\small] at (5.4,-8.22) {
+    上输出 \(u+W_8^k v\)，\quad
+    下输出 \(u-W_8^k v\)，\quad
+    \(W_8=e^{-2\pi\mathrm{i}/8}\)
+  };
+\end{tikzpicture}
 
   \item 基2频率抽选法
 \end{enumerate}
-
-乘法次数$\dfrac{N}{2}\log_2 N$
 
 \section{系统分析}
 

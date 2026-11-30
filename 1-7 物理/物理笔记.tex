@@ -8,6 +8,7 @@
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
 \usepackage{tikz}
+\usepackage{siunitx}
 
 \usetikzlibrary{
   positioning,
@@ -468,6 +469,93 @@
   \Omega=\frac{mgb}{J\omega},
 \]
 其中 \(b\) 为质心到转动点的距离，\(\omega\) 为转动角速度大小。
+
+\section{狭义相对论力学基础}
+
+\subsection{两个基本假设}
+
+\begin{enumerate}
+  \item 相对性原理：物理定律在所有惯性系中都具有相同的形式。
+  \item 光速不变原理：在所有惯性系中，光在真空中的传播速率具有相同的值 \(c\)。
+\end{enumerate}
+
+\subsection{Lorentz 变换}
+
+记
+\[
+  \gamma=\frac{1}{\sqrt{1-\left(\dfrac uc\right)^2}},
+\]
+有
+\[
+  x'=\gamma(x-ut),
+  \qquad
+  t'=\gamma\left(t-\frac{u}{c^2}x\right).
+\]
+
+注：此处的 \(t\) 不是时间间隔而是时刻。
+
+\subsection{狭义相对论时空观}
+
+\begin{enumerate}
+  \item 同时性的相对性
+
+  若两个事件在某一惯性系中为同时异地事件，则在其他惯性系中必定不是同时发生的，这就是同时性的相对性；在一个惯性系中同时同地发生的事件，即在其它惯性系也必同时同地发生，因此同时性的相对性只是对两个同时事件发生在不同地点而言，当两个同时事件发生于同一地点时，同时性是绝对的。
+  \[
+    t_2'-t_1'=\frac{\dfrac{u}{c^2}(x_2-x_1)}{\gamma}.
+  \]
+
+  \item 时间延缓效应（钟慢效应）
+  \[
+    \tau'=\gamma\tau.
+  \]
+  注：要求所测位置相同，即 \(x_1'=x_2'\)。
+
+  \item 长度收缩效应（尺缩效应）
+  \[
+    L'=\frac L\gamma.
+  \]
+  注：要求所测物体相对惯性系静止，即 \(t_1=t_2\)。
+\end{enumerate}
+
+\subsection{狭义相对论动力学}
+
+\begin{enumerate}
+  \item 三维坐标速度变换
+  \[
+    v_x'=\frac{v_x-u}{1-uv_x/c^2},
+    \qquad
+    v_y'=\frac{v_y}{\gamma(1-uv_x/c^2)},
+    \qquad
+    v_z'=\frac{v_z}{\gamma(1-uv_x/c^2)}.
+  \]
+
+  \item 相对论质量
+  \[
+    m'=\gamma m.
+  \]
+
+  \item 相对论动量
+  \[
+    \vect p'=\gamma\vect p=\gamma m\vect v.
+  \]
+
+  \item 相对论能量与相对论动能
+  \[
+    E=mc^2,
+    \qquad
+    E_{\mathrm k}=mc^2-m_0c^2.
+  \]
+
+  \item 相对论牛顿第二定律
+  \[
+    \vect F=\frac{\dif}{\dif t}(\gamma m\vect v).
+  \]
+
+  \item 相对论能量动量关系
+  \[
+    E^2=E_0^2+(pc)^2.
+  \]
+\end{enumerate}
 
 \section{电磁学}
 
@@ -1105,17 +1193,106 @@ $ \\
 
 \section{波动光学}
 
-\subsection{光的波动描述}
+\subsection{光的描述}
+
+\subsubsection{光程$\mathcal{L}$}
+
+光程是折合量，将光在介质中传播的距离折合为光在真空中传播的距离，计算公式为
+\[
+\mathcal{L} = nl
+\]
+
+定义光程差$\delta=\Delta\mathcal{L}$，
+由此可便宜计算相位差$\Delta\varphi=\dfrac{2\uppi}{\lambda}\delta$
+
+\subsubsection{波动描述}
+
+光是电磁波。对于理想平面电磁波，有
 
 \begin{enumerate}
-  \item 能流密度$w=\dfrac{S}{c}$
+  \item 电场强度$\vect E(\vect r, t)= \vect E_0 \cos (\omega t + \vect k \cdot \vect r + \varphi)$，
+  $E_0=\sqrt{\dfrac{2S}{\varepsilon_0c}}$
   
-  \item 电场强度振幅$E_\mathrm{m}=\sqrt{\dfrac{2S}{\varepsilon_0c}}$
-  
-  \item 磁感应强度振幅$B_\mathrm{m}=\dfrac{E_\mathrm{m}}{c}=\dfrac{1}{c}\sqrt{\dfrac{2S}{\mu_0c}}$ 
+  \item 磁场强度$\vect H(\vect r, t)= \vect H_0 \cos (\omega t + \vect k \cdot \vect r + \varphi)$，
+  磁感应强度振幅$B_0=\dfrac{E_0}{c}=\dfrac{1}{c}\sqrt{\dfrac{2S}{\mu_0c}}$ 
 \end{enumerate}
 
+\begin{methodbox}[$\vect E$、$\vect H$和$\vect u$关系]
+  \begin{itemize}
+    \item $\vect E$、$\vect H$和$\vect u$满足右手定则。
+    \item $\varepsilon E^2 = \mu H^2$
+    \item $\varepsilon\mu u^2=1 \Rightarrow u = \sqrt{\dfrac{1}{\varepsilon\mu}}$
+    \item 折射率$n = \dfrac{c}{u} = \sqrt{\dfrac{\varepsilon_\mathrm{r}}{\mu_\mathrm{r}}}$
+    = $\dfrac{\sin i}{\sin r}$
+  \end{itemize}
+  其中$\varepsilon=\varepsilon_0\varepsilon_\mathrm{r}$，
+  $\mu=\mu_0\mu_\mathrm{r}$
+\end{methodbox}
+
+由于$E=cB$，所以电场强度振幅远大于磁感应强度振幅，
+一般情况下，可以忽略磁感应强度的影响。
+
+\subsubsection{能量描述}
+  
+\begin{enumerate}
+  \item 能量密度
+  
+  \[
+  w = \frac{1}{2}\varepsilon_0 E^2 + \frac{1}{2}\mu_0 H^2 = \varepsilon_0 E^2
+  \]
+  
+  \item Poynting矢量
+  $\vect S = \vect E \times \vect H$
+
+  Poynting矢量大小还有如下关系
+
+  \[
+  S = wu = EH
+  \]
+
+  \item 光强$I$
+
+  光强是光的能流密度，即单位面积上的光功率，单位为$\si{W \cdot m^{-2}}$。
+  数值上，光强等于Poynting矢量对时间的平均。
+
+\[
+I=\left<S\right>=\frac{1}{2}\varepsilon_0cE_0^2
+\]
+
+\end{enumerate}
+
+\subsection{Huygens-Fresnel原理}
+
 \subsection{干涉}
+
+\subsubsection{相干条件}
+
+\begin{itemize}
+  \item 频率相同；
+  \item 相位差恒定；
+  \item 光矢量振动方向平行。
+\end{itemize}
+
+\subsubsection{干涉原理}
+
+运用光矢量叠加法则：
+\[
+\vect E = \vect E_1 + \vect E_2 \Rightarrow \tilde{E} = \tilde{E}_1 + \tilde{E}_2
+\]
+
+由余弦定理有
+\[
+|\tilde{E}|^2 = |\tilde{E}_1|^2 + |\tilde{E}_2|^2 + 2|\tilde{E}_1||\tilde{E}_2|\cos \Delta \varphi
+\]
+\[
+I = \dfrac{1}{2}\varepsilon_0c|\tilde{E}|^2 = I_1 + I_2 + 2\sqrt{I_1}\sqrt{I_2}\cos \Delta \varphi
+\]
+
+当$\Delta \varphi = 2k\pi$，即$\delta = 2k\dfrac{\lambda_0}{2}$时，干涉为\textbf{相长干涉}，光强最大；
+
+当$\Delta \varphi = (2k+1)\pi$时，即$\delta = (2k+1)\dfrac{\lambda_0}{2}$时，干涉为\textbf{相消干涉}，光强最小。
+
+以$\eta = \dfrac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}}$为清晰度量度。
 
 \subsubsection{分波阵面干涉}
 
@@ -1123,17 +1300,52 @@ $ \\
 
 \begin{enumerate}
   \item Young干涉实验
+  
+  \begin{enumerate}[label=(\arabic*)]
+    \item 光程差$\delta = \dfrac{d}{D} x$，其中$x$为点到中心明条纹的距离。
+    \item 相邻明/暗条纹间距$\Delta x = \dfrac{D}{d} \lambda$
+    \item 时间相干性
+    \item 空间相干性：$b = \dfrac{B}{d} \lambda$，其中$b$为光源宽度，
+    $B$为光源到狭缝距离。
+  \end{enumerate}
+
   \item Lloyd干涉实验
+  
+  Lloyd干涉实验与Young干涉实验类似，区别如下
+  \begin{itemize}
+    \item 光源：Lloyd实验中用平面镜实现实光源与虚光源相干；
+    \item 入射方式：Lloyd实验中采用掠入射（近于平行入射）；
+    \item 干涉条纹：Lloyd实验中光屏中心为暗条纹，因产生半波损失。
+  \end{itemize}
+
   \item Fresnel双镜干涉实验
+  
+  Fresnel双镜干涉实验与Young干涉实验类似，
+  只是用两个小平面镜做出两个虚光源。
+
+  由于均采用掠入射，两次反射均产生半波损失，故光屏中心为明条纹。
 \end{enumerate}
+
+\begin{methodbox}[半波损失]
+  光垂直入射或掠入射时，若光从光疏介质入射到光密介质，则反射时发生半波损失。
+\end{methodbox}
 
 \subsubsection{薄膜干涉——分振幅干涉}
 
+薄膜干涉的光程差为$\delta = 2nd\cos{\gamma} + \dfrac{\lambda_0}{2}$，
+若无半波损失则不需要加$\dfrac{\lambda_0}{2}$。
+
 \noindent\textbf{等厚干涉}
 
-\noindent\textbf{等倾干涉}
+\noindent\textbf{等倾干涉}\
+
+\subsubsection{Michelson干涉仪}
 
 \subsection{衍射}
+
+\subsubsection{Fraunhofer衍射}
+
+\section{量子力学基础}
 
 \section{热学}
 
@@ -1427,95 +1639,16 @@ $ \\
   \omega=\frac{Q_2}{Q_1-Q_2}.
 \]
 
-\subsubsection{热力学第二定律（略）}
+\subsubsection{热力学第二定律}
 
-\section{现代物理基础}
+Clausius表述：热量不能自发地从低温物体传向高温物体。
 
-\subsection{狭义相对论力学基础}
+Kelvin表述：不可能从单一热源吸收热量并将其全部转化为功而不产生其他影响。
 
-\subsubsection{两个基本假设}
+熵增定律：孤立系统的熵总是增加的。
 
-\begin{enumerate}
-  \item 相对性原理：物理定律在所有惯性系中都具有相同的形式。
-  \item 光速不变原理：在所有惯性系中，光在真空中的传播速率具有相同的值 \(c\)。
-\end{enumerate}
-
-\subsubsection{Lorentz 变换}
-
-记
 \[
-  \gamma=\frac{1}{\sqrt{1-\left(\dfrac uc\right)^2}},
+S = k \ln \varOmega
 \]
-有
-\[
-  x'=\gamma(x-ut),
-  \qquad
-  t'=\gamma\left(t-\frac{u}{c^2}x\right).
-\]
-
-注：此处的 \(t\) 不是时间间隔而是时刻。
-
-\subsubsection{狭义相对论时空观}
-
-\begin{enumerate}
-  \item 同时性的相对性
-
-  若两个事件在某一惯性系中为同时异地事件，则在其他惯性系中必定不是同时发生的，这就是同时性的相对性；在一个惯性系中同时同地发生的事件，即在其它惯性系也必同时同地发生，因此同时性的相对性只是对两个同时事件发生在不同地点而言，当两个同时事件发生于同一地点时，同时性是绝对的。
-  \[
-    t_2'-t_1'=\frac{\dfrac{u}{c^2}(x_2-x_1)}{\gamma}.
-  \]
-
-  \item 时间延缓效应（钟慢效应）
-  \[
-    \tau'=\gamma\tau.
-  \]
-  注：要求所测位置相同，即 \(x_1'=x_2'\)。
-
-  \item 长度收缩效应（尺缩效应）
-  \[
-    L'=\frac L\gamma.
-  \]
-  注：要求所测物体相对惯性系静止，即 \(t_1=t_2\)。
-\end{enumerate}
-
-\subsubsection{狭义相对论动力学}
-
-\begin{enumerate}
-  \item 三维坐标速度变换
-  \[
-    v_x'=\frac{v_x-u}{1-uv_x/c^2},
-    \qquad
-    v_y'=\frac{v_y}{\gamma(1-uv_x/c^2)},
-    \qquad
-    v_z'=\frac{v_z}{\gamma(1-uv_x/c^2)}.
-  \]
-
-  \item 相对论质量
-  \[
-    m'=\gamma m.
-  \]
-
-  \item 相对论动量
-  \[
-    \vect p'=\gamma\vect p=\gamma m\vect v.
-  \]
-
-  \item 相对论能量与相对论动能
-  \[
-    E=mc^2,
-    \qquad
-    E_{\mathrm k}=mc^2-m_0c^2.
-  \]
-
-  \item 相对论牛顿第二定律
-  \[
-    \vect F=\frac{\dif}{\dif t}(\gamma m\vect v).
-  \]
-
-  \item 相对论能量动量关系
-  \[
-    E^2=E_0^2+(pc)^2.
-  \]
-\end{enumerate}
 
 \end{document}

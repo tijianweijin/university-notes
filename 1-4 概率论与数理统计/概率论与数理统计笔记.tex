@@ -112,7 +112,56 @@
 
 \subsubsection{事件域$\FF$}
 
+独立事件
+
+$P(AB) = P(A)P(B)$
+$P(A|B) = P(A)$
+$P(A|B) = P(A|\bar{B})$
+
 \subsubsection{概率$P$}
+
+\begin{enumerate}
+  \item 定义
+
+  $P$是定义在事件域$\FF$上的映射，将事件映射为$[0,1]$内的实数，即$P: \FF \to [0, 1]$。
+
+  注意两边的等号，\textbf{0和1均可取到}！
+
+  $P=0$是不可能事件的\textbf{必要不充分条件}，即\textbf{概率为0的事件不一定是不可能事件}！
+
+同理，$P=1$是必然事件的\textbf{必要不充分条件}，即\textbf{概率为1的事件不一定是必然事件}！
+
+\begin{methodbox}[映射$P$的性质]
+  $P: \FF \to [0, 1]$并非单射，即不同的事件可能有相同的概率。
+  这警示我们，从事件推概率可以大胆，但从概率推事件必须谨慎。
+\end{methodbox}
+
+  \item 条件概率
+
+  即使全概率公式$P(AB) = P(A)P(B|A)$没有分母，\textbf{也要求$P(A)$非0}。
+\end{enumerate}
+\begin{table}[htbp]
+    \centering
+    \caption{事件与概率之间的推导关系}
+    \begin{tabular}{ccc}
+        \toprule
+        类型 & 命题 & 是否成立 \\
+        \midrule
+        \multicolumn{3}{l}{\textbf{从事件推概率}} \\
+        & $A=\varnothing\Rightarrow P(A)=0$ & 成立 \\
+        & $A=\Omega\Rightarrow P(A)=1$ & 成立 \\
+        & $A\subseteq B\Rightarrow P(A)\leq P(B)$ & 成立 \\
+        & $A\cap B=\varnothing\Rightarrow
+          P(A\cup B)=P(A)+P(B)$ & 成立 \\
+        \addlinespace
+        \multicolumn{3}{l}{\textbf{从概率推事件}} \\
+        & $P(A)=0\Rightarrow A=\varnothing$ & 不成立 \\
+        & $P(A)=1\Rightarrow A=\Omega$ & 不成立 \\
+        & $P(A)=P(B)\Rightarrow A=B$ & 不成立 \\
+        & $P(A)<P(B)\Rightarrow A\subseteq B$ & 不成立 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
 
 \subsection{常见概型}
 
@@ -613,14 +662,22 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
 
 \end{enumerate}
 
-\section{数理统计}
+\section{极限定理}
 
-\subsection{频率}
+\subsection{概率论收敛}
 
-依概率收敛
+\subsubsection{依概率收敛}
+
 \[
 \lim_{n\to\infty} P\left\{\left|Y_n - Y\right| \geq \varepsilon\right\} = 0
 \]
+
+\subsubsection{几乎处处收敛}
+
+\subsubsection{依分布收敛}
+
+若$\forall x \in F(x)$，有$\displaystyle\lim_{n \to \infty} F_n(x) = F(x)$，
+则称$X_n$依分布收敛于$X$，记为$X_n \rightarrow X$。
 
 \subsection{大数定律}
 
@@ -635,9 +692,13 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
 
   \item {\russianserif Чебышёв}大数定律
   
+  条件：1. 独立 2. $\mu$、$\sigma^2$ 3. 方差一致上界
+
   \[
   \lim_{n\to\infty} P\left\{\left|\frac{1}{n}\sum_{i=1}^{n}X_i - \mu\right| \geq \varepsilon\right\} = 0
   \]
+
+  常见反例：$nX_n$的方差无一致上界。
 
   这表明当$n$足够大时，均值稳定于期望，
   即$n\to\infty,\quad X \to \mu$。
@@ -646,6 +707,8 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
   
   又称大数定律、{\russianserif Хинчин}大数定律。
 
+  条件：1. 独立 2. $\mu$ 3. 同分布
+
   \[
   \lim_{n\to\infty} P\left\{\left|\frac{1}{n}\sum_{i=1}^{n}X_i - \mu\right| \geq \varepsilon\right\} = 0
   \]
@@ -653,7 +716,7 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
   \item 强大数定律
   
   \[
-  \lim_{n\to\infty} P\left\{\left|\frac{1}{n}\sum_{i=1}^{n}X_i - 0\right| = 0\right\} = 1
+  \lim_{n\to\infty} P\left\{\left|\frac{1}{n}\sum_{i=1}^{n}X_i - \mu\right| = 0\right\} = 1
   \]
 \end{enumerate}
 
@@ -665,5 +728,174 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
   Monte Carlo方法是利用计算机模拟随机事件的发生过程，进而求解概率问题的一种数值计算方法。
   
 \end{methodbox}
+
 \subsection{中心极限定理}
+
+\subsubsection{Lindeberg–Levy中心极限定理（独立同分布中心极限定理）}
+
+条件：独立、同分布
+
+设标准化随机变量为$S_n = \dfrac{\displaystyle\sum_{i=1}^{n}X_i - n\mu}{\sqrt{n}\sigma}$
+
+\[
+\lim_{n \to \infty} P\left\{S_n \leq x\right\} = \varPhi(x)
+\]
+
+\subsubsection{De Moivre–Laplace中心极限定理}
+
+条件：独立、同分布、二项分布
+
+\[
+\lim_{n\to\infty}
+P\left(
+\frac{X_n-np}{\sqrt{np(1-p)}}\leq x
+\right)
+=\varPhi(x)
+\]
+
+\subsubsection{\russiansans{Ляпунов}中心极限定理}
+
+记$\mu_k=E(X_k)$，$\sigma_k^2=D(X_k)$并令$\displaystyle B_n^2=\sum_{k=1}^{n}\sigma_k^2$。
+若满足\russianserif{Ляпунов}条件
+
+\[
+\exists\delta>0, \quad\text{使得}
+\lim_{n\to\infty}
+\frac{1}{B_n^{2+\delta}}
+\sum_{k=1}^{n}
+E\left[|X_k-\mu_k|^{2+\delta}\right]
+=0
+\]
+
+则
+
+\[
+\frac{\displaystyle\sum_{k=1}^{n}(X_k-\mu_k)}
+{B_n}
+\xrightarrow{W}N(0,1)
+\]
+
+即标准化后的随机变量之和依分布收敛于标准正态分布。
+
+\section{数理统计}
+
+\subsection{样本与抽样分布}
+
+总体、个体、样本、样本观测值（样本值）、样本容量。
+
+\begin{methodbox}[样本与样本观测值区别]
+  样本$X_1,\,X_2,\,\cdots,\,X_n$是随机变量，
+  样本观测值$x_1,\,x_2,\,\cdots,\,x_n$是数值。
+\end{methodbox}
+
+\subsubsection{样本联合分布}
+
+离散型随机变量有
+\[
+P\left\{X_1=x_1,\,X_2=x_2,\,\cdots,\,X_n=x_n\right\} = \prod_{i=1}^{n}P\left\{X_i=x_i\right\}
+\]
+
+连续型随机变量有
+\[
+f(x_1, x_2, \cdots, x_n) = \prod_{i=1}^{n}f(x_i)
+\]
+
+\subsection{统计量}
+
+注：\textbf{统计量都是随机变量}。
+
+\subsubsection{样本均值$\bar{X}$}
+
+\[
+\bar{X} = \frac{1}{n}\sum_{i=1}^{n}X_i
+\]
+
+期望与方差特征：
+
+\[
+E(\bar{X})=\mu, \quad D(\bar{X})=\frac{\sigma^2}{n}
+\]
+
+\subsubsection{样本方差$S^2$}
+
+\[
+S^2 = \frac{1}{n-1}\sum_{i=1}^{n}(X_i-\bar{X})^2
+\]
+
+期望特征：
+
+\[
+E(S^2) = \sigma^2
+\]
+
+\subsubsection{样本标准差$S$}
+
+\[
+S = \sqrt{S^2} = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\bar{X})^2}
+\]
+
+\subsubsection{样本$k$阶原点矩$A_k$}
+
+\[
+A_k = \frac{1}{n}\sum_{i=1}^{n}X_i^k
+\]
+
+\subsubsection{样本$k$阶中心矩$B_k$}
+
+\[
+B_k = \frac{1}{n}\sum_{i=1}^{n}(X_i-\bar{X})^k
+\]
+
+\subsection{抽样分布}
+
+\subsubsection{$\chi^2$分布}
+
+\[
+f(x) =
+\left\{\begin{aligned}
+&\frac{x^{\frac{n}{2}-1} \ee^{-\frac{x}{2}}}{2^{\frac{n}{2}}\Gamma\left(\frac{n}{2}\right)} ,\quad x>0
+&0,\quad x\leq 0
+\end{aligned}\right.
+\]
+
+\textbf{性质}
+
+\begin{enumerate}
+  \item 可加性 $X_1+X_2 \sim \chi^2(n_1+n_2)$
+  \item 数字特征 $E(X)=n$，$D(X)=2n$
+  \item 不关于$y$轴对称
+\end{enumerate}
+
+\subsubsection{$t$分布}
+
+又称学生分布。
+
+设 $X \sim N(0,1)$，$Y \sim \chi^2(n)$，且 $X$ 与 $Y$ 独立，则
+
+\[
+t = \frac{X}{\sqrt{\dfrac{Y}{n}}} \sim t(n)
+\]
+
+关于$y$轴对称。
+
+\subsubsection{$F$分布}
+
+设 $U \sim \chi^2(d_1)$，$V \sim \chi^2(d_2)$，且 $U$ 与 $V$ 独立，则有
+
+\[
+F = \frac{\dfrac{U}{d_1}}{\dfrac{V}{d_2}} \sim F(d_1,d_2)
+\]
+
+若$F \sim F(d_1,d_2)$，则$\dfrac{1}{F} \sim F(d_2,d_1)$。
+
+\subsection{分位点}
+
+\begin{enumerate}
+  \item 定义
+  
+  上分位点
+
+  下分位点
+\end{enumerate}
+
 \end{document}
