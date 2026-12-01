@@ -21,6 +21,20 @@
 % \usepackage{inconsolata}
 \usepackage[highlightmode=immediate]{minted}
 
+\usepackage{fontspec}
+\usepackage[bold-style=literal]{unicode-math}
+
+\setmainfont{NewCM10-Regular}
+\setsansfont{NewCMSans10-Regular}
+\setmonofont{NewCMMono10-Regular}
+\setmathfont[StylisticSet=2]{NewCMMath-Regular.otf}
+\setCJKmainfont[BoldFont=SourceHanSerifSC-Bold.otf,ItalicFont=FandolKai-Regular.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKsansfont[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\setCJKfamilyfont{zhsong}[BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKfamilyfont{zhhei}[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\newcommand{\vect}[1]{\symbfit{#1}}
+\xeCJKDeclareCharClass{CJK}{"2160, "2161}
+
 \setminted[verilog]{
     style=vs,
     fontsize=\small,
@@ -54,7 +68,7 @@
 \definecolor{method}{HTML}{395539}
 \definecolor{methodlight}{HTML}{F0FFF0}
 
-\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main}
+\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main,pdfauthor={榆枋下}}
 \setlength{\parindent}{2em}
 \linespread{1.5}
 \setlength{\abovedisplayskip}{5pt}
@@ -65,7 +79,7 @@
 \setlist[enumerate]{leftmargin=2.3em,itemsep=0.1em,topsep=0.2em}
 
 
-\newfontfamily\headingfont{TeX Gyre Heros}
+\DeclareRobustCommand{\headingfont}{\sffamily}
 
 \ctexset{
   section={format=\centering\heiti\headingfont\zihao{3}\color{main},
@@ -836,7 +850,8 @@
 \begin{document}
 
 \begin{center}
-  {\heiti\headingfont\zihao{1}\color{main} 数字电路笔记}
+  {\heiti\headingfont\bfseries\zihao{1}\color{main} 数字电路笔记}\\[0.6em]
+  {\kaishu 榆枋下}
 \end{center}
 
 \vspace{0.45em}

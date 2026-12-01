@@ -2,18 +2,29 @@
 
 \usepackage[a4paper,margin=2cm]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
-\usepackage{upgreek}
-\usepackage[nolimits]{cmupint}
 \usepackage{booktabs,tabularx,array}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
 \usepackage{indentfirst}
-\usepackage{hyperref}
+\usepackage[psdextra]{hyperref}
 \usepackage{float}
 
 \usepackage{tikz}
 \usepackage{diagbox}
+
+\usepackage{fontspec}
+\usepackage[bold-style=literal]{unicode-math}
+
+\setmainfont{NewCM10-Regular}
+\setsansfont{NewCMSans10-Regular}
+\setmonofont{NewCMMono10-Regular}
+\setmathfont[StylisticSet=2]{NewCMMath-Regular.otf}
+\setCJKmainfont[BoldFont=SourceHanSerifSC-Bold.otf,ItalicFont=FandolKai-Regular.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKsansfont[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\setCJKfamilyfont{zhsong}[BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKfamilyfont{zhhei}[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\newcommand{\vect}[1]{\symbfit{#1}}
 
 \newcolumntype{W}[1]{%
 		>{\hsize=#1\hsize\linewidth=\hsize
@@ -49,7 +60,7 @@
 \definecolor{methodlight}{HTML}{fff0f0}
 \definecolor{black}{HTML}{000000}
 
-\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main}
+\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main,pdfauthor={榆枋下}}
 \setlength{\parindent}{2em}
 \linespread{1.5}
 \setlength{\abovedisplayskip}{5pt}
@@ -59,7 +70,7 @@
 \setlist[itemize]{leftmargin=2em,itemsep=0.1em,topsep=0.2em}
 \setlist[enumerate]{leftmargin=2.3em,itemsep=0.1em,topsep=0.2em}
 
-\newfontfamily\headingfont{TeX Gyre Heros}
+\DeclareRobustCommand{\headingfont}{\sffamily}
 
 \ctexset{
 		section={format=\centering\heiti\headingfont\zihao{3}\color{main},
@@ -90,22 +101,21 @@
 \newcommand{\RR}{\mathbb{R}}
 \newcommand{\QQ}{\mathbb{Q}}
 \newcommand{\dd}{\,\mathrm{d}}
-\newcommand{\ppi}{\,\uppi\,}
+\newcommand{\ppi}{\,\symup{\pi}\,}
 \newcommand{\FF}{\mathcal{F}}
 \newcommand{\LL}{\mathcal{L}}
 \newcommand{\Sa}{\operatorname{Sa}}
 \newcommand{\RRe}{\operatorname{Re}}
 \newcommand{\IIm}{\operatorname{Im}}
 \newcommand{\Res}{\operatorname{Res}}
-\let\bm\boldsymbol
 
 
-\newfontfamily\russianfont{DejaVu Sans}
 
 \begin{document}
 
 \begin{center}
-	{\heiti\headingfont\zihao{1}\color{main} 矢量分析与场论笔记}
+	{\heiti\headingfont\bfseries\zihao{1}\color{main} 矢量分析与场论笔记}\\[0.6em]
+	{\kaishu 榆枋下}
 \end{center}
 
 定义Hamilton算子（Nabla算子）
@@ -124,17 +134,17 @@ Laplace 算子
 
 \subsection{矢量积分特征}
 
-\subsubsection{环量$\displaystyle\varGamma=\oint_C \bm A\cdot\dd\bm l$}
+\subsubsection{环量$\displaystyle\varGamma=\oint_C \vect A\cdot\dd\vect l$}
 
 由环量定义环量密度即旋度
 \[
-\operatorname{curl} \bm A = \frac{\dd \varGamma}{\dd S}\mathbf{t}
+\operatorname{curl} \vect A = \frac{\dd \varGamma}{\dd S}\vect{t}
 \]
-\subsubsection{通量$\displaystyle\varPhi=\oiint_S\bm A\cdot\dd\bm S$}
+\subsubsection{通量$\displaystyle\varPhi=\oiint_S\vect A\cdot\dd\vect S$}
 
 由通量定义通量密度即散度
 \[
-\operatorname{div} \bm A = \frac{\dd \varPhi}{\dd V}
+\operatorname{div} \vect A = \frac{\dd \varPhi}{\dd V}
 \]
 
 \subsection{矢量微分算子}
@@ -158,49 +168,49 @@ Laplace 算子
 \nabla f(u)=f'(u)\nabla u.
 \]
 
-\subsubsection{旋度$\nabla\times\bm A$}
+\subsubsection{旋度$\nabla\times\vect A$}
 
-旋度是向量值，指示向量场在某点的旋转强度与方向，用 $\nabla\times\bm A$ 表示。数量上等于该点环量密度的最大值，方向即环量密度最大方向。
-
-线性：
-\[
-\nabla\times(C_1\bm A\pm C_2\bm B)
-=C_1\nabla\times\bm A\pm C_2\nabla\times\bm B.
-\]
-运算性质：
-\[
-\nabla\times(u\bm A)=u\nabla\times\bm A+\nabla u\times\bm A.
-\]
-
-\subsubsection{散度$\nabla\cdot\bm A$}
-
-散度是数量值，指示向量场在某点发散或汇聚的强度，用 $\nabla\cdot\bm A$ 表示。散度即通量密度。
+旋度是向量值，指示向量场在某点的旋转强度与方向，用 $\nabla\times\vect A$ 表示。数量上等于该点环量密度的最大值，方向即环量密度最大方向。
 
 线性：
 \[
-\nabla\cdot(C_1\bm A\pm C_2\bm B)
-=C_1\nabla\cdot\bm A\pm C_2\nabla\cdot\bm B.
+\nabla\times(C_1\vect A\pm C_2\vect B)
+=C_1\nabla\times\vect A\pm C_2\nabla\times\vect B.
 \]
 运算性质：
 \[
-\nabla\cdot(u\bm A)=u\nabla\cdot\bm A+\nabla u\cdot\bm A.
+\nabla\times(u\vect A)=u\nabla\times\vect A+\nabla u\times\vect A.
 \]
 
-\subsubsection{Laplace算子$\nabla^2\bm A$}
+\subsubsection{散度$\nabla\cdot\vect A$}
+
+散度是数量值，指示向量场在某点发散或汇聚的强度，用 $\nabla\cdot\vect A$ 表示。散度即通量密度。
+
+线性：
+\[
+\nabla\cdot(C_1\vect A\pm C_2\vect B)
+=C_1\nabla\cdot\vect A\pm C_2\nabla\cdot\vect B.
+\]
+运算性质：
+\[
+\nabla\cdot(u\vect A)=u\nabla\cdot\vect A+\nabla u\cdot\vect A.
+\]
+
+\subsubsection{Laplace算子$\nabla^2\vect A$}
 
 \begin{methodbox}[常用公式]
 	梯度场无旋：
 	\[
-	\nabla\times(\nabla u)=\bm0.
+	\nabla\times(\nabla u)=\symbfup{0}.
 	\]
 	旋度场无源：
 	\[
-	\nabla\cdot(\nabla\times\bm A)=0.
+	\nabla\cdot(\nabla\times\vect A)=0.
 	\]
 	向量积散度公式：
 	\[
-	\nabla\cdot(\bm A\times\bm B)
-	=\bm B\cdot(\nabla\times\bm A)-\bm A\cdot(\nabla\times\bm B).
+	\nabla\cdot(\vect A\times\vect B)
+	=\vect B\cdot(\nabla\times\vect A)-\vect A\cdot(\nabla\times\vect B).
 	\]
 	梯度场散度公式：
 	\[
@@ -208,8 +218,8 @@ Laplace 算子
 	\]
 	旋度场旋度公式：
 	\[
-	\nabla\times(\nabla\times\bm A)
-	=\nabla(\nabla\cdot\bm A)-\nabla^2\bm A.
+	\nabla\times(\nabla\times\vect A)
+	=\nabla(\nabla\cdot\vect A)-\nabla^2\vect A.
 	\]
 \end{methodbox}
 
@@ -230,86 +240,86 @@ Laplace 算子
 \subsubsection{Green公式}
 
 \[
-\iint_S \nabla \times \bm A \cdot \dd \bm S=\oint_C \bm A \cdot \dd\bm l.
+\iint_S \nabla \times \vect A \cdot \dd \vect S=\oint_C \vect A \cdot \dd\vect l.
 \]
 
 \subsubsection{Gauss公式}
 
 \[
-\iiint_V \nabla \cdot \bm A \cdot \dd V = \oiint_S \bm A \cdot \dd\bm S.
+\iiint_V \nabla \cdot \vect A \cdot \dd V = \oiint_S \vect A \cdot \dd\vect S.
 \]
 
 \subsection{Holmholtz定理}
 
 \[
-\bm F = \bm F_{\mathrm{s}} + \bm F_{\mathrm{i}} = -\nabla \varphi + \nabla \times \bm A
+\vect F = \vect F_{\mathrm{s}} + \vect F_{\mathrm{i}} = -\nabla \varphi + \nabla \times \vect A
 \]
 
-其中，$\varphi$称为标量势，用于描述梯度场；$\bm A$称为向量势，用于描述旋度场。
+其中，$\varphi$称为标量势，用于描述梯度场；$\vect A$称为向量势，用于描述旋度场。
 
-有限区域内，$\bm F$可由其散度、旋度和边界条件唯一确定，即
+有限区域内，$\vect F$可由其散度、旋度和边界条件唯一确定，即
 
 \[
-\boldsymbol{F}(\boldsymbol{r})
+\vect{F}(\vect{r})
 ={}
 -\nabla\left[
 \int_V
-\frac{\nabla'\cdot\boldsymbol{F}(\boldsymbol{r}')}
-{4\uppi R}\,\mathrm{d}V'
+\frac{\nabla'\cdot\vect{F}(\vect{r}')}
+{4\symup{\pi} R}\,\mathrm{d}V'
 -
 \oint_S
-\frac{\boldsymbol{F}(\boldsymbol{r}')\cdot\mathrm{d}\boldsymbol{S}'}
-{4\uppi R}
+\frac{\vect{F}(\vect{r}')\cdot\mathrm{d}\vect{S}'}
+{4\symup{\pi} R}
 \right]
 +\nabla\times\left[
 \int_V
-\frac{\nabla'\times\boldsymbol{F}(\boldsymbol{r}')}
-{4\uppi R}\,\mathrm{d}V'
+\frac{\nabla'\times\vect{F}(\vect{r}')}
+{4\symup{\pi} R}\,\mathrm{d}V'
 +
 \oint_S
-\frac{\boldsymbol{F}(\boldsymbol{r}')\times\mathrm{d}\boldsymbol{S}'}
-{4\uppi R}
+\frac{\vect{F}(\vect{r}')\times\mathrm{d}\vect{S}'}
+{4\symup{\pi} R}
 \right]
 \]
 
-无限区域内，可认为边界条件为$\bm F(\bm r)=\bm0$，即矢量场由散度与旋度唯一确定。
+无限区域内，可认为边界条件为$\vect F(\vect r)=\symbfup{0}$，即矢量场由散度与旋度唯一确定。
 
 \[
-\boldsymbol{F}(\boldsymbol{r})
+\vect{F}(\vect{r})
 ={}
 -\nabla
 \int_{\mathbb{R}^3}
-\frac{\nabla'\cdot\boldsymbol{F}(\boldsymbol{r}')}
-{4\uppi R}\,\mathrm{d}V'
+\frac{\nabla'\cdot\vect{F}(\vect{r}')}
+{4\symup{\pi} R}\,\mathrm{d}V'
 +\nabla\times
 \int_{\mathbb{R}^3}
-\frac{\nabla'\times\boldsymbol{F}(\boldsymbol{r}')}
-{4\uppi R}\,\mathrm{d}V'
+\frac{\nabla'\times\vect{F}(\vect{r}')}
+{4\symup{\pi} R}\,\mathrm{d}V'
 \]
 
 \section{特殊向量场}
 
 \subsection{无旋场}
 
-单连通区域内，无旋场、有势场、保守场等价。设 $\bm A\in C^1(G)$，$G\subset\RR^3$：
+单连通区域内，无旋场、有势场、保守场等价。设 $\vect A\in C^1(G)$，$G\subset\RR^3$：
 \[
 \begin{array}{ll}
-\text{无旋场：}&\nabla\times\bm A=\bm0,\\
-\text{有势场：}&\exists u,\ \text{s.t. }\bm A=\nabla u,\\
-\text{保守场：}&\displaystyle\oint_C\bm A\cdot\dd\bm s=0.
+\text{无旋场：}&\nabla\times\vect A=\symbfup{0},\\
+\text{有势场：}&\exists u,\ \text{s.t. }\vect A=\nabla u,\\
+\text{保守场：}&\displaystyle\oint_C\vect A\cdot\dd\vect s=0.
 \end{array}
 \]
 
-积分与路径无关等价于保守场、旋度为 $0$，即等价于 $\nabla\times\bm A=\bm0$。
+积分与路径无关等价于保守场、旋度为 $0$，即等价于 $\nabla\times\vect A=\symbfup{0}$。
 
 \subsection{无源场}
 
 单连通区域内，无源场、向量有势场、保守场等价：
 \[
 \begin{array}{ll}
-\text{无源场：}&\nabla\cdot\bm A=0,\\
-\text{向量有势场：}&\exists\bm B,\ \text{s.t. }\bm A=\nabla\times\bm B,\\
-\text{保守场：}&\displaystyle\oiint_S\bm A\cdot\dd\bm S=0.
+\text{无源场：}&\nabla\cdot\vect A=0,\\
+\text{向量有势场：}&\exists\vect B,\ \text{s.t. }\vect A=\nabla\times\vect B,\\
+\text{保守场：}&\displaystyle\oiint_S\vect A\cdot\dd\vect S=0.
 \end{array}
 \]
 
@@ -342,15 +352,15 @@ Laplace 算子
 
 \textbf{填补法}：将不完整的曲线或曲面补为闭合曲线或曲面，通过
 \[
-\int_{\Omega}\bm A\cdot\dd\bm\omega
-=\int_{\Sigma^+}\bm A\cdot\dd\bm\omega
-+\int_{\Sigma^-}\bm A\cdot\dd\bm\omega,
+\int_{\Omega}\vect A\cdot\dd\vect\omega
+=\int_{\Sigma^+}\vect A\cdot\dd\vect\omega
++\int_{\Sigma^-}\vect A\cdot\dd\vect\omega,
 \]
 即用闭合曲线或曲面积分减去添加曲线或曲面积分，得到原始路径积分。该方法通常有两种特征：
 
 \begin{enumerate}
 	\item 图形便于填补，如半圆、扇形弧，柱体侧面、锥体侧面、各种旋转体侧面；
-	\item 图形补充后闭合部分散度为 $0$，即 $\nabla\cdot\bm A=0$。
+	\item 图形补充后闭合部分散度为 $0$，即 $\nabla\cdot\vect A=0$。
 \end{enumerate}
 
 \textbf{挖空法}：用于定义域内存在间断点的情况，以原点居多。此时需用到路径变形定理。
@@ -368,7 +378,7 @@ y=b\varepsilon\sin\theta,
 \]
 $\varepsilon\to0$ 时，同向椭圆路径上的积分值即原积分值。常见函数如
 \[
-\bm A=\left(-\frac{y}{x^2+y^2},\frac{x}{x^2+y^2}\right).
+\vect A=\left(-\frac{y}{x^2+y^2},\frac{x}{x^2+y^2}\right).
 \]
 
 三维表述：在无源场内，内部包含奇点的同伦同向闭合曲面积分值相同。为将原函数表达式中形如

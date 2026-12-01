@@ -17,6 +17,19 @@
 \usepackage{indentfirst}
 \usepackage{hyperref}
 
+\usepackage{fontspec}
+\usepackage[bold-style=literal]{unicode-math}
+
+\setmainfont{NewCM10-Regular}
+\setsansfont{NewCMSans10-Regular}
+\setmonofont{NewCMMono10-Regular}
+\setmathfont[StylisticSet=2]{NewCMMath-Regular.otf}
+\setCJKmainfont[BoldFont=SourceHanSerifSC-Bold.otf,ItalicFont=FandolKai-Regular.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKsansfont[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\setCJKfamilyfont{zhsong}[BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKfamilyfont{zhhei}[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\newcommand{\vect}[1]{\symbfit{#1}}
+
 \DeclareTextFontCommand{\textbf}{\heiti\color{main}}
 
 % relationbox 中知识关系图的统一样式
@@ -39,7 +52,7 @@
 \definecolor{method}{HTML}{4D6B5D}
 \definecolor{methodlight}{HTML}{F1F5F2}
 
-\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main}
+\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main,pdfauthor={榆枋下}}
 \setlength{\parindent}{2em}
 \linespread{1.5}
 \setlength{\abovedisplayskip}{5pt}
@@ -49,7 +62,7 @@
 \setlist[itemize]{leftmargin=2em,itemsep=0.1em,topsep=0.2em}
 \setlist[enumerate]{leftmargin=2.3em,itemsep=0.1em,topsep=0.2em}
 
-\newfontfamily\headingfont{TeX Gyre Heros}
+\DeclareRobustCommand{\headingfont}{\sffamily}
 
 \ctexset{
   section={format=\centering\heiti\headingfont\zihao{3}\color{main},
@@ -79,7 +92,8 @@
 \begin{document}
 
 \begin{center}
-  {\heiti\headingfont\zihao{1}\color{main} 电路分析基础总结}
+  {\heiti\headingfont\bfseries\zihao{1}\color{main} 电路分析基础总结}\\[0.6em]
+  {\kaishu 榆枋下}
 \end{center}
 
 \vspace{0.45em}
@@ -285,13 +299,13 @@
 \begin{enumerate}
     \item 文字表述：确定零电位点，设出节点电压，对其他节点运用 KCL，求解方程组。
     
-    \item 矩阵表示：\(\boldsymbol{I}=\boldsymbol{YV}\)。其中：
+    \item 矩阵表示：\(\vect{I}=\vect{YV}\)。其中：
 
-    \(\boldsymbol{I}\) 是节点驱动电流向量，输入为正输出为负。（只考虑独立源和受控源）
+    \(\vect{I}\) 是节点驱动电流向量，输入为正输出为负。（只考虑独立源和受控源）
 
-    \(\boldsymbol{Y}\) 是导纳矩阵，对角线上为自导纳，即与节点相连所有导纳之和，值为正；其他为互导纳，即两节点间导纳，值为负。
+    \(\vect{Y}\) 是导纳矩阵，对角线上为自导纳，即与节点相连所有导纳之和，值为正；其他为互导纳，即两节点间导纳，值为负。
 
-    \(\boldsymbol{V}\) 是节点电压向量，与 \(\boldsymbol{I}\) 一一对应。
+    \(\vect{V}\) 是节点电压向量，与 \(\vect{I}\) 一一对应。
 \end{enumerate}
 \end{methodbox}
 
@@ -303,7 +317,7 @@
 
 \subsection{线性定理}
 
-线性电路中激励与响应具有线性，即 \(\boldsymbol{r}=\boldsymbol{K}\boldsymbol{e}\)，分量形式为 \(r(e)=\displaystyle\sum K_i r(e_i)\)，由此有以下定理。
+线性电路中激励与响应具有线性，即 \(\vect{r}=\vect{K}\vect{e}\)，分量形式为 \(r(e)=\displaystyle\sum K_i r(e_i)\)，由此有以下定理。
 
 \begin{enumerate}
   \item 齐性定理：\textbf{单一激励}的线性电路中，激励与响应成正比。

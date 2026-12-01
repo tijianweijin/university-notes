@@ -1,7 +1,7 @@
 \documentclass[UTF8,fontset=fandol,zihao=5]{ctexart}
 
 \usepackage[a4paper,margin=2cm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,esint}
+\usepackage{amsmath,amssymb,mathtools}
 \usepackage{booktabs,tabularx,array,longtable,multirow}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
@@ -16,7 +16,20 @@
 \usepackage{enumitem}
 \usepackage{indentfirst}
 \usepackage{fancyhdr}
-\usepackage{hyperref}
+\usepackage[psdextra]{hyperref}
+
+\usepackage{fontspec}
+\usepackage[bold-style=literal]{unicode-math}
+
+\setmainfont{NewCM10-Regular}
+\setsansfont{NewCMSans10-Regular}
+\setmonofont{NewCMMono10-Regular}
+\setmathfont[StylisticSet=2]{NewCMMath-Regular.otf}
+\setCJKmainfont[BoldFont=SourceHanSerifSC-Bold.otf,ItalicFont=FandolKai-Regular.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKsansfont[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\setCJKfamilyfont{zhsong}[BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKfamilyfont{zhhei}[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\newcommand{\vect}[1]{\symbfit{#1}}
 
 % relationbox 中知识关系图的统一样式
 \tikzset{
@@ -40,7 +53,7 @@
 \definecolor{method}{HTML}{8E5D64}
 \definecolor{methodlight}{HTML}{F8EFF1}
 
-\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main}
+\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main,pdfauthor={榆枋下}}
 \setlength{\parindent}{2em}
 \linespread{1.5}
 \setlength{\abovedisplayskip}{5pt}
@@ -50,7 +63,7 @@
 \setlist[itemize]{leftmargin=2em,itemsep=0.1em,topsep=0.2em}
 \setlist[enumerate]{leftmargin=2.3em,itemsep=0.1em,topsep=0.2em}
 
-\newfontfamily\headingfont{TeX Gyre Heros}
+\DeclareRobustCommand{\headingfont}{\sffamily}
 
 \ctexset{
   section={format=\centering\heiti\headingfont\zihao{3}\color{main},
@@ -102,7 +115,8 @@
 \begin{document}
 
 \begin{center}
-  {\heiti\headingfont\zihao{1}\color{main} 线性代数笔记}
+  \makebox[0pt][c]{{\heiti\headingfont\bfseries\zihao{1}\color{main} 线性代数笔记}}%
+  \makebox[0pt][c]{\raisebox{-1.5em}[0pt][0pt]{{\kaishu 榆枋下}}}
 \end{center}
 
 \subsection{概念间联系}
@@ -118,13 +132,13 @@
 \node (v) {含 $m$ 个向量的\\$n$ 维向量组};
 \node[below left=2.5cm and 4.0cm of v] (e) {含 $n$ 个方程的\\$m$ 元线性方程组};
 \node[below right=2.5cm and 4.0cm of v] (a) {$n\times m$ 矩阵};
-\draw[link,<->] (v)--node[above left] {$\displaystyle\sum_{i=1}^{m}x_i\bm\alpha_i=\bm\beta$} (e);
-\draw[link,<->] (v)--node[above right] {$A=(\bm\alpha_1,\bm\alpha_2,\ldots,\bm\alpha_m)$} (a);
-\draw[link] ($(e.east)+(0,0.2)$)--node[above] {增广矩阵 $(A\mathbin{:}\bm\beta)$} ($(a.west)+(0,0.2)$);
-\draw[link] ($(a.west)+(0,-0.2)$)--node[below] {$A\bm x=\bm\beta$} ($(e.east)+(0,-0.2)$);
-\node[below=3.0cm of e] (h) {齐次线性方程组\\$A\bm x=\bm0$};
-\node[below=3.0cm of a] (nh) {非齐次线性方程组\\$A\bm x=\bm\beta$};
-\draw[link,<->] (h)--node[above] {平移变换 $\pm\bm\beta$} (nh);
+\draw[link,<->] (v)--node[above left] {$\displaystyle\sum_{i=1}^{m}x_i\vect\alpha_i=\vect\beta$} (e);
+\draw[link,<->] (v)--node[above right] {$A=(\vect\alpha_1,\vect\alpha_2,\ldots,\vect\alpha_m)$} (a);
+\draw[link] ($(e.east)+(0,0.2)$)--node[above] {增广矩阵 $(A\mathbin{:}\vect\beta)$} ($(a.west)+(0,0.2)$);
+\draw[link] ($(a.west)+(0,-0.2)$)--node[below] {$A\vect x=\vect\beta$} ($(e.east)+(0,-0.2)$);
+\node[below=3.0cm of e] (h) {齐次线性方程组\\$A\vect x=\symbfup{0}$};
+\node[below=3.0cm of a] (nh) {非齐次线性方程组\\$A\vect x=\vect\beta$};
+\draw[link,<->] (h)--node[above] {平移变换 $\pm\vect\beta$} (nh);
 \end{tikzpicture}
 \end{relationbox}
 
@@ -139,7 +153,7 @@
 & $/$
 & 自然基向量组
 
-$\bm\varepsilon_i=(0,\ldots,0,1,0,\ldots,0)^{\mathrm T},\ i\in\N_+$
+$\vect\varepsilon_i=(0,\ldots,0,1,0,\ldots,0)^{\mathrm T},\ i\in\N_+$
 & 单位矩阵
 
 $\displaystyle E_r=\begin{pmatrix}
@@ -148,24 +162,24 @@ $\displaystyle E_r=\begin{pmatrix}
 \hline
 秩的标准表示
 & 最简形方程组中主元 $x_1,x_2,\ldots,x_r$ 个数
-& 极大线性无关组 $\bm\alpha_1,\bm\alpha_2,\ldots,\bm\alpha_r$ 中向量个数
+& 极大线性无关组 $\vect\alpha_1,\vect\alpha_2,\ldots,\vect\alpha_r$ 中向量个数
 & 矩阵等价标准形 $\begin{pmatrix}E_r&O\\O&O\end{pmatrix}$ 中 $E_r$ 的阶数\\
 \hline
 秩的几何意义
 & $/$
-& 向量组 $\bm\alpha_1,\bm\alpha_2,\ldots,\bm\alpha_m$ 张成的向量空间维数 $\dim V$
+& 向量组 $\vect\alpha_1,\vect\alpha_2,\ldots,\vect\alpha_m$ 张成的向量空间维数 $\dim V$
 & 将定义域 $\R^n$ 映射到的值域空间维数，$\dim\Img(A)$\\
 \hline
 零维数
 & 最简形方程组中自由变量 $x_{r+1},x_{r+2},\ldots,x_n$ 个数
-& 基础解系 $\bm\xi_1,\bm\xi_2,\ldots,\bm\xi_{n-r}$ 中向量个数
+& 基础解系 $\vect\xi_1,\vect\xi_2,\ldots,\vect\xi_{n-r}$ 中向量个数
 & $\dim\Ker(A)$
 
-$\Ker(A)=\{\bm x\mid A\bm x=\bm0\}$\\
+$\Ker(A)=\{\vect x\mid A\vect x=\symbfup{0}\}$\\
 \hline
 线性相关等价表述
-& $A\bm x=\bm0$ 有非零解
-& 向量组 $\bm\alpha_1,\bm\alpha_2,\ldots,\bm\alpha_m$ 线性相关；
+& $A\vect x=\symbfup{0}$ 有非零解
+& 向量组 $\vect\alpha_1,\vect\alpha_2,\ldots,\vect\alpha_m$ 线性相关；
 
 $r(A)<m$
 & $|A|=0$
@@ -200,27 +214,27 @@ r(A)+\nullity(A)=n.
 & $\displaystyle\sum_{j=1}^{m}a_{ij}x_j=0,\ i=1,2,\ldots,n$
 & $\displaystyle\sum_{j=1}^{m}a_{ij}x_j=b_i,\ i=1,2,\ldots,n$\\
 \cline{2-4}
-& 矩阵 & $A\bm x=\bm0$ & $A\bm x=\bm\beta$\\
+& 矩阵 & $A\vect x=\symbfup{0}$ & $A\vect x=\vect\beta$\\
 \cline{2-4}
 & 向量
-& $\displaystyle\sum_{i=1}^{m}x_i\bm\alpha_i=\bm0$
-& $\displaystyle\sum_{i=1}^{m}x_i\bm\alpha_i=\bm\beta$\\
+& $\displaystyle\sum_{i=1}^{m}x_i\vect\alpha_i=\symbfup{0}$
+& $\displaystyle\sum_{i=1}^{m}x_i\vect\alpha_i=\vect\beta$\\
 \hline
 \multirow{2}{*}{解系}
 & 条件
 & $|A|=0\Longleftrightarrow r(A)<n\Longleftrightarrow$ 有非零解
-& $r(A)=r(A\mathbin{:}\bm\beta)\Longleftrightarrow$ 方程组有解\\
+& $r(A)=r(A\mathbin{:}\vect\beta)\Longleftrightarrow$ 方程组有解\\
 \cline{2-4}
 & 通解
-& $\displaystyle\bm x=\sum_{i=1}^{n-r}k_i\bm\xi_i$
-& $\displaystyle\bm x=\bm\eta^{*}+\sum_{i=1}^{n-r}k_i\bm\xi_i$\\
+& $\displaystyle\vect x=\sum_{i=1}^{n-r}k_i\vect\xi_i$
+& $\displaystyle\vect x=\vect\eta^{*}+\sum_{i=1}^{n-r}k_i\vect\xi_i$\\
 \hline
 \multicolumn{2}{|c|}{解空间}
 & $S=\Ker(A)$
-& $S=\bm\eta^{*}+\Ker(A)$\\
+& $S=\vect\eta^{*}+\Ker(A)$\\
 \hline
 \multicolumn{2}{|c|}{联系}
-& \multicolumn{2}{c|}{$A\bm x=\bm\beta$ 的解空间可以由 $A\bm x=\bm0$ 的解空间通过平移变换得到}\\
+& \multicolumn{2}{c|}{$A\vect x=\vect\beta$ 的解空间可以由 $A\vect x=\symbfup{0}$ 的解空间通过平移变换得到}\\
 \hline
 \end{longtable}
 \normalsize
@@ -234,41 +248,41 @@ r(A)+\nullity(A)=n.
 \small
 \begin{longtable}{|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}p{4.7cm}|>{\centering\arraybackslash}p{4.7cm}|>{\centering\arraybackslash}p{4.7cm}|}
 \hline
-& 数量积（$\bm\alpha\cdot\bm\beta$ 或 $(\bm\alpha,\bm\beta)$）
-& 向量积（$\bm\alpha\times\bm\beta$）
-& 混合积 $(\bm\alpha,\bm\beta,\bm\gamma)$ 或 $[\bm\alpha,\bm\beta,\bm\gamma]$\\
+& 数量积（$\vect\alpha\cdot\vect\beta$ 或 $(\vect\alpha,\vect\beta)$）
+& 向量积（$\vect\alpha\times\vect\beta$）
+& 混合积 $(\vect\alpha,\vect\beta,\vect\gamma)$ 或 $[\vect\alpha,\vect\beta,\vect\gamma]$\\
 \hline
 定义
-& $\bm\alpha\cdot\bm\beta=|\bm\alpha||\bm\beta|\cos\langle\bm\alpha,\bm\beta\rangle$
-& $|\bm\alpha\times\bm\beta|=|\bm\alpha||\bm\beta|\sin\langle\bm\alpha,\bm\beta\rangle$
+& $\vect\alpha\cdot\vect\beta=|\vect\alpha||\vect\beta|\cos\langle\vect\alpha,\vect\beta\rangle$
+& $|\vect\alpha\times\vect\beta|=|\vect\alpha||\vect\beta|\sin\langle\vect\alpha,\vect\beta\rangle$
 
 方向满足右手定则
-& $(\bm\alpha,\bm\beta,\bm\gamma)=(\bm\alpha\times\bm\beta)\cdot\bm\gamma$\\
+& $(\vect\alpha,\vect\beta,\vect\gamma)=(\vect\alpha\times\vect\beta)\cdot\vect\gamma$\\
 \hline
 坐标表示
-& $\displaystyle\bm\alpha\cdot\bm\beta=(a_x,a_y,a_z)\begin{pmatrix}b_x\\b_y\\b_z\end{pmatrix}$
-& $\displaystyle\bm\alpha\times\bm\beta=
-\begin{vmatrix}\bm i&a_x&b_x\\\bm j&a_y&b_y\\\bm k&a_z&b_z\end{vmatrix}$
-& $\displaystyle(\bm\alpha,\bm\beta,\bm\gamma)=
+& $\displaystyle\vect\alpha\cdot\vect\beta=(a_x,a_y,a_z)\begin{pmatrix}b_x\\b_y\\b_z\end{pmatrix}$
+& $\displaystyle\vect\alpha\times\vect\beta=
+\begin{vmatrix}\vect i&a_x&b_x\\\vect j&a_y&b_y\\\vect k&a_z&b_z\end{vmatrix}$
+& $\displaystyle(\vect\alpha,\vect\beta,\vect\gamma)=
 \begin{vmatrix}a_x&b_x&c_x\\a_y&b_y&c_y\\a_z&b_z&c_z\end{vmatrix}$\\
 \hline
 向量关系
-& $\bm\alpha\cdot\bm\beta=0\Longleftrightarrow\bm\alpha\perp\bm\beta$
-& $\bm\alpha\times\bm\beta=\bm0\Longleftrightarrow\bm\alpha\parallel\bm\beta$
-& $(\bm\alpha,\bm\beta,\bm\gamma)=0\Longleftrightarrow\bm\alpha,\bm\beta,\bm\gamma$ 共面\\
+& $\vect\alpha\cdot\vect\beta=0\Longleftrightarrow\vect\alpha\perp\vect\beta$
+& $\vect\alpha\times\vect\beta=\symbfup{0}\Longleftrightarrow\vect\alpha\parallel\vect\beta$
+& $(\vect\alpha,\vect\beta,\vect\gamma)=0\Longleftrightarrow\vect\alpha,\vect\beta,\vect\gamma$ 共面\\
 \hline
 几何意义
 & 向量的模乘以另一个向量在其上的投影
 
-$\bm\alpha\cdot\bm\beta=|\bm\alpha|\Prj_{\bm\alpha}\bm\beta=|\bm\beta|\Prj_{\bm\beta}\bm\alpha$
-& $|\bm\alpha\times\bm\beta|$ 表示以两向量为邻边的平行四边形面积
-& $(\bm\alpha,\bm\beta,\bm\gamma)$ 表示以三向量为邻边的平行六面体有向体积\\
+$\vect\alpha\cdot\vect\beta=|\vect\alpha|\Prj_{\vect\alpha}\vect\beta=|\vect\beta|\Prj_{\vect\beta}\vect\alpha$
+& $|\vect\alpha\times\vect\beta|$ 表示以两向量为邻边的平行四边形面积
+& $(\vect\alpha,\vect\beta,\vect\gamma)$ 表示以三向量为邻边的平行六面体有向体积\\
 \hline
 \end{longtable}
 \normalsize
 
 \begin{method}[【方法】判断 $n$ 个 $n$ 维向量是否共面]
-计算 $|\bm\alpha_1,\bm\alpha_2,\ldots,\bm\alpha_n|$ 是否为 $0$。
+计算 $|\vect\alpha_1,\vect\alpha_2,\ldots,\vect\alpha_n|$ 是否为 $0$。
 \end{method}
 
 \subsection{矩阵}
@@ -377,9 +391,9 @@ AA^{*}=A^{*}A=|A|E.
   \item $A^{-1}$ 存在；
   \item $r(A)=n$；
   \item $\nullity(A)=0$；
-  \item $\Ker(A)=\{\bm0\}$；
+  \item $\Ker(A)=\{\symbfup{0}\}$；
   \item $A$ 的行（列）向量线性无关；
-  \item $A\bm x=\bm0$ 只有零解；
+  \item $A\vect x=\symbfup{0}$ 只有零解；
   \item $A$ 只含非零特征值。
 \end{enumerate}
 

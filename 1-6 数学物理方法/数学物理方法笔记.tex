@@ -2,8 +2,6 @@
 
 \usepackage[a4paper,margin=2cm]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
-\usepackage{upgreek}
-\usepackage[nolimits]{cmupint}
 \usepackage{booktabs,tabularx,array}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
@@ -11,6 +9,19 @@
 \usepackage{indentfirst}
 \usepackage{hyperref}
 \usepackage{tikz}
+
+\usepackage{fontspec}
+\usepackage[bold-style=literal]{unicode-math}
+
+\setmainfont{NewCM10-Regular}
+\setsansfont{NewCMSans10-Regular}
+\setmonofont{NewCMMono10-Regular}
+\setmathfont[StylisticSet=2]{NewCMMath-Regular.otf}
+\setCJKmainfont[BoldFont=SourceHanSerifSC-Bold.otf,ItalicFont=FandolKai-Regular.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKsansfont[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\setCJKfamilyfont{zhsong}[BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKfamilyfont{zhhei}[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\newcommand{\vect}[1]{\symbfit{#1}}
 
 
 \usetikzlibrary{
@@ -42,7 +53,7 @@
 \definecolor{method}{HTML}{C96A70}
 \definecolor{methodlight}{HTML}{FFF0F0}
 
-\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main}
+\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main,pdfauthor={榆枋下}}
 \setlength{\parindent}{2em}
 \linespread{1.5}
 \setlength{\abovedisplayskip}{5pt}
@@ -52,7 +63,7 @@
 \setlist[itemize]{leftmargin=2em,itemsep=0.1em,topsep=0.2em}
 \setlist[enumerate]{leftmargin=2.3em,itemsep=0.1em,topsep=0.2em}
 
-\newfontfamily\headingfont{TeX Gyre Heros}
+\DeclareRobustCommand{\headingfont}{\sffamily}
 
 \ctexset{
   section={format=\centering\heiti\headingfont\zihao{3}\color{main},
@@ -84,17 +95,301 @@
 \newcommand{\ZZ}{\mathbb{Z}}
 \newcommand{\dd}{\,\mathrm{d}}
 \newcommand{\Res}{\operatorname{Res}}
-\let\bm\boldsymbol
 
 \begin{document}
 
 \begin{center}
-  {\heiti\headingfont\zihao{1}\color{main} 数学物理方法笔记}
+  {\heiti\headingfont\bfseries\zihao{1}\color{main} 微分方程与数学物理方法笔记}\\[0.6em]
+  {\kaishu 榆枋下}
 \end{center}
 
-\section{数学物理方程}
+\section{常微分方程}
 
-\subsection{波动方程}
+\subsection{一阶常微分方程}
+
+\subsubsection{可分离变量的一阶常微分方程}
+
+若方程形如
+\[
+\frac{\dd y}{\dd x}=f(x)g(y),
+\]
+则由下式确定的隐函数为该方程的解：
+\[
+\int\frac{\dd y}{g(y)}=\int f(x)\dd x+C.
+\]
+
+\subsubsection{一阶线性微分方程}
+
+若方程形如
+\[
+\frac{\dd y}{\dd x}+P(x)y=Q(x),
+\]
+则下式即为该方程的解：
+\[
+y=\ee^{-\int P(x)\dd x}
+\left[\int Q(x)\ee^{\int P(x)\dd x}\dd x+C\right].
+\]
+
+\subsubsection{一阶常微分方程的代换法}
+
+\begin{enumerate}
+  \item 齐次微分方程
+
+若方程形如
+\[
+\frac{\dd y}{\dd x}=f\!\left(\frac yx\right),
+\]
+作代换
+\[
+u=\frac yx,
+\qquad
+\frac{\dd y}{\dd x}=u+x\frac{\dd u}{\dd x},
+\]
+得到可分离变量方程
+\[
+u+x\frac{\dd u}{\dd x}=f(u),
+\]
+即可求解。
+
+  \item Bernoulli 方程
+
+若方程形如
+\[
+\frac{\dd y}{\dd x}+P(x)y=Q(x)y^\alpha,
+\]
+两边除以 $y^\alpha$，作代换
+\[
+u=y^{1-\alpha},
+\qquad
+\frac{\dd u}{\dd x}=(1-\alpha)y^{-\alpha}\frac{\dd y}{\dd x},
+\]
+得到一阶线性微分方程
+\[
+\frac{\dd u}{\dd x}+(1-\alpha)P(x)u=(1-\alpha)Q(x),
+\]
+即可求解。
+\end{enumerate}
+
+\subsubsection{可降为一阶方程的高阶常微分方程}
+\begin{enumerate}
+  \item $y^{(n)}=f(x)$
+
+过于简单，不论。
+
+  \item $y''=f(x,y')$
+
+作代换
+\[
+p=\frac{\dd y}{\dd x},
+\]
+即可得到一阶常微分方程
+\[
+\frac{\dd p}{\dd x}=f(x,p).
+\]
+原方程通解为
+\[
+y=\int F(x,C_1)\dd x+C_2.
+\]
+
+  \item $y''=f(y,y')$
+
+作代换
+\[
+p=\frac{\dd y}{\dd x},
+\qquad
+y''=\frac{\dd p}{\dd x}
+=\frac{\dd p}{\dd y}\frac{\dd y}{\dd x}
+=p\frac{\dd p}{\dd y},
+\]
+即可得到一阶常微分方程并求解。
+
+\end{enumerate}
+
+\subsection{二阶常系数齐次常微分方程}
+
+\subsubsection{通解}
+
+写出特征方程
+\[
+\lambda^2+a_1\lambda+a_2=0,
+\]
+并求得特征根，根据下表写出通解。
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3cm}p{3.6cm}X}
+\toprule
+特征根 & 条件 & 通解 \\
+\midrule
+两个不同实根 & $\lambda_1\neq\lambda_2$ & $x=C_1\ee^{\lambda_1t}+C_2\ee^{\lambda_2t}$ \\
+两个相同实根 & $\lambda_1=\lambda_2$ & $x=(C_1t+C_2)\ee^{\lambda_1t}$ \\
+共轭复根 & $\lambda_{1,2}=\alpha\pm \ii\beta$ & $x=\ee^{\alpha t}(C_1\cos\beta t+C_2\sin\beta t)$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsubsection{特解}
+
+对于非齐次常微分方程
+\[
+x''+a_1x'+a_2x=F(t),
+\]
+需要根据 $F(t)$ 的形式确定特解形式，代回原方程求得特解。
+
+若
+\[
+F(t)=\varphi(t)\ee^{\mu t},
+\]
+其中 $\mu$ 为 $k$ 重特征根，则取
+\[
+x^*=t^k\ee^{\mu t}Z(t).
+\]
+
+若
+\[
+F(t)=\varphi(t)\ee^{\mu t}\cos\nu t
+\quad\text{或}\quad
+F(t)=\varphi(t)\ee^{\mu t}\sin\nu t,
+\]
+其中 $\mu\pm \ii\nu$ 为 $k$ 重特征根，则取
+\[
+x^*=t^k\ee^{\mu t}[Z_1(t)\cos\nu t+Z_2(t)\sin\nu t].
+\]
+其中 $Z(t)$、$Z_1(t)$ 和 $Z_2(t)$ 均为与 $\varphi(t)$ 次数相等的多项式。
+
+\section{偏微分方程}
+
+偏微分方程是含有未知多元函数及其偏导数的方程。
+
+\subsection{一阶偏微分方程}
+
+求解简单一阶偏微分方程常用偏积分法，即将除求导变量外的其他变量视为常数，
+进行积分。注意$C$项应为与其他变量有关的函数而非常数。
+
+特征线法
+
+\subsection{二阶偏微分方程}
+
+二阶偏微分方程的一般形式为
+\[
+\sum_{i,j=1}^{n}a_{ij}
+\frac{\partial^2u}{\partial x_i\partial x_j}
++\sum_{i=1}^{n}b_i\frac{\partial u}{\partial x_i}
++cu=f
+\]
+
+最常见也最好解的是二元二阶线性偏微分方程。下面只讨论二元二阶线性偏微分方程。
+
+二元二阶线性偏微分方程的一般形式为
+
+\[
+Au_{xx}+2Bu_{xy}+Cu_{yy}+Du_x+Eu_y+Gu=f
+\]
+
+把二次型写成矩阵形式$\nabla^\mathsf{T}\vect M\nabla u,
+\quad \vect M=\begin{bmatrix}A & B \\ B & C\end{bmatrix}$，
+则可以根据矩阵正定性判断二元二阶线性偏微分方程类型。
+
+\begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{cccc}
+    \toprule
+    方程类型 & 主部矩阵的定性 & 特征值之积 & 行列式 \\
+    \midrule
+    椭圆型 & 正定或负定
+    & $\lambda_1\lambda_2>0$
+    & $\det\vect M>0$ \\
+    抛物型 & 半正定或半负定（秩为 $1$）
+    & $\lambda_1\lambda_2=0$
+    & $\det\vect M=0$ \\
+    双曲型 & 不定
+    & $\lambda_1\lambda_2<0$
+    & $\det\vect M<0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+  常见的数学物理方程中，Poisson方程属于椭圆型， 扩散方程属于抛物型，波动方程属于双曲型。
+
+\subsection{解二阶偏微分方程条件}
+
+一定数量的初值条件和边界条件是解二阶偏微分方程的必要条件。
+
+\subsubsection{初值条件}
+
+对时间的求导次数决定需要初值个数。一阶时间导数方程只需要一个初值，
+而对于二阶时间导数的方程，需要两个初值，分别为初始时刻的函数值和初始时刻的时间导数值。
+
+故，Poisson方程和Laplace方程不需要初值，
+扩散方程需要一个初值条件
+\[
+\left.u(\vect r, t)\right|_{t=0} = \varphi(\vect r, t)
+\]
+波动方程需要两个初值条件，比扩散方程多一个初始导数条件
+\[
+\left.u_t(\vect r, t)\right|_{t=0} = \psi(\vect r, t)
+\]
+
+\subsubsection{边界条件}
+
+\begin{enumerate}
+  \item 第一类边界条件（Dirchlet边界条件）
+
+  \[
+  \left.u\right|_{\partial\varOmega} = f_1
+  \]
+
+  \item 第二类边界条件（Neumann边界条件）
+
+  \[
+  \left.\frac{\partial u}{\partial \vect n}\right|_{\partial\varOmega} = f_2
+  \]
+
+  \item 第三类边界条件（混合边界条件、Robin边界条件）
+
+  \[
+  \left.u+\sigma\frac{\partial u}{\partial \vect n}\right|_{\partial\varOmega} = f_3
+  \]
+
+
+\end{enumerate}
+
+\subsection{线性齐次偏微分方程解的叠加原理}
+
+设 \(L\) 为线性微分算子，且 \(u_1,u_2,\ldots,u_n\) 均为线性齐次偏微分方程$L[u]=0$的解，
+则对于任意常数 \(C_1,C_2,\ldots,C_n\)，其线性组合
+\[
+u=\sum_{k=1}^{n}C_ku_k
+\]
+
+仍为该方程的解。
+
+\subsection{常见二元二阶线性齐次偏微分方程}
+
+\subsubsection{Poisson方程}
+
+Poisson方程的一般形式为
+
+\[
+\nabla^2 u = f
+\]
+
+Laplace方程是Poisson方程的特例。$f(\vect{r})=0$时，Poisson方程退化为Laplace方程，
+即
+
+\[
+\nabla^2 u = 0
+\]
+
+\subsubsection{扩散方程}
+
+扩散方程的一般形式为
+
+\[
+\frac{\partial u}{\partial t} = a^2\nabla^2 u
+\]
+
+\subsubsection{波动方程}
 
 波动方程的一般形式为
 
@@ -102,21 +397,59 @@
 \frac{\partial^2 u}{\partial t^2} = v^2 \nabla^2 u
 \]
 
-其中$v$为波速。
+其中$v$为波速。常见波动方程有：
+\begin{enumerate}
+  \item 弦振动方程
+  
+  \[
+  \frac{\partial^2 y}{\partial t^2} = \dfrac{T}{\rho} \frac{\partial^2 y}{\partial x^2}
+  \]
 
-\subsection{Poisson方程}
+  其中波速$v=\sqrt{\dfrac{T}{\rho}}$
 
-Poisson方程的一般形式为
+  \item 传输线方程
+  
+  \[
+  \frac{\partial^2 V}{\partial t^2} = \dfrac{1}{LC} \frac{\partial^2 V}{\partial x^2}
+  \]
 
+  \[
+  \frac{\partial^2 I}{\partial t^2} = \dfrac{1}{LC} \frac{\partial^2 I}{\partial x^2}
+  \]
+
+  其中波速$v=\sqrt{\dfrac{1}{LC}}$
+
+  \item 三维电磁波方程
+  
+  \[
+  \frac{\partial^2 \vect E}{\partial t^2} = \dfrac{1}{\varepsilon\mu} \nabla^2 \vect E
+  \]
+  \[
+  \frac{\partial^2 \vect B}{\partial t^2} = \dfrac{1}{\varepsilon\mu} \nabla^2 \vect B
+  \]
+  
+  其中波速$v=\sqrt{\dfrac{1}{\varepsilon\mu}}$
+\end{enumerate}
+
+\subsubsection{Helmholtz方程}
+
+Helmholtz方程的一般形式为
 \[
-\nabla^2 u(\bm{r}) = f(\bm{r})
+\nabla^2 u + k^2 u = 0
 \]
 
-Laplace方程是Poisson方程的特例。$f(\bm{r})=0$时，Poisson方程退化为Laplace方程，
-即
+Schrödinger方程就是Helmholtz方程的一个特例，形式为
 
 \[
-\nabla^2 u(\bm{r}) = 0
+\ii\hbar \frac{\partial \varPsi}{\partial t} = \hat{H}\varPsi
 \]
+
+\section{分离变量法}
+
+\subsection{(1+1)维齐次方程分离变量法}
+
+\subsubsection{适用条件}
+
+\subsubsection{具体操作}
 
 \end{document}

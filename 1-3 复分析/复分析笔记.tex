@@ -2,8 +2,6 @@
 
 \usepackage[a4paper,margin=2cm]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
-\usepackage{upgreek}
-\usepackage[nolimits]{cmupint}
 \usepackage{booktabs,tabularx,array}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
@@ -11,6 +9,19 @@
 \usepackage{indentfirst}
 \usepackage{hyperref}
 \usepackage{tikz}
+
+\usepackage{fontspec}
+\usepackage[bold-style=literal]{unicode-math}
+
+\setmainfont{NewCM10-Regular}
+\setsansfont{NewCMSans10-Regular}
+\setmonofont{NewCMMono10-Regular}
+\setmathfont[StylisticSet=2]{NewCMMath-Regular.otf}
+\setCJKmainfont[BoldFont=SourceHanSerifSC-Bold.otf,ItalicFont=FandolKai-Regular.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKsansfont[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\setCJKfamilyfont{zhsong}[BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKfamilyfont{zhhei}[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\newcommand{\vect}[1]{\symbfit{#1}}
 
 
 \usetikzlibrary{
@@ -42,7 +53,7 @@
 \definecolor{method}{HTML}{B3797C}
 \definecolor{methodlight}{HTML}{FFF0F0}
 
-\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main}
+\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main,pdfauthor={榆枋下}}
 \setlength{\parindent}{2em}
 \linespread{1.5}
 \setlength{\abovedisplayskip}{5pt}
@@ -52,7 +63,7 @@
 \setlist[itemize]{leftmargin=2em,itemsep=0.1em,topsep=0.2em}
 \setlist[enumerate]{leftmargin=2.3em,itemsep=0.1em,topsep=0.2em}
 
-\newfontfamily\headingfont{TeX Gyre Heros}
+\DeclareRobustCommand{\headingfont}{\sffamily}
 
 \ctexset{
   section={format=\centering\heiti\headingfont\zihao{3}\color{main},
@@ -88,7 +99,8 @@
 \begin{document}
 
 \begin{center}
-  {\heiti\headingfont\zihao{1}\color{main} 复分析笔记}
+  {\heiti\headingfont\bfseries\zihao{1}\color{main} 复分析笔记}\\[0.6em]
+  {\kaishu 榆枋下}
 \end{center}
 
 \begin{relationbox}
@@ -183,9 +195,9 @@ Euclid空间$\RR^2$有了更丰富的结构。
 
     对 \(z\neq0\)：
     \[
-      \arg z\in(-\uppi,\uppi],
+      \arg z\in(-\symup{\pi},\symup{\pi}],
       \qquad
-      \operatorname{Arg}z=\arg z+2k\uppi,
+      \operatorname{Arg}z=\arg z+2k\symup{\pi},
       \quad k\in\mathbb Z.
     \]
 
@@ -193,12 +205,12 @@ Euclid空间$\RR^2$有了更丰富的结构。
     \arg z=
     \begin{cases}
       \arctan\dfrac{y}{x}, & x>0,\\[4pt]
-      \arctan\dfrac{y}{x}+\uppi, & x<0,\ y>0,\\[4pt]
-      \arctan\dfrac{y}{x}-\uppi, & x<0,\ y<0,\\[4pt]
-      \dfrac{\uppi}{2}, & x=0,\ y>0,\\[4pt]
-      -\dfrac{\uppi}{2}, & x=0,\ y<0,\\[4pt]
+      \arctan\dfrac{y}{x}+\symup{\pi}, & x<0,\ y>0,\\[4pt]
+      \arctan\dfrac{y}{x}-\symup{\pi}, & x<0,\ y<0,\\[4pt]
+      \dfrac{\symup{\pi}}{2}, & x=0,\ y>0,\\[4pt]
+      -\dfrac{\symup{\pi}}{2}, & x=0,\ y<0,\\[4pt]
       0, & y=0,\ x>0,\\[4pt]
-      \uppi, & y=0,\ x<0.
+      \symup{\pi}, & y=0,\ x<0.
     \end{cases}
     \]
     计算部分其实直接画图算也没什么不好的。
@@ -270,7 +282,7 @@ Euclid空间$\RR^2$有了更丰富的结构。
 \[
 \ln z
 =\ln|z|+\ii\operatorname{Arg}z
-=\ln|z|+\ii\bigl(\arg z+2k\uppi\bigr),
+=\ln|z|+\ii\bigl(\arg z+2k\symup{\pi}\bigr),
 \qquad k\in\mathbb Z.
 \]
 
@@ -300,8 +312,8 @@ $\operatorname{Arg}z$的多值性造就了$\ln z$的多值性。
 \toprule
 函数 & 奇偶性 & 周期性 & 零点 \\
 \midrule
-\(\sin z\) & 奇 & $2\uppi$ & $n\uppi$ \\
-\(\cos z\) & 偶 & $2\uppi$ & $n\uppi + \frac{\uppi}{2}$ \\
+\(\sin z\) & 奇 & $2\symup{\pi}$ & $n\symup{\pi}$ \\
+\(\cos z\) & 偶 & $2\symup{\pi}$ & $n\symup{\pi} + \frac{\symup{\pi}}{2}$ \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -421,7 +433,7 @@ $\operatorname{Arg}z$的多值性造就了$\ln z$的多值性。
   \oint_l \frac{\mathrm{d}z}{(z-a)^n}
   =
   \begin{cases}
-  2\uppi\ii, & n=1, \\[6pt]
+  2\symup{\pi}\ii, & n=1, \\[6pt]
   0, & n \in \ZZ \, \text{且} \, n \ne 1
   \end{cases}
   \]
@@ -455,7 +467,7 @@ $\operatorname{Arg}z$的多值性造就了$\ln z$的多值性。
     f(z)=\frac{2z-1}{z^2-z}=\frac{1}{z}+\frac{1}{z-1}
     \]
     \[
-    \oint_{C}f(z)\dd z=\oint_{C}\frac{1}{z}\dd z+\oint_{C}\frac{1}{z-1}\dd z=2\uppi\ii+0=2\uppi\ii,\qquad
+    \oint_{C}f(z)\dd z=\oint_{C}\frac{1}{z}\dd z+\oint_{C}\frac{1}{z-1}\dd z=2\symup{\pi}\ii+0=2\symup{\pi}\ii,\qquad
     C=\left\{z\left|\left|z\right|=\frac{1}{2}\right.\right\}
     \]
 
@@ -465,13 +477,13 @@ $\operatorname{Arg}z$的多值性造就了$\ln z$的多值性。
   \item Cauchy积分公式
   
   \[
-  f(z)=\frac{1}{2\uppi\ii}\oint_{C}\frac{f(\xi)}{\xi-z}\dd \xi
+  f(z)=\frac{1}{2\symup{\pi}\ii}\oint_{C}\frac{f(\xi)}{\xi-z}\dd \xi
   \]
 
   \begin{methodbox}[【技巧】运用Cauchy积分公式计算定积分]
     常运用
     \[
-    \frac{1}{2\uppi\ii}\oint_{C}\frac{f(\xi)}{\xi-z}\dd \xi=2\uppi\ii f(z)
+    \frac{1}{2\symup{\pi}\ii}\oint_{C}\frac{f(\xi)}{\xi-z}\dd \xi=2\symup{\pi}\ii f(z)
     \]
     将奇点单独移到分母，其他部分均移到分子，即可构造出$f(\xi)$去计算奇点定积分。例：
     \[
@@ -480,7 +492,7 @@ $\operatorname{Arg}z$的多值性造就了$\ln z$的多值性。
     \[
     \oint_{C}\frac{1}{z(z^2+1)}
     =\oint_{C}\frac{\dfrac{1}{z(z+\ii)}}{z-\ii}
-    =2\uppi\ii\cdot\left. \frac{1}{z(z+\ii)} \right|_{z=\ii} = -\uppi\ii
+    =2\symup{\pi}\ii\cdot\left. \frac{1}{z(z+\ii)} \right|_{z=\ii} = -\symup{\pi}\ii
     \]
     此外请注意路径方向，这决定积分正负！
   \end{methodbox}
@@ -489,7 +501,7 @@ $\operatorname{Arg}z$的多值性造就了$\ln z$的多值性。
   
   \[
   f^{(n)}(z)=\oint_{C}\frac{f(\xi)}{\left(\xi-z\right)^(n+1)}\dd \xi
-  =\frac{n!}{2\uppi\ii}f(z)
+  =\frac{n!}{2\symup{\pi}\ii}f(z)
   \]
 
   \begin{methodbox}
@@ -577,12 +589,12 @@ $\operatorname{Arg}z$的多值性造就了$\ln z$的多值性。
 \begin{enumerate}
   \item 定义：$f(z)$在$\mathring{U}(z_0)$内Laurent展开式中$-1$次项的系数。
   
-  \item 记法：$\displaystyle\Res(f,z_0)=c_{-1}=\dfrac{1}{2\uppi\ii}\oint_{C}f(z)\dd z$。
+  \item 记法：$\displaystyle\Res(f,z_0)=c_{-1}=\dfrac{1}{2\symup{\pi}\ii}\oint_{C}f(z)\dd z$。
 
   \item 留数定理：$f(z)$在区域$D$内有$n$个孤立奇点，则
   
   \[
-  \oint_{\partial D}f(z)\dd z=2\uppi\ii\sum_{k=1}^{n}\Res(f(z),\,z_k)
+  \oint_{\partial D}f(z)\dd z=2\symup{\pi}\ii\sum_{k=1}^{n}\Res(f(z),\,z_k)
   \]
 
   \item 扩充复平面留数定理：
@@ -650,7 +662,7 @@ $\operatorname{Arg}z$的多值性造就了$\ln z$的多值性。
   则有
 
   \[
-  \int_{0}^{2\uppi} f(\cos\theta,\sin\theta)\dd\theta = \oint_{|z|=1} f\left(\frac{z+z^{-1}}{2},\frac{z-z^{-1}}{2\ii}\right)\frac{\dd z}{\ii z}
+  \int_{0}^{2\symup{\pi}} f(\cos\theta,\sin\theta)\dd\theta = \oint_{|z|=1} f\left(\frac{z+z^{-1}}{2},\frac{z-z^{-1}}{2\ii}\right)\frac{\dd z}{\ii z}
   \]
   
   注意\textbf{积分限}，只取\textbf{单位圆内奇点}。
@@ -658,7 +670,7 @@ $\operatorname{Arg}z$的多值性造就了$\ln z$的多值性。
   \item 求无穷区间有理定积分
   
   \[
-  \int_{-\infty}^{+\infty} \frac{P(x)}{Q(x)}\dd x = \oint_{C_R} \frac{P(z)}{Q(z)}\dd z = 2\uppi\ii\sum_{j=1}^{n}\Res(f(z),\,z_j)
+  \int_{-\infty}^{+\infty} \frac{P(x)}{Q(x)}\dd x = \oint_{C_R} \frac{P(z)}{Q(z)}\dd z = 2\symup{\pi}\ii\sum_{j=1}^{n}\Res(f(z),\,z_j)
   \]
 
   其中
@@ -671,7 +683,7 @@ $\operatorname{Arg}z$的多值性造就了$\ln z$的多值性。
   \item 求无穷区间指数定积分
 
   \[
-  \int_{-\infty}^{+\infty} \frac{P(x)}{Q(x)}\ee^{\ii mx}\dd x = \oint_{C_R} \frac{P(z)}{Q(z)}\dd z = 2\uppi\ii\sum_{j=1}^{n}\Res(f(z),\,z_j)
+  \int_{-\infty}^{+\infty} \frac{P(x)}{Q(x)}\ee^{\ii mx}\dd x = \oint_{C_R} \frac{P(z)}{Q(z)}\dd z = 2\symup{\pi}\ii\sum_{j=1}^{n}\Res(f(z),\,z_j)
   \]
 
   其中

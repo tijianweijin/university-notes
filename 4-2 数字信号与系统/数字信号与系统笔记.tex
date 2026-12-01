@@ -2,8 +2,6 @@
 
 \usepackage[a4paper,margin=2cm]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
-\usepackage{upgreek}
-\usepackage[nolimits]{cmupint}
 \usepackage{booktabs,tabularx,array}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
@@ -14,6 +12,19 @@
 
 \usepackage{tikz}
 \usepackage{diagbox}
+
+\usepackage{fontspec}
+\usepackage[bold-style=literal]{unicode-math}
+
+\setmainfont{NewCM10-Regular}
+\setsansfont{NewCMSans10-Regular}
+\setmonofont{NewCMMono10-Regular}
+\setmathfont[StylisticSet=2]{NewCMMath-Regular.otf}
+\setCJKmainfont[BoldFont=SourceHanSerifSC-Bold.otf,ItalicFont=FandolKai-Regular.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKsansfont[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\setCJKfamilyfont{zhsong}[BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKfamilyfont{zhhei}[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\newcommand{\vect}[1]{\symbfit{#1}}
 
 \newcolumntype{W}[1]{%
   >{\hsize=#1\hsize\linewidth=\hsize
@@ -80,7 +91,7 @@
 \definecolor{method}{HTML}{8099B3}
 \definecolor{methodlight}{HTML}{f0f6ff}
 
-\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main}
+\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main,pdfauthor={榆枋下}}
 \setlength{\parindent}{2em}
 \linespread{1.5}
 \setlength{\abovedisplayskip}{5pt}
@@ -90,7 +101,7 @@
 \setlist[itemize]{leftmargin=2em,itemsep=0.1em,topsep=0.2em}
 \setlist[enumerate]{leftmargin=2.3em,itemsep=0.1em,topsep=0.2em}
 
-\newfontfamily\headingfont{TeX Gyre Heros}
+\DeclareRobustCommand{\headingfont}{\sffamily}
 
 \ctexset{
   section={format=\centering\heiti\headingfont\zihao{3}\color{main},
@@ -122,7 +133,7 @@
 \newcommand{\QQ}{\mathbb{Q}}
 \newcommand{\ZZ}{\mathbb{Z}}
 \newcommand{\dd}{\,\mathrm{d}}
-\newcommand{\ppi}{\,\uppi\,}
+\newcommand{\ppi}{\,\symup{\pi}\,}
 \newcommand{\FF}{\mathcal{F}}
 \newcommand{\LL}{\mathcal{L}}
 \newcommand{\Sa}{\operatorname{Sa}}
@@ -135,14 +146,13 @@
 \newcommand{\dft}{\operatorname{DFT}}
 \newcommand{\idfs}{\operatorname{IDFS}}
 \newcommand{\idft}{\operatorname{IDFT}}
-\newcommand{\vect}[1]{\boldsymbol{#1}}
 
-\newfontfamily\russianfont{DejaVu Sans}
 
 \begin{document}
 
 \begin{center}
-  {\heiti\headingfont\zihao{1}\color{main} 数字信号与系统笔记}
+  {\heiti\headingfont\bfseries\zihao{1}\color{main} 数字信号与系统笔记}\\[0.6em]
+  {\kaishu 榆枋下}
 \end{center}
 
 \section{模数转换}
@@ -165,7 +175,7 @@
 
   \item 频域分析
   
-  设取样角频率为$\varOmega_{\mathrm{s}}=\dfrac{2\uppi}{T_{\mathrm{s}}}$，
+  设取样角频率为$\varOmega_{\mathrm{s}}=\dfrac{2\symup{\pi}}{T_{\mathrm{s}}}$，
   由乘法的Fourier变换性质可知，取样信号的频域表示为：
 
   \[
@@ -189,7 +199,7 @@
   \begin{itemize}
     \item $f(at) \longrightarrow \dfrac{1}{|a|}F\left(\dfrac{\varOmega}{a}\right)$，$a\varOmega_{\max}$
     \item $f_1(t) \ast f_2(t) \longrightarrow F_1(\varOmega)F_2(\varOmega)$，$\max\left\{\varOmega_{1\max},\,\varOmega_{2\max}\right\}$
-    \item $f_1(t)f_2(t) \longrightarrow \dfrac{1}{2\uppi} F_1(\varOmega) \ast F_2(\varOmega)$，$\varOmega_{1\max} + \varOmega_{2\max}$
+    \item $f_1(t)f_2(t) \longrightarrow \dfrac{1}{2\symup{\pi}} F_1(\varOmega) \ast F_2(\varOmega)$，$\varOmega_{1\max} + \varOmega_{2\max}$
   \end{itemize}
   
 \end{methodbox}
@@ -209,7 +219,7 @@
   \item 内插公式
   
   \[
-  x(t) = T\hat{x}(t) \ast 2f_{\mathrm{c}}\Sa(2\uppi f_{\mathrm{c}} t) = 2f_{\mathrm{c}}T\sum_{k=-\infty}^{+\infty} x(kT_{\mathrm{s}}) \Sa \left [ 2\uppi f_{\mathrm{c}}(t-kT_{\mathrm{s}}) \right ]
+  x(t) = T\hat{x}(t) \ast 2f_{\mathrm{c}}\Sa(2\symup{\pi} f_{\mathrm{c}} t) = 2f_{\mathrm{c}}T\sum_{k=-\infty}^{+\infty} x(kT_{\mathrm{s}}) \Sa \left [ 2\symup{\pi} f_{\mathrm{c}}(t-kT_{\mathrm{s}}) \right ]
   \]
 
   \item 内插频率
@@ -227,7 +237,7 @@
   \item 内插公式
   
   \[
-  X(\ee^{\jj\omega}) = \sum_{k=0}^{N-1}X[k]\varPhi\left(\omega-\frac{2\uppi k}{n}\right),
+  X(\ee^{\jj\omega}) = \sum_{k=0}^{N-1}X[k]\varPhi\left(\omega-\frac{2\symup{\pi} k}{n}\right),
   \qquad \varPhi(\omega)=\frac{1}{N}\ee^{-\jj\frac{N-1}{2}\omega}\frac{\sin\dfrac{N\omega}{2}}{\sin\dfrac{\omega}{2}}
   \]
 
@@ -319,9 +329,9 @@
   \begin{methodbox}[离散时间信号序列的周期性]
     若$x[n+N]=x[n]$，则称$x[n]$为周期序列，周期为$N$。
 
-    若$x[n]$为正弦信号，则$x[n]$为周期信号当且仅当$\dfrac{2\uppi}{\omega}\in \QQ$，即$\omega = \dfrac{N}{m}\uppi, N,\,m \in \ZZ $。
+    若$x[n]$为正弦信号，则$x[n]$为周期信号当且仅当$\dfrac{2\symup{\pi}}{\omega}\in \QQ$，即$\omega = \dfrac{N}{m}\symup{\pi}, N,\,m \in \ZZ $。
 
-    周期计算方式为$N=m\dfrac{2\uppi}{\omega},\,m \in \ZZ$。
+    周期计算方式为$N=m\dfrac{2\symup{\pi}}{\omega},\,m \in \ZZ$。
   \end{methodbox}
 
 \end{enumerate}
@@ -429,7 +439,7 @@ X(e^{\jj\omega}) = \FF \left\{ x[n] \right\} = \sum_{n=-\infty}^{\infty} x[n] e^
 其反变换为
 
 \[
-x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\jj\omega}) \ee^{\jj n\omega}\dd\omega
+x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\symup{\pi}}^{\symup{\pi}} X(e^{\jj\omega}) \ee^{\jj n\omega}\dd\omega
 \]
 
 \subsubsection{离散时间Fourier变换性质}
@@ -512,7 +522,7 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
   \item Parseval定理
   
   \[
-  \sum_{-\infty}^{+\infty} |x[n]|^2 = \frac{1}{2\uppi} \int_{-\uppi}^{\uppi} |X(\ee^{\jj\omega})|^2 \dd \omega
+  \sum_{-\infty}^{+\infty} |x[n]|^2 = \frac{1}{2\symup{\pi}} \int_{-\symup{\pi}}^{\symup{\pi}} |X(\ee^{\jj\omega})|^2 \dd \omega
   \]
 
 \end{enumerate}
@@ -529,7 +539,7 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
 \zf\left\{x[n]\right\}=\sum_{n=-\infty}^{\infty} x[n] z^n
 \]
 \[
-\zf^{-1}\left\{X(z)\right\}=\oint\frac{1}{2\uppi\jj} X(z) z^{n-1} \dd z
+\zf^{-1}\left\{X(z)\right\}=\oint\frac{1}{2\symup{\pi}\jj} X(z) z^{n-1} \dd z
 \]
 
   \item 收敛域（Region of Convergence，ROC）
@@ -619,7 +629,7 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
     & $\text{ROC} \supseteq R_1 \cap R_2$ \\
 
     复频域卷积
-    & $\displaystyle\zf\left\{x_1[n]x_2[n]\right\}=\dfrac{1}{2\uppi\jj} \oint X_1(v)X_2\left(\dfrac{z}{v}\right)\dd v$
+    & $\displaystyle\zf\left\{x_1[n]x_2[n]\right\}=\dfrac{1}{2\symup{\pi}\jj} \oint X_1(v)X_2\left(\dfrac{z}{v}\right)\dd v$
     &  \\
     \bottomrule
   \end{tabularx}
@@ -675,14 +685,14 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
   \item 复指数序列正交性
   
   \[
-  \sum_{k=0}^{N-1}\ee^{\jj\frac{2\uppi}{N}k(r-m)}=
+  \sum_{k=0}^{N-1}\ee^{\jj\frac{2\symup{\pi}}{N}k(r-m)}=
   \left\{\begin{aligned}
     N, \quad &r = m \\
     0, \quad &r \neq m
   \end{aligned}\right.
   \]
 
-  记$\ee^{\jj\frac{2\uppi}{N}}$为$W_N$，有
+  记$\ee^{\jj\frac{2\symup{\pi}}{N}}$为$W_N$，有
   \[
   \sum_{k=0}^{N-1}W_N^{kr}\times W_N^{-km}=
   \left\{\begin{aligned}
@@ -710,11 +720,11 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
   \item 定义
   
   \[
-  \dfs\left\{x[n]\right\} = \sum_{n=0}^{N-1} x[n] \ee^{-\jj\frac{2\uppi}{N}kn}
+  \dfs\left\{x[n]\right\} = \sum_{n=0}^{N-1} x[n] \ee^{-\jj\frac{2\symup{\pi}}{N}kn}
   = \sum_{n=0}^{N-1} x[n] W_N^{kn}
   \]
   \[
-  \idfs\left\{X[k]\right\} = \frac{1}{N} \sum_{k=0}^{N-1} X[k] \ee^{\jj\frac{2\uppi}{N}kn}
+  \idfs\left\{X[k]\right\} = \frac{1}{N} \sum_{k=0}^{N-1} X[k] \ee^{\jj\frac{2\symup{\pi}}{N}kn}
   = \frac{1}{N} \sum_{k=0}^{N-1} X[k] W_N^{-kn}
   \]
   
@@ -731,8 +741,8 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
     \end{aligned}\right.
     \]
 
-    \item 取样频率满足$\omega_0 < \dfrac{2\uppi}{N}$，
-    即$\varOmega_0 < \dfrac{2\uppi}{NT}$。
+    \item 取样频率满足$\omega_0 < \dfrac{2\symup{\pi}}{N}$，
+    即$\varOmega_0 < \dfrac{2\symup{\pi}}{NT}$。
 
     \item 分辨率
     
@@ -797,11 +807,11 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\uppi}^{\uppi} X(e^{\
   \item 定义
   
   \[
-  \dft\left\{x[n]\right\} = \sum_{n=0}^{N-1} x[n] \ee^{-\jj\frac{2\uppi}{N}kn}
+  \dft\left\{x[n]\right\} = \sum_{n=0}^{N-1} x[n] \ee^{-\jj\frac{2\symup{\pi}}{N}kn}
   = \sum_{n=0}^{N-1} x[n] W_N^{kn}
   \]
   \[
-  \idft\left\{X[k]\right\} = \frac{1}{N} \sum_{k=0}^{N-1} X[k] \ee^{\jj\frac{2\uppi}{N}kn}
+  \idft\left\{X[k]\right\} = \frac{1}{N} \sum_{k=0}^{N-1} X[k] \ee^{\jj\frac{2\symup{\pi}}{N}kn}
   = \frac{1}{N} \sum_{k=0}^{N-1} X[k] W_N^{-kn}
   \]
 
@@ -1211,7 +1221,7 @@ Butterworth逼近
 
     \item 求滤波器极点
     \[
-    p_k=\exp\left[\displaystyle\jj\dfrac{\uppi}{2}+\displaystyle\jj\dfrac{(2k+1)\uppi}{2N}\right], \quad k=0,\,1,\,\ldots,\,2N-1
+    p_k=\exp\left[\displaystyle\jj\dfrac{\symup{\pi}}{2}+\displaystyle\jj\dfrac{(2k+1)\symup{\pi}}{2N}\right], \quad k=0,\,1,\,\ldots,\,2N-1
     \]
 
     \item 求滤波器传递函数
@@ -1230,7 +1240,7 @@ Butterworth逼近
   \end{enumerate}
 \end{methodbox}
 
-\subsubsection{\russianfont Чебышёв滤波器（略）}
+\subsubsection{Чебышёв滤波器（略）}
 
 \subsubsection{椭圆滤波器（略）}
 

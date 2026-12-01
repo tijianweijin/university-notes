@@ -2,20 +2,28 @@
 
 \usepackage[a4paper,margin=2cm]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
-\usepackage{upgreek}
-\usepackage[nolimits]{cmupint}
 \usepackage{booktabs,tabularx,array}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
 \usepackage{indentfirst}
-\usepackage{hyperref}
+\usepackage[psdextra]{hyperref}
 \usepackage{tikz}
 \usepackage{pdflscape}
-\usepackage{bm}
 
-\newfontfamily\russiansans{CMU Sans Serif}
-\newfontfamily{\russianserif}{CMU Serif}
+\usepackage{fontspec}
+\usepackage[bold-style=literal]{unicode-math}
+
+\setmainfont{NewCM10-Regular}
+\setsansfont{NewCMSans10-Regular}
+\setmonofont{NewCMMono10-Regular}
+\setmathfont[StylisticSet=2]{NewCMMath-Regular.otf}
+\setCJKmainfont[BoldFont=SourceHanSerifSC-Bold.otf,ItalicFont=FandolKai-Regular.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKsansfont[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\setCJKfamilyfont{zhsong}[BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKfamilyfont{zhhei}[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\newcommand{\vect}[1]{\symbfit{#1}}
+
 
 \usetikzlibrary{
   positioning,
@@ -46,7 +54,7 @@
 \definecolor{method}{HTML}{B3797C}
 \definecolor{methodlight}{HTML}{FFF0F0}
 
-\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main}
+\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main,pdfauthor={榆枋下}}
 \setlength{\parindent}{2em}
 \linespread{1.5}
 \setlength{\abovedisplayskip}{5pt}
@@ -56,7 +64,7 @@
 \setlist[itemize]{leftmargin=2em,itemsep=0.1em,topsep=0.2em}
 \setlist[enumerate]{leftmargin=2.3em,itemsep=0.1em,topsep=0.2em}
 
-\newfontfamily\headingfont{TeX Gyre Heros}
+\DeclareRobustCommand{\headingfont}{\sffamily}
 
 \ctexset{
   section={format=\centering\heiti\headingfont\zihao{3}\color{main},
@@ -87,13 +95,13 @@
 \newcommand{\RR}{\mathbb{R}}
 \newcommand{\dd}{\,\mathrm{d}}
 \newcommand{\FF}{\mathcal{F}}
-\newcommand{\vect}[1]{\bm{#1}}
 \newcommand{\Cov}{\operatorname{Cov}}
 
 \begin{document}
 
 \begin{center}
-  {\heiti\headingfont\zihao{1}\color{main} 概率论与数理统计笔记}
+  {\heiti\headingfont\bfseries\zihao{1}\color{main} 概率论与数理统计笔记}\\[0.6em]
+  {\kaishu 榆枋下}
 \end{center}
 
 \begin{relationbox}
@@ -106,7 +114,7 @@
 
 \section{概率论}
 
-\subsection{\russiansans Колмогоров公理化概率论}
+\subsection{Колмогоров公理化概率论}
 
 \subsubsection{样本空间$\varOmega$}
 
@@ -381,21 +389,21 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
     \midrule
     \shortstack[c]{均匀分布\\$U(a,b)$} & $\displaystyle f(x)=\frac{1}{b-a},\ x\in\left[a,\,b\right]$ & $F(x)=\dfrac{x-a}{b-a}$ & $E(X)=\dfrac{a+b}{2}$ & $\dfrac{(b-a)^2}{12}$ \\
     \shortstack[c]{指数分布\\$\operatorname{Exp}(\theta)$} & $\displaystyle f(x)=\dfrac{1}{\theta} \ee^{-\frac{1}{\theta} x},\ x>0$ & $F(x)=1-\ee^{-\frac{1}{\theta} x}$ & $E(X)=\theta$ & $\theta^2$ \\
-    \shortstack[c]{正态分布\\$N(\mu,\sigma^2)$} & $\displaystyle f(x)=\frac{1}{\sigma \sqrt{2 \uppi}} \ee^{-\frac{(x-\mu)^2}{2 \sigma^2}}$ & $F(x)=P(X\leq x)$ & $E(X)=\mu$ & $\sigma^2$ \\
-    \shortstack[c]{标准正态\\$N(0,1)$} & $\displaystyle \varphi(x)=\frac{1}{\sqrt{2 \uppi}} \ee^{-\frac{x^2}{2}}$ & $\varPhi(x)=P(X\leq x)$ & $E(X)=0$ & $D(X)=1$ \\
+    \shortstack[c]{正态分布\\$N(\mu,\sigma^2)$} & $\displaystyle f(x)=\frac{1}{\sigma \sqrt{2 \symup{\pi}}} \ee^{-\frac{(x-\mu)^2}{2 \sigma^2}}$ & $F(x)=P(X\leq x)$ & $E(X)=\mu$ & $\sigma^2$ \\
+    \shortstack[c]{标准正态\\$N(0,1)$} & $\displaystyle \varphi(x)=\frac{1}{\sqrt{2 \symup{\pi}}} \ee^{-\frac{x^2}{2}}$ & $\varPhi(x)=P(X\leq x)$ & $E(X)=0$ & $D(X)=1$ \\
     \bottomrule
   \end{tabularx}
 \end{center}
 
 \begin{methodbox}[Gauss积分公式]
   \[
-  \int_{-\infty}^{+\infty} \ee^{-x^2}\dd x=\sqrt{\uppi}
+  \int_{-\infty}^{+\infty} \ee^{-x^2}\dd x=\sqrt{\symup{\pi}}
   \]
   
   对于一般函数$f(x)=\ee^{-ax^2+bx+c}$，有
 
   \[
-  \int_{-\infty}^{+\infty} \ee^{-ax^2+bx+c}\dd x=\sqrt{\frac{\uppi}{a}}\ee^{\frac{b^2}{4a}+c}
+  \int_{-\infty}^{+\infty} \ee^{-ax^2+bx+c}\dd x=\sqrt{\frac{\symup{\pi}}{a}}\ee^{\frac{b^2}{4a}+c}
   \]
 \end{methodbox}
 
@@ -409,11 +417,11 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
     \midrule
     \shortstack[c]{2维均匀分布\\$U_G$} & & &\\
     \shortstack[c]{$n$维正态分布\\$N_n(\vect\mu,\vect\varSigma)$} 
-    & $ \displaystyle f(\vect x)=(2\uppi)^{-\frac{n}{2}}|\vect \varSigma|^{-\frac{1}{2}} \operatorname{exp}\left[-\frac{1}{2}(\vect x- \vect \mu)^{\top}\vect \varSigma^{-1}(\vect x-\vect\mu)\right] $ 
+    & $ \displaystyle f(\vect x)=(2\symup{\pi})^{-\frac{n}{2}}|\vect \varSigma|^{-\frac{1}{2}} \operatorname{exp}\left[-\frac{1}{2}(\vect x- \vect \mu)^{\top}\vect \varSigma^{-1}(\vect x-\vect\mu)\right] $ 
     & $\vect\mu$ & $\vect\varSigma$ \\
-    \shortstack[c]{$n$维标准正态\\$N_n(\vect 0,\vect I_n)$} 
-    & $ \displaystyle \varphi(\vect x)=(2\uppi)^{-\frac{n}{2}}\operatorname{exp}\left(-\frac{1}{2}\vect x^{\top}\vect x\right) $ 
-    & $\vect 0$ & $\vect I_n$ \\
+    \shortstack[c]{$n$维标准正态\\$N_n(\symbfup{0},\vect I_n)$} 
+    & $ \displaystyle \varphi(\vect x)=(2\symup{\pi})^{-\frac{n}{2}}\operatorname{exp}\left(-\frac{1}{2}\vect x^{\top}\vect x\right) $ 
+    & $\symbfup{0}$ & $\vect I_n$ \\
     \bottomrule
   \end{tabularx}
 \end{center}
@@ -461,7 +469,7 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
   \]
 
   \begin{methodbox}
-  两正交Gauss函数之和的包络服从Rayleigh分布，满足$E(X)=\sigma\sqrt{\dfrac{\uppi}{2}}$。
+  两正交Gauss函数之和的包络服从Rayleigh分布，满足$E(X)=\sigma\sqrt{\dfrac{\symup{\pi}}{2}}$。
   \end{methodbox}
 
   \item 性质
@@ -553,7 +561,7 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
     \item 若$C \ne E(X)$，则$D(X) < E[(X - C)^2]$
   \end{enumerate}
 
-  \item \russianserif Чебышёв不等式
+  \item Чебышёв不等式
   
   对于任意$\varepsilon>0$，有
 
@@ -561,7 +569,7 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
   P(|X - E(X)| \geq \varepsilon) \leq \frac{D(X)}{\varepsilon^2}
   \]
 
-  \textbf{{\russiansans Чебышёв}不等式是目前估计概率唯一方法！}
+  \textbf{{Чебышёв}不等式是目前估计概率唯一方法！}
 \end{enumerate}
 
 \subsubsection{协方差Cov}
@@ -637,14 +645,14 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
 高阶矩存在，低阶矩必存在。
 \end{enumerate}
 
-\subsubsection{协方差矩阵\texorpdfstring{$\boldsymbol{C}$}{C}}
+\subsubsection{协方差矩阵\texorpdfstring{$\vect{C}$}{C}}
 
 \begin{enumerate}
   
   \item 定义
   
   \[
-      \boldsymbol{C}
+      \vect{C}
     =\begin{pmatrix}
         D(X_1) & \cdots & \operatorname{Cov}(X_1,X_n)\\
         \vdots & \ddots & \vdots\\
@@ -690,7 +698,7 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
 
   这表明当$n$足够大时，频率稳定于概率，即$n\to\infty,\quad\dfrac{n_A}{n}\to p$。
 
-  \item {\russianserif Чебышёв}大数定律
+  \item {Чебышёв}大数定律
   
   条件：1. 独立 2. $\mu$、$\sigma^2$ 3. 方差一致上界
 
@@ -705,7 +713,7 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
 
   \item 弱大数定律
   
-  又称大数定律、{\russianserif Хинчин}大数定律。
+  又称大数定律、{Хинчин}大数定律。
 
   条件：1. 独立 2. $\mu$ 3. 同分布
 
@@ -753,10 +761,10 @@ P\left(
 =\varPhi(x)
 \]
 
-\subsubsection{\russiansans{Ляпунов}中心极限定理}
+\subsubsection{{Ляпунов}中心极限定理}
 
 记$\mu_k=E(X_k)$，$\sigma_k^2=D(X_k)$并令$\displaystyle B_n^2=\sum_{k=1}^{n}\sigma_k^2$。
-若满足\russianserif{Ляпунов}条件
+若满足{Ляпунов}条件
 
 \[
 \exists\delta>0, \quad\text{使得}

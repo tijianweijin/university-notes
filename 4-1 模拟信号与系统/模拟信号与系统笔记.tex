@@ -2,8 +2,6 @@
 
 \usepackage[a4paper,margin=2cm]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
-\usepackage{upgreek}
-\usepackage[nolimits]{cmupint}
 \usepackage{booktabs,tabularx,array}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
@@ -14,6 +12,19 @@
 
 \usepackage{tikz}
 \usepackage{diagbox}
+
+\usepackage{fontspec}
+\usepackage[bold-style=literal]{unicode-math}
+
+\setmainfont{NewCM10-Regular}
+\setsansfont{NewCMSans10-Regular}
+\setmonofont{NewCMMono10-Regular}
+\setmathfont[StylisticSet=2]{NewCMMath-Regular.otf}
+\setCJKmainfont[BoldFont=SourceHanSerifSC-Bold.otf,ItalicFont=FandolKai-Regular.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKsansfont[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\setCJKfamilyfont{zhsong}[BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKfamilyfont{zhhei}[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\newcommand{\vect}[1]{\symbfit{#1}}
 
 \newcolumntype{W}[1]{%
   >{\hsize=#1\hsize\linewidth=\hsize
@@ -49,7 +60,7 @@
 \definecolor{methodlight}{HTML}{f0f6ff}
 \definecolor{black}{HTML}{000000}
 
-\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main}
+\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main,pdfauthor={榆枋下}}
 \setlength{\parindent}{2em}
 \linespread{1.5}
 \setlength{\abovedisplayskip}{5pt}
@@ -59,7 +70,7 @@
 \setlist[itemize]{leftmargin=2em,itemsep=0.1em,topsep=0.2em}
 \setlist[enumerate]{leftmargin=2.3em,itemsep=0.1em,topsep=0.2em}
 
-\newfontfamily\headingfont{TeX Gyre Heros}
+\DeclareRobustCommand{\headingfont}{\sffamily}
 
 \ctexset{
   section={format=\centering\heiti\headingfont\zihao{3}\color{main},
@@ -90,7 +101,7 @@
 \newcommand{\RR}{\mathbb{R}}
 \newcommand{\QQ}{\mathbb{Q}}
 \newcommand{\dd}{\,\mathrm{d}}
-\newcommand{\ppi}{\,\uppi\,}
+\newcommand{\ppi}{\,\symup{\pi}\,}
 \newcommand{\FF}{\mathcal{F}}
 \newcommand{\LL}{\mathcal{L}}
 \newcommand{\Sa}{\operatorname{Sa}}
@@ -98,12 +109,11 @@
 \newcommand{\IIm}{\operatorname{Im}}
 \newcommand{\Res}{\operatorname{Res}}
 
-\newfontfamily\russianfont{DejaVu Sans}
 
 \begin{document}
 
 \begin{center}
-  {\heiti\headingfont\zihao{1}\color{main} 模拟信号与系统笔记}
+  {\heiti\headingfont\bfseries\zihao{1}\color{main} 模拟信号与系统笔记}
 \end{center}
 
 \begin{center}
@@ -655,7 +665,7 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
     $\displaystyle
     X(\varOmega)
     =
-    2\uppi\delta(\varOmega)
+    2\symup{\pi}\delta(\varOmega)
     $
     \\
 
@@ -679,7 +689,7 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
     $\displaystyle
     X(\varOmega)
     =
-    \frac{1}{\jj\varOmega}+\uppi\delta(\varOmega)
+    \frac{1}{\jj\varOmega}+\symup{\pi}\delta(\varOmega)
     $
     \\
 
@@ -737,7 +747,7 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
   
   \item 周期信号
   
-    设$\displaystyle \varOmega_0=\frac{2\uppi}{T_0}$，则
+    设$\displaystyle \varOmega_0=\frac{2\symup{\pi}}{T_0}$，则
 
     \begin{center}
     \begin{tabularx}{0.98\textwidth}{>{\bfseries}p{2.3cm}X X}
@@ -754,7 +764,7 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
     $\displaystyle
     X(\varOmega)
     =
-    \uppi
+    \symup{\pi}
     \left[
     \delta(\varOmega-\varOmega_0)
     +
@@ -772,7 +782,7 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
     $\displaystyle
     X(\varOmega)
     =
-    \frac{\uppi}{\jj}
+    \frac{\symup{\pi}}{\jj}
     \left[
     \delta(\varOmega-\varOmega_0)
     -
@@ -793,7 +803,7 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
     $\displaystyle
     X(\varOmega)
     =
-    \frac{2\uppi}{T_0}
+    \frac{2\symup{\pi}}{T_0}
     \sum_{k=-\infty}^{\infty}
     \delta(\varOmega-k\varOmega_0)
     $
@@ -823,14 +833,14 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
   \]
   则有
   \[
-  \FF \{ X(t) \} = 2 \uppi x(-\varOmega)
+  \FF \{ X(t) \} = 2 \symup{\pi} x(-\varOmega)
   \]
 
   \begin{methodbox}[【拓展】归一化Fourier变换]
 
     定义归一化Fourier变换算子为
     \[
-    F=\frac{1}{\sqrt{2\uppi}}\FF
+    F=\frac{1}{\sqrt{2\symup{\pi}}}\FF
     \]
 
     则有
@@ -944,7 +954,7 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
     \left(
     \frac{1}{\jj\varOmega}
     +
-    \uppi\delta(\varOmega)
+    \symup{\pi}\delta(\varOmega)
     \right)
     $
     &
@@ -956,7 +966,7 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
     =
     -\frac{x(t)}{\jj t}
     +
-    \uppi x(0)\delta(t)
+    \symup{\pi} x(0)\delta(t)
     $
     \\
 
@@ -972,7 +982,7 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
     \FF^{-1}
     \{ X(\varOmega)\ast Y(\varOmega) \}
     =
-    2\uppi x(t)y(t)
+    2\symup{\pi} x(t)y(t)
     $
     \\
 
@@ -990,7 +1000,7 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
 
 
 \begin{methodbox}[【理解】微分的实际意义]
-  由于乘了$\jj \varOmega$，所以幅谱高频增强，低频减弱；相谱正频率超前$\dfrac{\uppi}{2}$，负频率滞后$\dfrac{\uppi}{2}$。
+  由于乘了$\jj \varOmega$，所以幅谱高频增强，低频减弱；相谱正频率超前$\dfrac{\symup{\pi}}{2}$，负频率滞后$\dfrac{\symup{\pi}}{2}$。
 \end{methodbox}
 
 \begin{methodbox}[【技巧】用微分性质求Fourier变换]
@@ -1002,12 +1012,12 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
   \]
   同时对两边做Fourier变换得
   \[
-  X(\varOmega) = -\jj \varOmega \FF \left \{ \frac{1}{t} \right \} = -\jj \varOmega \left ( -\jj \uppi \operatorname{sgn}(\varOmega) \right ) = - \varOmega \uppi \operatorname{sgn} (\varOmega)
+  X(\varOmega) = -\jj \varOmega \FF \left \{ \frac{1}{t} \right \} = -\jj \varOmega \left ( -\jj \symup{\pi} \operatorname{sgn}(\varOmega) \right ) = - \varOmega \symup{\pi} \operatorname{sgn} (\varOmega)
   \]
 \end{methodbox}
 
 \begin{methodbox}[【理解】微分的实际意义]
-  观察时域积分Fourier变换，不难发现$\displaystyle \FF \left\{ \int_{-\infty}^{t} x(\tau)\dd\tau \right\} = \FF\left\{x(t) \ast u(t) \right\} = X(\varOmega) \cdot \left( \frac{1}{\jj\varOmega} + \uppi\delta(\varOmega) \right)$
+  观察时域积分Fourier变换，不难发现$\displaystyle \FF \left\{ \int_{-\infty}^{t} x(\tau)\dd\tau \right\} = \FF\left\{x(t) \ast u(t) \right\} = X(\varOmega) \cdot \left( \frac{1}{\jj\varOmega} + \symup{\pi}\delta(\varOmega) \right)$
 \end{methodbox}
 
 \begin{methodbox}[【技巧】时频变换对应]
@@ -1062,7 +1072,7 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
   \left(
     \frac{1}{\jj\varOmega}
     +
-    \uppi\delta(\varOmega)
+    \symup{\pi}\delta(\varOmega)
   \right)
   $
   &
@@ -1074,7 +1084,7 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
   =
   -\frac{x(t)}{\jj t}
   +
-  \uppi x(0)\delta(t)
+  \symup{\pi} x(0)\delta(t)
   $
   \\
 
@@ -1083,7 +1093,7 @@ X(\varOmega) = \FF \left\{ x(t) \right\} = \int_{-\infty}^{\infty} x(t) e^{-\jj\
   $\displaystyle
   \FF\{x(t)y(t)\}
   =
-  \frac{1}{2\uppi}
+  \frac{1}{2\symup{\pi}}
   \left[
     X(\varOmega)\ast Y(\varOmega)
   \right]
@@ -1548,7 +1558,7 @@ Laurent级数形式如下：
 
   \[
   X_F(\varOmega)=X_0(\jj\varOmega)
-  +\uppi\sum_{r=1}^{m}
+  +\symup{\pi}\sum_{r=1}^{m}
   \frac{A_r\jj^{r-1}}{(r-1)!}
   \delta^{(r-1)}(\varOmega-\varOmega_0)
   \]
@@ -1557,7 +1567,7 @@ Laurent级数形式如下：
 
   \[
   X_F(\varOmega)=X_0(\jj\varOmega)
-  +\uppi\sum_{k=1}^{n}A_k\delta(\varOmega-\varOmega_k)
+  +\symup{\pi}\sum_{k=1}^{n}A_k\delta(\varOmega-\varOmega_k)
   \]
 
   \begin{methodbox}[【技巧】一重极点柯西主值]
@@ -1878,7 +1888,7 @@ Butterworth逼近
 
     \item 求滤波器极点
     \[
-    p_k=\exp\left[\displaystyle\jj\dfrac{\uppi}{2}+\displaystyle\jj\dfrac{(2k+1)\uppi}{2N}\right], \quad k=0,\,1,\,\ldots,\,2N-1
+    p_k=\exp\left[\displaystyle\jj\dfrac{\symup{\pi}}{2}+\displaystyle\jj\dfrac{(2k+1)\symup{\pi}}{2N}\right], \quad k=0,\,1,\,\ldots,\,2N-1
     \]
 
     \item 求滤波器传递函数
@@ -1897,7 +1907,7 @@ Butterworth逼近
   \end{enumerate}
 \end{methodbox}
 
-\subsubsection{\russianfont Чебышёв滤波器（略）}
+\subsubsection{Чебышёв滤波器（略）}
 
 \subsubsection{椭圆滤波器（略）}
 

@@ -1,7 +1,7 @@
 \documentclass[UTF8,fontset=fandol,zihao=5]{ctexart}
 
 \usepackage[a4paper,margin=2cm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,esint}
+\usepackage{amsmath,amssymb,mathtools}
 \usepackage{booktabs,tabularx,array,longtable,multirow}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
@@ -18,6 +18,19 @@
 \usepackage{indentfirst}
 \usepackage{fancyhdr}
 \usepackage{hyperref}
+
+\usepackage{fontspec}
+\usepackage[bold-style=literal]{unicode-math}
+
+\setmainfont{NewCM10-Regular}
+\setsansfont{NewCMSans10-Regular}
+\setmonofont{NewCMMono10-Regular}
+\setmathfont[StylisticSet=2]{NewCMMath-Regular.otf}
+\setCJKmainfont[BoldFont=SourceHanSerifSC-Bold.otf,ItalicFont=FandolKai-Regular.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKsansfont[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\setCJKfamilyfont{zhsong}[BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKfamilyfont{zhhei}[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\newcommand{\vect}[1]{\symbfit{#1}}
 
 
 % relationbox 中知识关系图的统一样式
@@ -42,7 +55,7 @@
 \definecolor{method}{HTML}{A46E79}
 \definecolor{methodlight}{HTML}{FFF0F0}
 
-\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main}
+\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main,pdfauthor={榆枋下}}
 \setlength{\parindent}{2em}
 \linespread{1.5}
 \setlength{\abovedisplayskip}{5pt}
@@ -52,7 +65,7 @@
 \setlist[itemize]{leftmargin=2em,itemsep=0.1em,topsep=0.2em}
 \setlist[enumerate]{leftmargin=2.3em,itemsep=0.1em,topsep=0.2em}
 
-\newfontfamily\headingfont{TeX Gyre Heros}
+\DeclareRobustCommand{\headingfont}{\sffamily}
 
 \ctexset{
   section={format=\centering\heiti\headingfont\zihao{3}\color{main},
@@ -92,7 +105,7 @@
 \begin{document}
 
 \begin{center}
-  {\heiti\headingfont\zihao{1}\color{main} 实分析笔记}\\[0.6em]
+  {\heiti\headingfont\bfseries\zihao{1}\color{main} 实分析笔记}\\[0.6em]
   {\kaishu 榆枋下}
 \end{center}
 
@@ -256,9 +269,9 @@
 
 Cauchy--Schwarz 不等式：
 \[
-|\inner{\bm{x}}{\bm{y}}|\leq\norm{\bm{x}}\,\norm{\bm{y}},
+|\inner{\vect{x}}{\vect{y}}|\leq\norm{\vect{x}}\,\norm{\vect{y}},
 \]
-当且仅当 $\bm{x}=k\bm{y}$ 时取等。
+当且仅当 $\vect{x}=k\vect{y}$ 时取等。
 
 二维形式：
 \[
@@ -273,11 +286,11 @@ Cauchy--Schwarz 不等式：
 Euclid 空间建立于 $n$ 维实向量空间 $\R^n$ 中。$\R^n$ 与下列运算共同组成 Euclid 空间：
 
 \begin{enumerate}
-  \item 加法：$\bm{u}+\bm{v}\in\R^n$；
-  \item 数乘：$C\bm{u}\in\R^n$；
+  \item 加法：$\vect{u}+\vect{v}\in\R^n$；
+  \item 数乘：$C\vect{u}\in\R^n$；
   \item 内积：
   \[
-  \inner{\bm{u}}{\bm{v}}=\sum_{i=1}^{n}u_iv_i\in\R,
+  \inner{\vect{u}}{\vect{v}}=\sum_{i=1}^{n}u_iv_i\in\R,
   \]
   满足对称性、线性与正定性。
 \end{enumerate}
@@ -287,15 +300,15 @@ Euclid 空间建立于 $n$ 维实向量空间 $\R^n$ 中。$\R^n$ 与下列运�
 \begin{enumerate}
   \item 长度（模、范数）：
   \[
-  \norm{\bm{u}}=\sqrt{\inner{\bm{u}}{\bm{u}}},
-  \qquad d(\bm{u},\bm{v})=\norm{\bm{u}-\bm{v}};
+  \norm{\vect{u}}=\sqrt{\inner{\vect{u}}{\vect{u}}},
+  \qquad d(\vect{u},\vect{v})=\norm{\vect{u}-\vect{v}};
   \]
   \item 角度：
   \[
-  \theta=\arccos\frac{\inner{\bm{u}}{\bm{v}}}
-  {\norm{\bm{u}}\,\norm{\bm{v}}},
+  \theta=\arccos\frac{\inner{\vect{u}}{\vect{v}}}
+  {\norm{\vect{u}}\,\norm{\vect{v}}},
   \]
-  当 $\inner{\bm{u}}{\bm{v}}=0$ 时两向量正交。
+  当 $\inner{\vect{u}}{\vect{v}}=0$ 时两向量正交。
 \end{enumerate}
 
 \section{极限与连续}
@@ -497,22 +510,22 @@ f(x)\text{ 有上界}
 导数 &
 $f'(x)=\dfrac{\dd y}{\dd x}$ &
 $\nabla f=\left(\dfrac{\partial f}{\partial x_1},\dfrac{\partial f}{\partial x_2},\ldots,\dfrac{\partial f}{\partial x_n}\right)^{\!T}$ &
-$\mathrm D\bm f=\bm J_f=\left(\dfrac{\partial f_i}{\partial x_j}\right)_{m\times n}$ \\
+$\mathrm D\vect f=\vect J_f=\left(\dfrac{\partial f_i}{\partial x_j}\right)_{m\times n}$ \\
 二阶导数 &
 $f''(x)=\dfrac{\dd^2y}{\dd x^2}$ &
-$\bm H_f=\left(\dfrac{\partial^2f}{\partial x_i\partial x_j}\right)_{n\times n}$ & / \\
+$\vect H_f=\left(\dfrac{\partial^2f}{\partial x_i\partial x_j}\right)_{n\times n}$ & / \\
 微分 &
 $\dd y=f'(x)\dd x$ &
-$\dd y=\inner{\nabla f}{\dd\bm x}$ &
-$\dd\bm y=\bm J_f\dd\bm x$ \\
+$\dd y=\inner{\nabla f}{\dd\vect x}$ &
+$\dd\vect y=\vect J_f\dd\vect x$ \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 方向导数：
 \[
-\frac{\partial f}{\partial\bm l}
-=\frac{\inner{\nabla f}{\bm l}}{\norm{\bm l}}.
+\frac{\partial f}{\partial\vect l}
+=\frac{\inner{\nabla f}{\vect l}}{\norm{\vect l}}.
 \]
 
 \textbf{【概念辨析】}
@@ -574,8 +587,8 @@ f'(0)=\frac{f(x)-f(0)}{x}.
 \midrule
 复合函数求导 &
 $\dfrac{\dd y}{\dd t}=\dfrac{\dd y}{\dd x}\dfrac{\dd x}{\dd t}$ &
-$z_{\bm x}=\bm J_{\bm g}^{T}\nabla f$ &
-$\bm J_{f\circ g}=\bm J_f\bm J_g$ \\
+$z_{\vect x}=\vect J_{\vect g}^{T}\nabla f$ &
+$\vect J_{f\circ g}=\vect J_f\vect J_g$ \\
  & &
 $\dfrac{\partial z}{\partial x}=\dfrac{\partial z}{\partial u}\dfrac{\partial u}{\partial x}+\dfrac{\partial z}{\partial v}\dfrac{\partial v}{\partial x}$ & 略 \\
 \bottomrule
@@ -613,8 +626,8 @@ $\dfrac{\partial z}{\partial x}=\dfrac{\partial z}{\partial u}\dfrac{\partial u}
 \midrule
 隐函数（组）求导 &
 $\dfrac{\dd y}{\dd x}=-\dfrac{F_x}{F_y}$ &
-$\nabla_{\bm x}y=-\dfrac{1}{F_y}\nabla_{\bm x}F$ &
-$\bm J_{\bm x}\bm y=-(\bm J_{\bm y}\bm F)^{-1}\bm J_{\bm x}\bm F$ \\
+$\nabla_{\vect x}y=-\dfrac{1}{F_y}\nabla_{\vect x}F$ &
+$\vect J_{\vect x}\vect y=-(\vect J_{\vect y}\vect F)^{-1}\vect J_{\vect x}\vect F$ \\
  & &
 $\dfrac{\partial y}{\partial x_i}=-\dfrac{F_{x_i}}{F_y}$ &
 $\dfrac{\partial y_j}{\partial x_i}=-\dfrac{F_{x_i}}{F_{y_j}}$ \\
@@ -622,9 +635,9 @@ $\dfrac{\partial y_j}{\partial x_i}=-\dfrac{F_{x_i}}{F_{y_j}}$ \\
 \end{tabularx}
 \end{center}
 
-容易注意到存在（偏）导数的前提是 $F_y\neq0$ 或 $\bm J_{\bm y}\bm F$ 可逆。
+容易注意到存在（偏）导数的前提是 $F_y\neq0$ 或 $\vect J_{\vect y}\vect F$ 可逆。
 
-有解析式的隐函数（组）求（偏）导均可以简化为求 $F(\bm x,\bm y)=0$ 的全微分方程 $\mathrm DF=0$，再将因变量微分用自变量微分表示，即可得到所求（偏）导数。此处不赘述。其本质是链式法则与线性方程求解。
+有解析式的隐函数（组）求（偏）导均可以简化为求 $F(\vect x,\vect y)=0$ 的全微分方程 $\mathrm DF=0$，再将因变量微分用自变量微分表示，即可得到所求（偏）导数。此处不赘述。其本质是链式法则与线性方程求解。
 
 \subsubsection{具体定理}
 
@@ -693,9 +706,9 @@ f(x)={}&f(x_0)+f'(x_0)(x-x_0)+\frac{1}{2!}f''(x_0)(x-x_0)^2+\cdots\\
 
 多元数量值函数二阶 Taylor 公式：
 \[
-f(\bm x)=f(\bm x_0)+\inner{\nabla f(\bm x_0)}{\Delta\bm x}
-+\frac{1}{2!}(\Delta\bm x)^T\bm H_f(\bm x_0)\Delta\bm x
-+o\!\left(\norm{\Delta\bm x}^2\right).
+f(\vect x)=f(\vect x_0)+\inner{\nabla f(\vect x_0)}{\Delta\vect x}
++\frac{1}{2!}(\Delta\vect x)^T\vect H_f(\vect x_0)\Delta\vect x
++o\!\left(\norm{\Delta\vect x}^2\right).
 \]
 
 \textbf{3. L'H\^{o}pital 定理}
@@ -738,9 +751,9 @@ f,g\in D(x_0,x_0+\delta),\\
  & 一元数量值函数 & 多元数量值函数 \\
 \midrule
 驻点 & $f'(x)=0$ & $\nabla f=0$ \\
-极小值点 & $f'(x)=0$ 且 $f''(x)>0$ & $\nabla f=0$ 且 $\bm H_f\succ0$ \\
-极大值点 & $f'(x)=0$ 且 $f''(x)<0$ & $\nabla f=0$ 且 $\bm H_f\prec0$ \\
-鞍点 & / & $\nabla f=0$ 且 $\bm H_f$ 不定 \\
+极小值点 & $f'(x)=0$ 且 $f''(x)>0$ & $\nabla f=0$ 且 $\vect H_f\succ0$ \\
+极大值点 & $f'(x)=0$ 且 $f''(x)<0$ & $\nabla f=0$ 且 $\vect H_f\prec0$ \\
+鞍点 & / & $\nabla f=0$ 且 $\vect H_f$ 不定 \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -749,11 +762,11 @@ f,g\in D(x_0,x_0+\delta),\\
 
 \textbf{（3）有约束极值——Lagrange 乘数法}
 
-函数 $f(\bm x)$ 与约束条件 $\varphi(\bm x)=0$ 可构建 Lagrange 函数
+函数 $f(\vect x)$ 与约束条件 $\varphi(\vect x)=0$ 可构建 Lagrange 函数
 \[
-L(\bm x,\lambda)=f(\bm x)+\lambda\varphi(\bm x).
+L(\vect x,\lambda)=f(\vect x)+\lambda\varphi(\vect x).
 \]
-使 $\nabla L=0$，求得 $\bm x_0$ 即 $f(\bm x)$ 的有约束驻点，再结合具体情况判断该驻点是否为极值点。
+使 $\nabla L=0$，求得 $\vect x_0$ 即 $f(\vect x)$ 的有约束驻点，再结合具体情况判断该驻点是否为极值点。
 
 \textbf{（4）最值}
 
@@ -766,9 +779,9 @@ L(\bm x,\lambda)=f(\bm x)+\lambda\varphi(\bm x).
 \toprule
  & 一元数量值函数 & 多元数量值函数 \\
 \midrule
-凹 & $f''(x)\geq0$ & $\bm H_f\succeq0$ \\
-凸 & $f''(x)\leq0$ & $\bm H_f\preceq0$ \\
-特殊点 & 拐点：$f''(x)=0$ & 鞍点：$\bm H_f$ 不定 \\
+凹 & $f''(x)\geq0$ & $\vect H_f\succeq0$ \\
+凸 & $f''(x)\leq0$ & $\vect H_f\preceq0$ \\
+特殊点 & 拐点：$f''(x)=0$ & 鞍点：$\vect H_f$ 不定 \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -783,9 +796,9 @@ $n$ 维 Euclid 空间中的连续超曲面，在任意点处均满足：
 
 \begin{itemize}
   \item 能够张成 $\nabla f$ 的极大线性无关组中每个分量均是该点的法向量；
-  \item 在所求点以 $\dd\bm x$ 为未知量列方程
+  \item 在所求点以 $\dd\vect x$ 为未知量列方程
   \[
-  \inner{\nabla f}{\dd\bm x}=0,
+  \inner{\nabla f}{\dd\vect x}=0,
   \]
   所得基础解系中的每个向量均是该点的切向量。
 \end{itemize}
@@ -798,14 +811,14 @@ $n$ 维 Euclid 空间中的连续超曲面，在任意点处均满足：
 向量名称 & 切向量 & 主法向量 & 从法向量 \\
 \midrule
 定义 &
-$\bm T(t)=\dfrac{\bm r'(t)}{\norm{\bm r'(t)}}$ &
-$\bm N(t)=\dfrac{\bm T'(t)}{\norm{\bm T'(t)}}$ &
-$\bm B(t)=\bm T(t)\times\bm N(t)=\dfrac{\bm r'(t)\times\bm r''(t)}{\norm{\bm r'(t)\times\bm r''(t)}}$ \\
+$\vect T(t)=\dfrac{\vect r'(t)}{\norm{\vect r'(t)}}$ &
+$\vect N(t)=\dfrac{\vect T'(t)}{\norm{\vect T'(t)}}$ &
+$\vect B(t)=\vect T(t)\times\vect N(t)=\dfrac{\vect r'(t)\times\vect r''(t)}{\norm{\vect r'(t)\times\vect r''(t)}}$ \\
 意义 & 曲线前进方向 & 曲线弯曲方向 & 曲线偏离切平面方向 \\
 对应直线 & 切线 & 主法线 & 从法线 \\
-对应特征平面 & 法平面 $\inner{\bm r-\bm r_0}{\bm T}=0$ &
-从切平面 $\inner{\bm r-\bm r_0}{\bm N}=0$ &
-密切平面 $\inner{\bm r-\bm r_0}{\bm B}=0$ \\
+对应特征平面 & 法平面 $\inner{\vect r-\vect r_0}{\vect T}=0$ &
+从切平面 $\inner{\vect r-\vect r_0}{\vect N}=0$ &
+密切平面 $\inner{\vect r-\vect r_0}{\vect B}=0$ \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -817,9 +830,9 @@ $\bm B(t)=\bm T(t)\times\bm N(t)=\dfrac{\bm r'(t)\times\bm r''(t)}{\norm{\bm r'(
 \toprule
  & 曲率 & 挠率 \\
 \midrule
-定义 & $\kappa=\left\lVert\dfrac{\dd\bm T}{\dd s}\right\rVert$ & $\tau=-\bm B'(s)\cdot\bm N(s)$ \\
-自然坐标 & $\kappa=\norm{\bm r''(s)}$ & $\tau=\dfrac{[\bm r'(s),\bm r''(s),\bm r'''(s)]}{\norm{\bm r''(s)}^2}$ \\
-参数坐标 & $\kappa=\dfrac{\norm{\bm r'(t)\times\bm r''(t)}}{\norm{\bm r'(t)}^3}$ & $\tau=\dfrac{[\bm r'(t),\bm r''(t),\bm r'''(t)]}{\norm{\bm r'(t)\times\bm r''(t)}^2}$ \\
+定义 & $\kappa=\left\lVert\dfrac{\dd\vect T}{\dd s}\right\rVert$ & $\tau=-\vect B'(s)\cdot\vect N(s)$ \\
+自然坐标 & $\kappa=\norm{\vect r''(s)}$ & $\tau=\dfrac{[\vect r'(s),\vect r''(s),\vect r'''(s)]}{\norm{\vect r''(s)}^2}$ \\
+参数坐标 & $\kappa=\dfrac{\norm{\vect r'(t)\times\vect r''(t)}}{\norm{\vect r'(t)}^3}$ & $\tau=\dfrac{[\vect r'(t),\vect r''(t),\vect r'''(t)]}{\norm{\vect r'(t)\times\vect r''(t)}^2}$ \\
 直角坐标 & $\kappa=\dfrac{|y''|}{[1+(y')^2]^{3/2}}$ & $\kappa=\dfrac{|\dot x\ddot y-\ddot x\dot y|}{(\dot x^2+\dot y^2)^{3/2}}$ \\
 \bottomrule
 \end{tabularx}
@@ -964,8 +977,8 @@ $f(x)\sim1/x$ 任何情况下都不收敛！
 \toprule
  & 第一型曲线积分 & 第一型曲面积分 \\
 \midrule
-本质 & $\displaystyle\int_C f(s)\dd s=\int_C f(t)\norm{\bm r'(t)}\dd t$ & $\displaystyle\iint_S f(S)\dd S=\iint_S f(u,v)\norm{\bm r_u\times\bm r_v}\dd u\dd v$ \\
-参数方程 & $\dd s=\sqrt{[x'(t)]^2+[y'(t)]^2}\dd t$ & $\dd S=\norm{\bm r_u\times\bm r_v}\dd u\dd v$ \\
+本质 & $\displaystyle\int_C f(s)\dd s=\int_C f(t)\norm{\vect r'(t)}\dd t$ & $\displaystyle\iint_S f(S)\dd S=\iint_S f(u,v)\norm{\vect r_u\times\vect r_v}\dd u\dd v$ \\
+参数方程 & $\dd s=\sqrt{[x'(t)]^2+[y'(t)]^2}\dd t$ & $\dd S=\norm{\vect r_u\times\vect r_v}\dd u\dd v$ \\
 直角方程 & $\dd s=\sqrt{1+[y'(x)]^2}\dd x$ & $\dd S=\sqrt{1+z_x^2+z_y^2}\dd x\dd y$ \\
 隐式曲面 & / & $\displaystyle\dd S=\frac{\sqrt{F_x^2+F_y^2+F_z^2}}{|F_z|}\dd x\dd y$ \\
 极坐标方程 & $\dd s=\sqrt{\rho^2(\theta)+[\rho'(\theta)]^2}\dd\theta$ & 圆柱面：$\dd S=\rho\dd\theta\dd z$ \\
@@ -1021,9 +1034,9 @@ S=2\pi Rh,
 \toprule
  & 第二型曲线积分 & 第二型曲面积分 \\
 \midrule
-本质 & $\displaystyle\int_C\bm A(\bm s)\cdot\dd\bm s=\int_C\bm A(t)\cdot\bm r'(t)\dd t$ & $\displaystyle\iint_S\bm A(\bm S)\cdot\dd\bm S=\iint_S\bm A\cdot\bm n\dd S$ \\
-参数方程 & $\dd\bm s=(x'(t),y'(t))\dd t$ & $\dd\bm S=(\bm r_u\times\bm r_v)\dd u\dd v$ \\
-直角方程 & $\dd\bm s=(1,y'(x))\dd x$ & $\displaystyle\dd\bm S=\left(\frac{\cos\alpha}{\cos\gamma},\frac{\cos\beta}{\cos\gamma},1\right)\dd x\dd y$ \\
+本质 & $\displaystyle\int_C\vect A(\vect s)\cdot\dd\vect s=\int_C\vect A(t)\cdot\vect r'(t)\dd t$ & $\displaystyle\iint_S\vect A(\vect S)\cdot\dd\vect S=\iint_S\vect A\cdot\vect n\dd S$ \\
+参数方程 & $\dd\vect s=(x'(t),y'(t))\dd t$ & $\dd\vect S=(\vect r_u\times\vect r_v)\dd u\dd v$ \\
+直角方程 & $\dd\vect s=(1,y'(x))\dd x$ & $\displaystyle\dd\vect S=\left(\frac{\cos\alpha}{\cos\gamma},\frac{\cos\beta}{\cos\gamma},1\right)\dd x\dd y$ \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -1210,168 +1223,17 @@ f\in C(\Omega)\Longrightarrow
 \begin{enumerate}
   \item 形心：
   \[
-  \bm r_C=\frac{\displaystyle\int_V\bm r\dd V}{\displaystyle\int_V\dd V};
+  \vect r_C=\frac{\displaystyle\int_V\vect r\dd V}{\displaystyle\int_V\dd V};
   \]
   \item 质心：
   \[
-  \bm r_{MC}=\frac{\displaystyle\int_V\mu\bm r\dd V}{\displaystyle\int_V\mu\dd V};
+  \vect r_{MC}=\frac{\displaystyle\int_V\mu\vect r\dd V}{\displaystyle\int_V\mu\dd V};
   \]
   \item 转动惯量：
   \[
   J=\int_V\mu r^2\dd V.
   \]
 \end{enumerate}
-
-\section{常微分方程}
-
-\subsection{一阶常微分方程}
-
-\textbf{1. 可分离变量的一阶常微分方程}
-
-若方程形如
-\[
-\frac{\dd y}{\dd x}=f(x)g(y),
-\]
-则由下式确定的隐函数为该方程的解：
-\[
-\int\frac{\dd y}{g(y)}=\int f(x)\dd x+C.
-\]
-
-\textbf{2. 一阶线性微分方程}
-
-若方程形如
-\[
-\frac{\dd y}{\dd x}+P(x)y=Q(x),
-\]
-则下式即为该方程的解：
-\[
-y=e^{-\int P(x)\dd x}
-\left[\int Q(x)e^{\int P(x)\dd x}\dd x+C\right].
-\]
-
-\textbf{3. 可得到一阶常微分方程的代换法}
-
-\textbf{（1）齐次微分方程}
-
-若方程形如
-\[
-\frac{\dd y}{\dd x}=f\!\left(\frac yx\right),
-\]
-作代换
-\[
-u=\frac yx,
-\qquad
-\frac{\dd y}{\dd x}=u+x\frac{\dd u}{\dd x},
-\]
-得到可分离变量方程
-\[
-u+x\frac{\dd u}{\dd x}=f(u),
-\]
-即可求解。
-
-\textbf{（2）Bernoulli 方程}
-
-若方程形如
-\[
-\frac{\dd y}{\dd x}+P(x)y=Q(x)y^\alpha,
-\]
-两边除以 $y^\alpha$，作代换
-\[
-u=y^{1-\alpha},
-\qquad
-\frac{\dd u}{\dd x}=(1-\alpha)y^{-\alpha}\frac{\dd y}{\dd x},
-\]
-得到一阶线性微分方程
-\[
-\frac{\dd u}{\dd x}+(1-\alpha)P(x)u=(1-\alpha)Q(x),
-\]
-即可求解。
-
-\textbf{4. 可降为一阶方程的高阶常微分方程}
-
-\textbf{（1）$y^{(n)}=f(x)$}
-
-过于简单，不论。
-
-\textbf{（2）$y''=f(x,y')$}
-
-作代换
-\[
-p=\frac{\dd y}{\dd x},
-\]
-即可得到一阶常微分方程
-\[
-\frac{\dd p}{\dd x}=f(x,p).
-\]
-原方程通解为
-\[
-y=\int F(x,C_1)\dd x+C_2.
-\]
-
-\textbf{（3）$y''=f(y,y')$}
-
-作代换
-\[
-p=\frac{\dd y}{\dd x},
-\qquad
-y''=\frac{\dd p}{\dd x}
-=\frac{\dd p}{\dd y}\frac{\dd y}{\dd x}
-=p\frac{\dd p}{\dd y},
-\]
-即可得到一阶常微分方程并求解。
-
-\subsection{二阶常系数齐次常微分方程}
-
-\textbf{1. 通解}
-
-写出特征方程
-\[
-\lambda^2+a_1\lambda+a_2=0,
-\]
-并求得特征根，根据下表写出通解。
-
-\begin{center}
-\begin{tabularx}{\textwidth}{>{\bfseries}p{3cm}p{3.6cm}X}
-\toprule
-特征根 & 条件 & 通解 \\
-\midrule
-两个不同实根 & $\lambda_1\neq\lambda_2$ & $x=C_1e^{\lambda_1t}+C_2e^{\lambda_2t}$ \\
-两个相同实根 & $\lambda_1=\lambda_2$ & $x=(C_1t+C_2)e^{\lambda_1t}$ \\
-共轭复根 & $\lambda_{1,2}=\alpha\pm i\beta$ & $x=e^{\alpha t}(C_1\cos\beta t+C_2\sin\beta t)$ \\
-\bottomrule
-\end{tabularx}
-\end{center}
-
-\textbf{2. 特解}
-
-对于非齐次常微分方程
-\[
-x''+a_1x'+a_2x=F(t),
-\]
-需要根据 $F(t)$ 的形式确定特解形式，代回原方程求得特解。
-
-若
-\[
-F(t)=\varphi(t)e^{\mu t},
-\]
-其中 $\mu$ 为 $k$ 重特征根，则取
-\[
-x^*=t^ke^{\mu t}Z(t).
-\]
-
-若
-\[
-F(t)=\varphi(t)e^{\mu t}\cos\nu t
-\quad\text{或}\quad
-F(t)=\varphi(t)e^{\mu t}\sin\nu t,
-\]
-其中 $\mu\pm i\nu$ 为 $k$ 重特征根，则取
-\[
-x^*=t^ke^{\mu t}[Z_1(t)\cos\nu t+Z_2(t)\sin\nu t].
-\]
-其中 $Z(t)$、$Z_1(t)$ 和 $Z_2(t)$ 均为与 $\varphi(t)$ 次数相等的多项式。
-
-
 
 \section{无穷级数}
 

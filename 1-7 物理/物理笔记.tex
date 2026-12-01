@@ -1,9 +1,7 @@
 \documentclass[UTF8,fontset=fandol,zihao=5]{ctexart}
 
 \usepackage[a4paper,margin=2cm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,bm,esint}
-\usepackage{upgreek}
-\usepackage[nolimits]{cmupint}
+\usepackage{amsmath,amssymb,mathtools}
 \usepackage{booktabs,tabularx,array,longtable}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
@@ -20,6 +18,19 @@
 \usepackage{enumitem}
 \usepackage{indentfirst}
 \usepackage{hyperref}
+
+\usepackage{fontspec}
+\usepackage[bold-style=literal]{unicode-math}
+
+\setmainfont{NewCM10-Regular}
+\setsansfont{NewCMSans10-Regular}
+\setmonofont{NewCMMono10-Regular}
+\setmathfont[StylisticSet=2]{NewCMMath-Regular.otf}
+\setCJKmainfont[BoldFont=SourceHanSerifSC-Bold.otf,ItalicFont=FandolKai-Regular.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKsansfont[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\setCJKfamilyfont{zhsong}[BoldFont=SourceHanSerifSC-Bold.otf]{SourceHanSerifSC-Regular.otf}
+\setCJKfamilyfont{zhhei}[BoldFont=SourceHanSansSC-Bold.otf]{SourceHanSansSC-Regular.otf}
+\newcommand{\vect}[1]{\symbfit{#1}}
 
 \DeclareTextFontCommand{\textbf}{\heiti\color{main}}
 
@@ -43,7 +54,7 @@
 \definecolor{method}{HTML}{C99A9C}
 \definecolor{methodlight}{HTML}{FFF4F4}
 
-\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main}
+\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main,pdfauthor={榆枋下}}
 \setlength{\parindent}{2em}
 \linespread{1.5}
 \setlength{\abovedisplayskip}{5pt}
@@ -53,7 +64,7 @@
 \setlist[itemize]{leftmargin=2em,itemsep=0.1em,topsep=0.2em}
 \setlist[enumerate]{leftmargin=2.3em,itemsep=0.1em,topsep=0.2em}
 
-\newfontfamily\headingfont{TeX Gyre Heros}
+\DeclareRobustCommand{\headingfont}{\sffamily}
 
 \ctexset{
   section={format=\centering\heiti\headingfont\zihao{3}\color{main},
@@ -86,7 +97,6 @@
 
 \newcommand{\ee}{\mathrm{e}}
 \newcommand{\ii}{\mathrm{i}}
-\newcommand{\vect}[1]{\bm{#1}}
 \newcommand{\dif}{\mathop{}\!\mathrm{d}}
 \newcommand{\s}{def}
 \newcommand{\EE}{\mathcal{E}}
@@ -95,7 +105,8 @@
 \pagestyle{plain}
 
 \begin{center}
-  {\heiti\headingfont\zihao{1}\color{main} 物理笔记}
+  \makebox[0pt][c]{{\heiti\headingfont\bfseries\zihao{1}\color{main} 物理笔记}}%
+  \makebox[0pt][c]{\raisebox{-1.5em}[0pt][0pt]{{\kaishu 榆枋下}}}
 \end{center}
 
 \vspace{0.45em}
@@ -620,7 +631,7 @@
   \left\{\begin{aligned}
     Q_{\text{总球壳}} &= Q_{\text{内表面}} + Q_{\text{外表面}} \\
     Q_{\text{内表面}} &= -\sum Q_{\text{空腔内部}} \\
-    V_{\text{球面}} &= \frac{1}{4\uppi\varepsilon_0}\frac{q_0}{\max\left\{r,\,R_0\right\}} 
+    V_{\text{球面}} &= \frac{1}{4\symup{\pi}\varepsilon_0}\frac{q_0}{\max\left\{r,\,R_0\right\}} 
   \end{aligned}\right.
   \]
 
@@ -638,7 +649,7 @@
 \subsubsection{点电荷产生电场}
 
 \[
-\vect{E} = \frac{1}{4\uppi\varepsilon_0}\frac{q}{r^2} \vect \ee_r
+\vect{E} = \frac{1}{4\symup{\pi}\varepsilon_0}\frac{q}{r^2} \vect \ee_r
 \]
 
 \subsubsection{电磁激发}
@@ -649,7 +660,7 @@
   \begin{itemize}
     \item 运动点电荷
     \[
-    \vect B = \frac{\mu_0}{4\uppi}\frac{q\vect v\times\vect \ee_r}{r^2}
+    \vect B = \frac{\mu_0}{4\symup{\pi}}\frac{q\vect v\times\vect \ee_r}{r^2}
     \]
 
 \noindent\begin{methodbox}[运动电荷产生的电磁场关系]
@@ -662,7 +673,7 @@
     
     Biot-Savart定律
     \[
-    \dif B = \frac{\mu_0}{4\uppi}\frac{I\dif \vect l\times\vect{\ee}_r}{r^2}
+    \dif B = \frac{\mu_0}{4\symup{\pi}}\frac{I\dif \vect l\times\vect{\ee}_r}{r^2}
     \]
 
     \item 位移电流
@@ -773,7 +784,7 @@
   \item Coulomb力
   
   \[
-  \vect F = \frac{1}{4\uppi\varepsilon_0}\frac{q_1q_2}{r^2}\vect \ee_r
+  \vect F = \frac{1}{4\symup{\pi}\varepsilon_0}\frac{q_1q_2}{r^2}\vect \ee_r
   \]
   
   \item Lorentz力
@@ -948,11 +959,11 @@ Maxwell方程组给出了所有电磁场的微分描述和积分描述，形式�
   \toprule
   概念& 静电场 & 恒定磁场 & 涡旋电场 \\
   \midrule
-  特殊成因 & $\dfrac{\partial \vect B}{\partial t} = \vect 0$ & $\dfrac{\partial \vect D}{\partial t} = \vect 0$ & $\rho = 0$ \\[12pt]
+  特殊成因 & $\dfrac{\partial \vect B}{\partial t} = \symbfup{0}$ & $\dfrac{\partial \vect D}{\partial t} = \symbfup{0}$ & $\rho = 0$ \\[12pt]
 
   微分性质 & 
   $\left\{\begin{aligned}
-  \nabla\times\vect{E}&=\vect{0} \\
+  \nabla\times\vect{E}&=\symbfup{0} \\
   \nabla\cdot\vect{E}&=\dfrac{\rho}{\varepsilon_0}
   \end{aligned}\right.$ &  
   $\left\{\begin{aligned}
@@ -1003,7 +1014,7 @@ Maxwell方程组给出了所有电磁场的微分描述和积分描述，形式�
 \midrule
 点电荷 & \(\displaystyle\vect E=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r^2}\vect \ee_r\) & \(\displaystyle V=\dfrac{1}{4\pi\varepsilon_0}\dfrac qr\)\\
 无限长均匀带电直线 & \(\displaystyle\vect E=\dfrac{\lambda}{2\pi r\varepsilon_0}\vect \ee_r\) & \(\displaystyle V_P=-\dfrac{\lambda}{2\pi\varepsilon_0}\ln\dfrac r{r_0}\)（其中 \(r_0\) 为参考点半径）\\
-无限大均匀带电平面 & \(\displaystyle\vect E=\dfrac{\sigma}{2\varepsilon_0}\vect \ee_n\) & $ V = \dfrac{q}{4\uppi\varepsilon_0\sqrt{R^2+x^2}} $\\
+无限大均匀带电平面 & \(\displaystyle\vect E=\dfrac{\sigma}{2\varepsilon_0}\vect \ee_n\) & $ V = \dfrac{q}{4\symup{\pi}\varepsilon_0\sqrt{R^2+x^2}} $\\
 均匀带电细圆环（对称轴上） & \(\displaystyle E=\dfrac{1}{4\pi\varepsilon_0}\frac{qx}{(R^2+x^2)^{3/2}}\) & \\
 均匀带电圆平板（对称轴上） & \(\displaystyle\vect E=\dfrac{q}{2\pi\varepsilon_0R^2}\left[1-\frac{x}{(R^2+x^2)^{1/2}}\right]\vect \ee_i\) & \(\displaystyle V=\dfrac{1}{4\pi\varepsilon_0}\dfrac qx\)\\
 均匀带电球壳 & \(\displaystyle\vect E=\begin{cases}0,&0<r\le R,\\[2pt]\dfrac{q}{4\pi r^2\varepsilon_0}\vect \ee_r,&r>R.\end{cases}\) & \(\displaystyle V=\begin{cases}\dfrac{1}{4\pi\varepsilon_0}\dfrac qR,&0<r\le R,\\[2pt]\dfrac{1}{4\pi\varepsilon_0}\dfrac qr,&r>R.\end{cases}\)\\
@@ -1067,8 +1078,8 @@ $ \\
 $\displaystyle
 \vect B =
 \begin{cases}
-  \dfrac{\mu_0 Ir}{2\uppi R^2}{\ee_\mathrm{t}},&0<r\le R,\\[2pt]
-  \dfrac{\mu_0 I}{2\uppi r}\vect {\ee_\mathrm{t}},&r>R.
+  \dfrac{\mu_0 Ir}{2\symup{\pi} R^2}{\ee_\mathrm{t}},&0<r\le R,\\[2pt]
+  \dfrac{\mu_0 I}{2\symup{\pi} r}\vect {\ee_\mathrm{t}},&r>R.
 \end{cases}
 $ \\
 
@@ -1110,7 +1121,7 @@ $\displaystyle
 \vect B =
 \begin{cases}
   \mu_0 nI\vect \ee_z,&0<r\le R,\\[2pt]
-  \vect 0,&r>R.
+  \symbfup{0},&r>R.
 \end{cases}
 $ \\
 
@@ -1203,7 +1214,7 @@ $ \\
 \]
 
 定义光程差$\delta=\Delta\mathcal{L}$，
-由此可便宜计算相位差$\Delta\varphi=\dfrac{2\uppi}{\lambda}\delta$
+由此可便宜计算相位差$\Delta\varphi=\dfrac{2\symup{\pi}}{\lambda}\delta$
 
 \subsubsection{波动描述}
 

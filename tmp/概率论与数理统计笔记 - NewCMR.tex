@@ -1,0 +1,907 @@
+\documentclass[UTF8,fontset=fandol,zihao=5]{ctexart}
+
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{upgreek}
+\usepackage[nolimits]{cmupint}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{indentfirst}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{pdflscape}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+
+\setmainfont{NewCM10-Regular}
+\setsansfont{NewCMSans10-Regular}
+\setmonofont{NewCMMono10-Regular}
+\setmathfont{NewCMMath-Book.otf}
+
+\newfontfamily\russiansans{NewCMSans10-Regular}
+\newfontfamily{\russianserif}{NewCM10-Regular}
+
+\usetikzlibrary{
+  positioning,
+  calc,
+  decorations.pathreplacing,
+  arrows.meta
+}
+
+% relationbox 中知识关系图的统一样式
+\tikzset{
+  relnode/.style={
+    font=\small,
+    align=center
+  },
+  relline/.style={
+    thick
+  },
+  relarrow/.style={
+    -{Stealth},
+    thick
+  }
+}
+
+\DeclareTextFontCommand{\textbf}{\heiti\color{main}}
+
+\definecolor{main}{HTML}{B33F46}
+\definecolor{mainlight}{HTML}{FFF0F0}
+\definecolor{method}{HTML}{B3797C}
+\definecolor{methodlight}{HTML}{FFF0F0}
+
+\hypersetup{colorlinks=true,linkcolor=main,urlcolor=main}
+\setlength{\parindent}{2em}
+\linespread{1.5}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlist[itemize]{leftmargin=2em,itemsep=0.1em,topsep=0.2em}
+\setlist[enumerate]{leftmargin=2.3em,itemsep=0.1em,topsep=0.2em}
+
+\newfontfamily\headingfont{TeX Gyre Heros}
+
+\ctexset{
+  section={format=\centering\heiti\headingfont\zihao{3}\color{main},
+            name={第,章},number=\chinese{section},aftername=\quad,
+            beforeskip=0.9em,afterskip=0.5em},
+  subsection={format=\heiti\headingfont\zihao{5}\color{main},
+              name={,、},number=\chinese{subsection},aftername=,
+              beforeskip=0.6em,afterskip=0.22em},
+  subsubsection={format=\heiti\headingfont\zihao{5}\color{main},
+                  number={（\chinese{subsubsection}）},aftername=,
+                  beforeskip=0.55em,afterskip=0.15em}
+}
+
+\newtcolorbox{relationbox}{
+  enhanced,breakable,colback=mainlight,colframe=main,
+  boxrule=0.65pt,arc=1.4mm,left=2mm,right=2mm,top=1.2mm,bottom=1.2mm
+}
+\newtcolorbox{methodbox}[1][]{
+  enhanced,breakable,colback=methodlight,colframe=method,
+  boxrule=0.65pt,arc=1.4mm,left=2mm,right=2mm,top=1.2mm,bottom=1.2mm,
+  title=#1,fonttitle=\kaishu,fontupper=\kaishu,
+  before upper={\setlength{\parindent}{2em}}
+}
+
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\vect}[1]{\symbfup{#1}}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\begin{document}
+
+\begin{center}
+  {\heiti\headingfont\zihao{1}\color{main} 概率论与数理统计笔记}
+\end{center}
+
+\begin{relationbox}
+\[
+  \boxed{\text{概率论}}
+  \Longleftrightarrow
+  \boxed{\text{数理统计}}
+\]
+\end{relationbox}
+
+\section{概率论}
+
+\subsection{\russiansans Колмогоров公理化概率论}
+
+\subsubsection{样本空间$\varOmega$}
+
+\subsubsection{事件域$\FF$}
+
+独立事件
+
+$P(AB) = P(A)P(B)$
+$P(A|B) = P(A)$
+$P(A|B) = P(A|\bar{B})$
+
+\subsubsection{概率$P$}
+
+\begin{enumerate}
+  \item 定义
+
+  $P$是定义在事件域$\FF$上的映射，将事件映射为$[0,1]$内的实数，即$P: \FF \to [0, 1]$。
+
+  注意两边的等号，\textbf{0和1均可取到}！
+
+  $P=0$是不可能事件的\textbf{必要不充分条件}，即\textbf{概率为0的事件不一定是不可能事件}！
+
+同理，$P=1$是必然事件的\textbf{必要不充分条件}，即\textbf{概率为1的事件不一定是必然事件}！
+
+\begin{methodbox}[映射$P$的性质]
+  $P: \FF \to [0, 1]$并非单射，即不同的事件可能有相同的概率。
+  这警示我们，从事件推概率可以大胆，但从概率推事件必须谨慎。
+\end{methodbox}
+
+  \item 条件概率
+
+  即使全概率公式$P(AB) = P(A)P(B|A)$没有分母，\textbf{也要求$P(A)$非0}。
+\end{enumerate}
+\begin{table}[htbp]
+    \centering
+    \caption{事件与概率之间的推导关系}
+    \begin{tabular}{ccc}
+        \toprule
+        类型 & 命题 & 是否成立 \\
+        \midrule
+        \multicolumn{3}{l}{\textbf{从事件推概率}} \\
+        & $A=\varnothing\Rightarrow P(A)=0$ & 成立 \\
+        & $A=\Omega\Rightarrow P(A)=1$ & 成立 \\
+        & $A\subseteq B\Rightarrow P(A)\leq P(B)$ & 成立 \\
+        & $A\cap B=\varnothing\Rightarrow
+          P(A\cup B)=P(A)+P(B)$ & 成立 \\
+        \addlinespace
+        \multicolumn{3}{l}{\textbf{从概率推事件}} \\
+        & $P(A)=0\Rightarrow A=\varnothing$ & 不成立 \\
+        & $P(A)=1\Rightarrow A=\Omega$ & 不成立 \\
+        & $P(A)=P(B)\Rightarrow A=B$ & 不成立 \\
+        & $P(A)<P(B)\Rightarrow A\subseteq B$ & 不成立 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{常见概型}
+
+\subsubsection{古典概型}
+
+\subsubsection{几何概型}
+
+\section{随机变量$X$}
+
+随机变量是定义在样本空间上的函数$X(\omega),\, \omega \in \varOmega$，将样本点映射为实数。
+
+随机变量包括离散型随机变量、连续型随机变量等。
+
+\subsection{随机变量的分布}
+
+\subsubsection{概率分布函数$F(x)$}
+
+\begin{center}
+  \begin{tabularx}{0.92\textwidth}{>{\bfseries}p{2.3cm}X X}
+    \toprule
+    概念 & 一元随机变量$X$ & 多元随机变量$\vect X$ \\
+    \midrule
+    符号 & $F(x)$ & $F(\vect x)$ \\
+    单调性 & 单调不减 & 对$x,\, y$分别单调不减 \\
+    正则性 & $F(-\infty)=0,\,F(+\infty)=1$ & $F(-\infty,\cdots,-\infty)=0,\,F(+\infty,\cdots,+\infty)=1$ \\
+    右连续 & $\displaystyle \lim_{x\to x_0^+} F(x)=F(x_0)$ & 对每一个分量，$F(\vect x)$存在右极限，且等于$F(\vect x_0)$ \\
+    有界性 & $F(x) \in \left[ 0,\, 1 \right]$ & $F(\vect x) \in \left[ 0,\, 1 \right]$ \\
+    非负性 & 可由单调性给出 & $\Delta_{a_n}^{b_n} \cdots \Delta_{a_1}^{b_1}F(\vect x) \geq 0$ \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+此外，一维概率分布函数是右连续的，即$\displaystyle \lim_{x\to x_0^+} F(x)=F(x_0)$。
+
+\begin{methodbox}[【注意】]
+二元随机变量的联合分布函数$F(x,y)$还满足
+\[
+F(x, -\infty)=F(-\infty, y)=0
+\]
+但
+\[
+F(x, +\infty)=F_X(x),\, F(+\infty, y)=F_Y(y)
+\]
+故
+\[
+F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
+\]
+\end{methodbox}
+
+\subsubsection{分布律}
+
+\subsubsection{概率密度函数$f(x)$}
+
+\begin{center}
+  \begin{tabularx}{0.92\textwidth}{>{\bfseries}p{2.3cm}X X}
+    \toprule
+    概念 & 一元随机变量$X$ & 多元随机变量$\vect X$ \\
+    \midrule
+    概率密度函数 & $f(x)$ & $f(\vect x)$ \\
+    非负性 & $f(x) \geq 0$ & $f(\vect x) \geq 0$ \\
+    正则性 & $\displaystyle \int_{-\infty}^{+\infty} f(x)\dd x=1$ & $\displaystyle \int_{\RR^n} f(\vect x)\dd \vect x=1$ \\
+    ？& 可直接给出 & $\displaystyle f(\vect x) = \partial_{x_1,\,x_2\,\cdots,\,x_n}F(\vect x)$ \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+  \begin{methodbox}[独立性判定]
+    \begin{enumerate}
+      \item 一般判定
+    
+      \[
+      F(x, y) = F_X(x)F_Y(y)
+      \]
+
+      \item 离散型随机变量
+
+      \[
+      \forall x_i,y_j,\quad P(X=x_i,Y=y_j)=P(X=x_i)P(Y=y_j)
+      \]
+
+      \item 连续型随机变量
+      
+      \[
+      f(x, y) = f_x(x)
+      \]
+    \end{enumerate}
+  \end{methodbox}
+
+  \subsubsection{联合分布与边缘分布}
+  
+  \[
+  F_X(x) = F(x,\, \infty) = \int_{-\infty}^{+\infty} \dd x \int_{-\infty}^{x} f(x, y) \dd y
+  \]
+
+  \[
+  f_X(x) = \int_{-\infty}^{+\infty} f(x,y)\dd y
+  \]
+
+  \subsubsection{条件分布}
+  考虑到概率密度函数常常有大部分值为0，计算时通常不从负无穷积分到正无穷，
+  而是先画图求出积分域上下界，随后求积分。
+
+  
+
+  \[
+  f_{X|Y}(x|y) = \frac{f_{X,Y}(x,y)}{f_Y(y)}
+  \]
+
+
+\subsubsection{随机变量函数}
+  一般随机变量函数
+
+  \begin{enumerate}
+
+  \item 和函数$Z=X+Y$的分布
+  
+  \[
+  f(z) = f(x) \ast f(y)
+  \]
+
+  故有
+
+  \[
+  f(z) = \int_{-\infty}^{\infty} f(x)f(z-x)\dd x = \int_{-\infty}^{\infty} f(z-y)f(y)\dd y
+  \]
+
+  二项分布、Poisson分布、正态分布、$\Gamma$分布等分布均具有可加性，即：
+  \[
+  b(n_1,\,p)+b(n_2,\,p)=b(n_1+n_2,\,p)
+  \]
+  \[
+  \pi(\lambda_1)+\pi(\lambda_2)=\pi(\lambda_1+\lambda_2)
+  \]
+  \[
+  N(\mu_1,\sigma_1^2)+N(\mu_2,\sigma_2^2)=N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)
+  \]
+
+  \begin{methodbox}[正态分布线性组合]
+    正态函数线性组合仍然是正态分布，满足
+    \[
+    C_0+\sum_{i=1}^{n}C_i N_i(\mu_i,\sigma_i^2) \sim N\left(C_0+\sum_{i=1}^{n}C_i \mu_i,\,\sum_{i=1}^{n}C_i^2 \sigma_i^2\right)
+    \]
+  \end{methodbox}
+
+  \item $M=\max\left\{X,\,Y\right\}$
+  
+  \[
+  F_M(x)=\prod_{i=1}^{n}F_i(x)
+  \]
+  
+  特殊地，当$X_1,\,X_2,\,\cdots,\,X_n$相互独立且同分布时，有
+  
+  \[
+  F_M(x)=[F_X(x)]^n
+  \]
+
+  \item $N=\min\left\{X,\,Y\right\}$
+  
+  \[
+  1-F_N(x)=\prod_{i=1}^{n}[1-F_i(x)]
+  \]
+  
+  特殊地，当$X_1,\,X_2,\,\cdots,\,X_n$相互独立且同分布时，有
+  
+  \[
+  1-F_N(x)=[1-F_X(x)]^n
+  \]
+
+\end{enumerate}
+
+\begin{methodbox}[$\chi^2$分布]
+  形如$Y=\sum_{i=1}^{n}X_i^2,\,X_i\sim N(0,\,1)$的分布称为$\chi^2$分布，记为$Y\sim \chi^2(n)$。
+\end{methodbox}
+
+  \subsection{常见分布}
+
+\subsubsection{离散型分布}
+
+\begin{center}
+  \begin{tabularx}{0.92\textwidth}{
+    >{\centering\arraybackslash\bfseries}p{2.3cm}
+    >{\centering\arraybackslash}X c c
+  }
+    \toprule
+    \shortstack[c]{名称\\数学表示式} & 分布律 & 期望$E(X)$ & 方差$D(X)$ \\
+    \midrule
+    \shortstack[c]{两点分布\\$b(1,p)$}
+    & $\displaystyle P(X=1)=p,\ P(X=0)=1-p$ & $p$ & $p(1-p)$ \\
+
+    \shortstack[c]{二项分布\\$b(n,p)$}
+    & $\displaystyle P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$ & $np$ & $np(1-p)$ \\
+
+    \shortstack[c]{Poisson分布\\$\pi(\lambda)$}
+    & $\displaystyle P(X=k)=\dfrac{\lambda^k e^{-\lambda}}{k!}$ & $\lambda$ & $\lambda$ \\
+
+    \shortstack[c]{几何分布\\$\operatorname{Ge}(p)$}
+    & $\displaystyle P(X=k)=(1-p)^{k-1}p$ & $\dfrac{1}{p}$ & $\dfrac{1-p}{p^2}$ \\
+
+    \shortstack[c]{Pascal分布\\$\mathrm{NB}(r,p)$}
+    & $\displaystyle P(X=k)=\binom{k-1}{r-1}p^r(1-p)^{k-r}$
+    & $\dfrac{r}{p}$ & $\dfrac{r(1-p)}{p^2}$ \\
+
+    \shortstack[c]{超几何分布\\$H(N,M,n)$}
+    & $\displaystyle P(X=k)=\frac{\binom{M}{k}\binom{N-M}{n-k}}{\binom{N}{n}}$
+    & $\dfrac{nM}{N}$ & $\dfrac{nM(N-M)(N-n)}{N^2(N-1)}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+\subsubsection{连续型分布}
+
+\begin{center}
+  \begin{tabularx}{0.92\textwidth}{>{\bfseries}p{2.3cm}c c c c}
+    \toprule
+    \centering
+    名称 & 概率密度函数$f(x)$ & 累积概率函数$F(x)$ & 期望$E(X)$ & 方差$D(X)$ \\
+    \midrule
+    \shortstack[c]{均匀分布\\$U(a,b)$} & $\displaystyle f(x)=\frac{1}{b-a},\ x\in\left[a,\,b\right]$ & $F(x)=\dfrac{x-a}{b-a}$ & $E(X)=\dfrac{a+b}{2}$ & $\dfrac{(b-a)^2}{12}$ \\
+    \shortstack[c]{指数分布\\$\operatorname{Exp}(\theta)$} & $\displaystyle f(x)=\dfrac{1}{\theta} \ee^{-\frac{1}{\theta} x},\ x>0$ & $F(x)=1-\ee^{-\frac{1}{\theta} x}$ & $E(X)=\theta$ & $\theta^2$ \\
+    \shortstack[c]{正态分布\\$N(\mu,\sigma^2)$} & $\displaystyle f(x)=\frac{1}{\sigma \sqrt{2 \uppi}} \ee^{-\frac{(x-\mu)^2}{2 \sigma^2}}$ & $F(x)=P(X\leq x)$ & $E(X)=\mu$ & $\sigma^2$ \\
+    \shortstack[c]{标准正态\\$N(0,1)$} & $\displaystyle \varphi(x)=\frac{1}{\sqrt{2 \uppi}} \ee^{-\frac{x^2}{2}}$ & $\varPhi(x)=P(X\leq x)$ & $E(X)=0$ & $D(X)=1$ \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+\begin{methodbox}[Gauss积分公式]
+  \[
+  \int_{-\infty}^{+\infty} \ee^{-x^2}\dd x=\sqrt{\uppi}
+  \]
+  
+  对于一般函数$f(x)=\ee^{-ax^2+bx+c}$，有
+
+  \[
+  \int_{-\infty}^{+\infty} \ee^{-ax^2+bx+c}\dd x=\sqrt{\frac{\uppi}{a}}\ee^{\frac{b^2}{4a}+c}
+  \]
+\end{methodbox}
+
+\subsubsection{联合分布}
+
+\begin{center}
+  \begin{tabularx}{0.92\textwidth}{>{\bfseries}p{2.3cm}c c c c}
+    \toprule
+    \centering
+    名称 & 概率密度函数$f(\vect x)$ & 期望$E(\vect X)$ & 协方差矩阵$\vect C(\vect X)$ \\
+    \midrule
+    \shortstack[c]{2维均匀分布\\$U_G$} & & &\\
+    \shortstack[c]{$n$维正态分布\\$N_n(\vect\mu,\vect\varSigma)$} 
+    & $ \displaystyle f(\vect x)=(2\uppi)^{-\frac{n}{2}}|\vect \varSigma|^{-\frac{1}{2}} \operatorname{exp}\left[-\frac{1}{2}(\vect x- \vect \mu)^{\top}\vect \varSigma^{-1}(\vect x-\vect\mu)\right] $ 
+    & $\vect\mu$ & $\vect\varSigma$ \\
+    \shortstack[c]{$n$维标准正态\\$N_n(\vect 0,\vect I_n)$} 
+    & $ \displaystyle \varphi(\vect x)=(2\uppi)^{-\frac{n}{2}}\operatorname{exp}\left(-\frac{1}{2}\vect x^{\top}\vect x\right) $ 
+    & $\vect 0$ & $\vect I_n$ \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+其中$\vect\mu\in\RR^n$，$\vect\varSigma\in\RR^{n\times n}$为正定矩阵。
+
+注：二维均匀分布的边缘分布\textbf{不一定是均匀分布}，但二维正态分布的边缘分布仍然是正态分布。
+
+正态分布的充要条件是边缘变量的任意线性组合都服从一维正态分布。
+
+若$\vect Y = \vect A \vect X$，$X \sim N(\vect \mu,\vect \varSigma)$
+则$\vect Y \sim N(\vect A \vect \mu,\vect A\vect \varSigma \vect A^{\top})$
+
+\subsection{数字特征}
+
+\subsubsection{期望$E(X)$}
+
+\begin{enumerate}
+  \item 计算
+  
+  离散型
+
+  \[
+  E(X) = \sum x_k p_k
+  \]
+
+  连续型
+
+  \[
+  E(X) = \int_{-\infty}^{+\infty} x f(x)\dd x
+  \]
+
+  \item 函数$Y=g(\vect{X})$
+  
+  离散型
+
+  \[
+  E(Y) = \sum g(\vect x_k) p_k  
+  \]
+
+  连续型
+
+  \[
+  E(Y) = \int_{-\infty}^{+\infty} g(\vect x) f(\vect x)\dd \vect x
+  \]
+
+  \begin{methodbox}
+  两正交Gauss函数之和的包络服从Rayleigh分布，满足$E(X)=\sigma\sqrt{\dfrac{\uppi}{2}}$。
+  \end{methodbox}
+
+  \item 性质
+  \begin{enumerate}[label=(\arabic*)]
+    \item $E(C)=C$
+    
+    \item 线性
+    
+    \[
+    E\left(\sum_{i=1}^{n}a_i X_i\right)=\sum_{i=1}^{n}a_i E(X_i)
+    \]
+    
+    注：其线性\textbf{不依赖}于$X_1,\,X_2,\,\cdots,\,X_n$间的独立性。
+
+    \item 乘法性质
+    
+    若$X_1,\,X_2,\,\cdots,\,X_n$之间是独立的，则有
+
+    \[
+    E\left(\prod_{i=1}^{n}X_i\right)=\prod_{i=1}^{n}E(X_i)
+    \]
+
+    注：其\textbf{逆命题不成立}，即$E(XY)=E(X)E(Y)$不一定意味着$X$与$Y$独立。
+
+    \item Cauchy-Schwarz不等式
+    
+    \[
+    E[(XY)^2] \leq E(X^2)E(Y^2)
+    \]
+  \end{enumerate}
+\end{enumerate}
+
+\subsubsection{方差$D(X)$}
+
+\begin{enumerate}
+  \item 定义
+  
+  \[
+  D(X) = E\left[(X-E(X))^2\right]
+  \]
+
+  \begin{methodbox}[标准差$\sigma(X)$]
+    为使度量单位相同，定义标准差（协方差）为
+    
+    \[
+    \sigma(X) = \sqrt{D(X)}
+    \]
+  \end{methodbox}
+
+  对于离散型，有
+  \[
+  D(X) = \sum \left[x_k - E(X)\right]^2 p_k
+  \]
+
+  对于连续型，有
+  \[
+  D(X) = \int_{-\infty}^{+\infty} [x - E(X)]^2 f(x)\dd x
+  \]
+
+  \item 计算公式
+  
+  \[
+  D(X) = E(X^2) - [E(X)]^2
+  \]
+
+  \begin{methodbox}[引申公式]
+    \[
+    E(X^2) \geq [E(X)]^2
+    \]
+
+    故，若$E(X^2)=0$，则$E(X)=0$。
+  \end{methodbox}
+
+  \item 性质
+  \begin{enumerate}[label=(\arabic*)]
+    \item $D(C)=0$
+  
+    这是充要条件。
+
+    \item $D(CX)=C^2 D(X)$
+    
+    \item $D(X \pm Y)$ = $D(X) + D(Y)$
+    
+    \[
+    D\left(\sum_{i=1}^{n}a_i X_i\right)=\sum_{i=1}^{n}a_i^2 D(X_i)
+    \]
+
+    注：$X+Y$与$X-Y$的\textbf{方差相同}。
+    \item 若$C \ne E(X)$，则$D(X) < E[(X - C)^2]$
+  \end{enumerate}
+
+  \item \russianserif Чебышёв不等式
+  
+  对于任意$\varepsilon>0$，有
+
+  \[
+  P(|X - E(X)| \geq \varepsilon) \leq \frac{D(X)}{\varepsilon^2}
+  \]
+
+  \textbf{{\russiansans Чебышёв}不等式是目前估计概率唯一方法！}
+\end{enumerate}
+
+\subsubsection{协方差Cov}
+
+\begin{enumerate}
+  \item 定义
+
+  \[
+  \operatorname{Cov}(X,Y) = E[(X-E(X)- E(Y))]
+  \]
+
+  \item 重要计算公式
+  \[
+  \operatorname{Cov}(X,Y) = E(XY) - E(X)E(Y)
+  \]
+  \[
+  \operatorname{Cov}(X, Y) = \frac{1}{2} (D(X+Y) - D(X) - D(Y))
+  \]
+
+  \item 性质
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\operatorname{Cov}(X,X) = D(X)$
+    \item $\operatorname{Cov}(X,C) = 0$
+    \item $\operatorname{Cov}(Y,X) = \operatorname{Cov}(X,Y)$
+    \item $\operatorname{Cov}(aX,bY) = ab \operatorname{Cov}(X,Y)$
+    \item $\operatorname{Cov}(X+Y,Z) = \operatorname{Cov}(X,Z) + \operatorname{Cov}(Y,Z)$
+  \end{enumerate}
+
+  \item 意义
+  
+  $X\text{和}Y\text{独立} \Longrightarrow \Cov (X, Y)=0$，其逆命题不成立
+
+  \item 相关性
+  
+  若$\Cov (X, Y)>0$，则$X$与$Y$正相关；
+  
+  若$\Cov (X, Y)<0$，则$X$与$Y$负相关；
+  
+  若$\Cov (X, Y)=0$，则$X$与$Y$不相关。
+\end{enumerate}
+
+\subsubsection{相关系数\texorpdfstring{$\rho$}{rho}}
+\begin{enumerate}
+  \item 定义 
+
+  作数据标准化
+  \[
+  X^{\ast} = \frac{X-\vect E(X)}{\sigma (X)}
+  \]
+
+  使得$E(X^{\ast})=0$，$D(X^{\ast})=1$，定义相关系数为
+
+  \[
+  \rho_{XY} = \Cov(X^{\ast}, Y^{\ast}) = \frac{\Cov(X, Y)}{\sigma(X)\sigma(Y)}
+  \]
+  
+  \item 性质
+  \begin{enumerate}[label=(\arabic*)]
+    \item $|\rho_{XY}| \leq 1$
+    \item $|\rho_{XY}|=1$当且仅当$X$与$Y$线性相关。
+    \item $|\rho_{XY}|=0$当且仅当$X$与$Y$不线性相关。
+  \end{enumerate}
+
+  但二维正态随机变量$(X,Y)$的不相关与独立等价。
+\end{enumerate}
+
+\subsubsection{矩和特征函数}
+\begin{enumerate}
+  \item 
+
+1阶原点矩是期望，1阶中心矩是0，2阶中心矩是方差，2阶混合中心矩是协方差。
+
+高阶矩存在，低阶矩必存在。
+\end{enumerate}
+
+\subsubsection{协方差矩阵\texorpdfstring{$\boldsymbol{C}$}{C}}
+
+\begin{enumerate}
+  
+  \item 定义
+  
+  \[
+      \boldsymbol{C}
+    =\begin{pmatrix}
+        D(X_1) & \cdots & \operatorname{Cov}(X_1,X_n)\\
+        \vdots & \ddots & \vdots\\
+        \operatorname{Cov}(X_n,X_1) & \cdots & D(X_n)
+    \end{pmatrix}.
+  \]
+
+  \item 性质
+
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\vect C$的对角线元素是对应随机变量的方差。
+    \item $\vect C$是半正定矩阵。
+    \item $\vect C$是对称矩阵。
+  \end{enumerate}
+
+\end{enumerate}
+
+\section{极限定理}
+
+\subsection{概率论收敛}
+
+\subsubsection{依概率收敛}
+
+\[
+\lim_{n\to\infty} P\left\{\left|Y_n - Y\right| \geq \varepsilon\right\} = 0
+\]
+
+\subsubsection{几乎处处收敛}
+
+\subsubsection{依分布收敛}
+
+若$\forall x \in F(x)$，有$\displaystyle\lim_{n \to \infty} F_n(x) = F(x)$，
+则称$X_n$依分布收敛于$X$，记为$X_n \rightarrow X$。
+
+\subsection{大数定律}
+
+\begin{enumerate}
+  \item Bernoulli大数定律
+  
+  \[
+  \lim_{n\to\infty} P\left\{\left|\frac{n_A}{n} - p\right| \geq \varepsilon\right\} = 0
+  \]
+
+  这表明当$n$足够大时，频率稳定于概率，即$n\to\infty,\quad\dfrac{n_A}{n}\to p$。
+
+  \item {\russianserif Чебышёв}大数定律
+  
+  条件：1. 独立 2. $\mu$、$\sigma^2$ 3. 方差一致上界
+
+  \[
+  \lim_{n\to\infty} P\left\{\left|\frac{1}{n}\sum_{i=1}^{n}X_i - \mu\right| \geq \varepsilon\right\} = 0
+  \]
+
+  常见反例：$nX_n$的方差无一致上界。
+
+  这表明当$n$足够大时，均值稳定于期望，
+  即$n\to\infty,\quad X \to \mu$。
+
+  \item 弱大数定律
+  
+  又称大数定律、{\russianserif Хинчин}大数定律。
+
+  条件：1. 独立 2. $\mu$ 3. 同分布
+
+  \[
+  \lim_{n\to\infty} P\left\{\left|\frac{1}{n}\sum_{i=1}^{n}X_i - \mu\right| \geq \varepsilon\right\} = 0
+  \]
+  
+  \item 强大数定律
+  
+  \[
+  \lim_{n\to\infty} P\left\{\left|\frac{1}{n}\sum_{i=1}^{n}X_i - \mu\right| = 0\right\} = 1
+  \]
+\end{enumerate}
+
+\begin{methodbox}
+  大数定律的本质就是用不同的方式来描述同一个结论：当$n$足够大时，均值稳定于期望。
+\end{methodbox}
+
+\begin{methodbox}[Monte Carlo方法]
+  Monte Carlo方法是利用计算机模拟随机事件的发生过程，进而求解概率问题的一种数值计算方法。
+  
+\end{methodbox}
+
+\subsection{中心极限定理}
+
+\subsubsection{Lindeberg–Levy中心极限定理（独立同分布中心极限定理）}
+
+条件：独立、同分布
+
+设标准化随机变量为$S_n = \dfrac{\displaystyle\sum_{i=1}^{n}X_i - n\mu}{\sqrt{n}\sigma}$
+
+\[
+\lim_{n \to \infty} P\left\{S_n \leq x\right\} = \varPhi(x)
+\]
+
+\subsubsection{De Moivre–Laplace中心极限定理}
+
+条件：独立、同分布、二项分布
+
+\[
+\lim_{n\to\infty}
+P\left(
+\frac{X_n-np}{\sqrt{np(1-p)}}\leq x
+\right)
+=\varPhi(x)
+\]
+
+\subsubsection{\russiansans{Ляпунов}中心极限定理}
+
+记$\mu_k=E(X_k)$，$\sigma_k^2=D(X_k)$并令$\displaystyle B_n^2=\sum_{k=1}^{n}\sigma_k^2$。
+若满足\russianserif{Ляпунов}条件
+
+\[
+\exists\delta>0, \quad\text{使得}
+\lim_{n\to\infty}
+\frac{1}{B_n^{2+\delta}}
+\sum_{k=1}^{n}
+E\left[|X_k-\mu_k|^{2+\delta}\right]
+=0
+\]
+
+则
+
+\[
+\frac{\displaystyle\sum_{k=1}^{n}(X_k-\mu_k)}
+{B_n}
+\xrightarrow{W}N(0,1)
+\]
+
+即标准化后的随机变量之和依分布收敛于标准正态分布。
+
+\section{数理统计}
+
+\subsection{样本与抽样分布}
+
+总体、个体、样本、样本观测值（样本值）、样本容量。
+
+\begin{methodbox}[样本与样本观测值区别]
+  样本$X_1,\,X_2,\,\cdots,\,X_n$是随机变量，
+  样本观测值$x_1,\,x_2,\,\cdots,\,x_n$是数值。
+\end{methodbox}
+
+\subsubsection{样本联合分布}
+
+离散型随机变量有
+\[
+P\left\{X_1=x_1,\,X_2=x_2,\,\cdots,\,X_n=x_n\right\} = \prod_{i=1}^{n}P\left\{X_i=x_i\right\}
+\]
+
+连续型随机变量有
+\[
+f(x_1, x_2, \cdots, x_n) = \prod_{i=1}^{n}f(x_i)
+\]
+
+\subsection{统计量}
+
+注：\textbf{统计量都是随机变量}。
+
+\subsubsection{样本均值$\bar{X}$}
+
+\[
+\bar{X} = \frac{1}{n}\sum_{i=1}^{n}X_i
+\]
+
+期望与方差特征：
+
+\[
+E(\bar{X})=\mu, \quad D(\bar{X})=\frac{\sigma^2}{n}
+\]
+
+\subsubsection{样本方差$S^2$}
+
+\[
+S^2 = \frac{1}{n-1}\sum_{i=1}^{n}(X_i-\bar{X})^2
+\]
+
+期望特征：
+
+\[
+E(S^2) = \sigma^2
+\]
+
+\subsubsection{样本标准差$S$}
+
+\[
+S = \sqrt{S^2} = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\bar{X})^2}
+\]
+
+\subsubsection{样本$k$阶原点矩$A_k$}
+
+\[
+A_k = \frac{1}{n}\sum_{i=1}^{n}X_i^k
+\]
+
+\subsubsection{样本$k$阶中心矩$B_k$}
+
+\[
+B_k = \frac{1}{n}\sum_{i=1}^{n}(X_i-\bar{X})^k
+\]
+
+\subsection{抽样分布}
+
+\subsubsection{\texorpdfstring{$\chi^2$}{chi^2}分布}
+
+\[
+f(x) =
+\left\{\begin{aligned}
+&\frac{x^{\frac{n}{2}-1} \ee^{-\frac{x}{2}}}{2^{\frac{n}{2}}\Gamma\left(\frac{n}{2}\right)} ,\quad x>0
+&0,\quad x\leq 0
+\end{aligned}\right.
+\]
+
+\textbf{性质}
+
+\begin{enumerate}
+  \item 可加性 $X_1+X_2 \sim \chi^2(n_1+n_2)$
+  \item 数字特征 $E(X)=n$，$D(X)=2n$
+  \item 不关于$y$轴对称
+\end{enumerate}
+
+\subsubsection{\texorpdfstring{$t$}{t}分布}
+
+又称学生分布。
+
+设 $X \sim N(0,1)$，$Y \sim \chi^2(n)$，且 $X$ 与 $Y$ 独立，则
+
+\[
+t = \frac{X}{\sqrt{\dfrac{Y}{n}}} \sim t(n)
+\]
+
+关于$y$轴对称。
+
+\subsubsection{$F$分布}
+
+设 $U \sim \chi^2(d_1)$，$V \sim \chi^2(d_2)$，且 $U$ 与 $V$ 独立，则有
+
+\[
+F = \frac{\dfrac{U}{d_1}}{\dfrac{V}{d_2}} \sim F(d_1,d_2)
+\]
+
+若$F \sim F(d_1,d_2)$，则$\dfrac{1}{F} \sim F(d_2,d_1)$。
+
+\subsection{分位点}
+
+\begin{enumerate}
+  \item 定义
+  
+  上分位点
+
+  下分位点
+\end{enumerate}
+
+\end{document}

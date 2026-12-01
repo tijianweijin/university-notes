@@ -241,3 +241,172 @@ T DeleteNode(DulNode<T>* p) {
 }
 
 // 静态链表是由一位结构数组实现的，将数组的下标作为指针使用，数组元素的结构体中包含数据域和指针域。静态链表的特点是空间利用率高，但插入和删除操作较为复杂。
+
+// 栈
+
+const int STACKSIZE = 100;
+template <class T>
+class SeqStack {
+public:
+    SeqStack() : top(-1) {};
+    bool Empty();
+    T GetTop();
+    void Push(T x);
+    T Pop();
+private:
+    T data[STACKSIZE];
+    int top;
+};
+
+template <class T>
+bool SeqStack<T>::Empty() {
+    return top == -1;
+}
+
+template <class T>
+T SeqStack<T>::GetTop() {
+    if (Empty()) throw std::out_of_range("Stack is empty");
+    return data[top];
+}
+
+template <class T>
+void SeqStack<T>::Push(T x) {
+    if (top == STACKSIZE - 1) throw std::out_of_range("Stack overflow");
+    data[++top] = x;
+}
+
+template <class T>
+T SeqStack<T>::Pop() {
+    if (Empty()) throw std::out_of_range("Stack is empty");
+    return data[top--];
+}
+
+// 共享栈的溢出条件
+top1 + 1 == top2 // 上溢条件
+top1 = -1 // 下溢条件1
+top2 = STACKSIZE // 下溢条件2
+
+// 链栈
+
+template <class T>
+class LinkStack {
+public:
+    LinkStack(): top(nullptr), length(0) {};
+    int Empty();
+    T GetTop();
+    void Push(T x);
+    T Pop();
+    ~LinkStack();
+private:
+    Node<T>* top;
+    int length;
+};
+
+template <class T>
+int LinkStack<T>::Empty() {
+    return top == nullptr;
+}
+
+template <class T>
+T LinkStack<T>::GetTop() {
+    if (Empty()) throw std::out_of_range("Stack is empty");
+    return top->data;
+}
+
+template <class T>
+void LinkStack<T>::Push(T x) {
+    Node<T>* p = new Node<T>;
+    p->data = x;
+    p->next = top;
+    top = p;
+    length++; 
+}
+
+template <class T>
+T LinkStack<T>::Pop() {
+    if (Empty()) throw std::out_of_range("Stack is empty");
+    Node<T>* p = top;
+    T x = p->data;
+    top = top->next;
+    delete p;
+    length--;
+    return x;
+}
+// 循环队列
+
+const int QUEUESIZE = 100;
+template <class T>
+class CirQueue {
+public:
+    CirQueue():front(0), rear(0) {};
+    bool Empty();
+    T GetFront();
+    void EnQueue(T x);
+    T DeQueue();
+private:
+    T data[QUEUESIZE];
+    int front, rear;
+};
+
+template <class T>
+bool CirQueue<T>::Empty() {
+    return front == rear;
+}
+
+template <class T>
+T CirQueue<T>::GetFront() {
+    if (Empty()) throw std::out_of_range("Queue is empty");
+    return data[(front+1) % QUEUESIZE];
+}
+
+template <class T>
+void CirQueue<T>::EnQueue(T x) {
+    if ((rear + 1) % QUEUESIZE == front) throw std::out_of_range("Queue overflow");
+    rear = (rear+1) % QUEUESIZE;
+    data[rear] = x;
+}
+
+template <class T>
+T CirQueue<T>::DeQueue() {
+    if (Empty()) throw std::out_of_range("Queue is empty");
+    front = (front+1) % QUEUESIZE;
+    return data[front];
+}
+
+// 如果没有length
+template <class T>
+int CirQueue<T>::GetLength() {
+    return (rear-front+QUEUESIZE)%QUEUESIZE;
+    // 注意：%是取余操作而非取模，需要保证前操作数为正才能得到正确结果
+    // 所以必须+QUEUESIZE再取余
+}
+
+// 链队列
+template <class T>
+class LinkQueue {
+public:
+    LinkQueue(): front(nullptr), rear(nullptr) {};
+    bool Empty();
+    T GetFront();
+    void EnQueue(T x);
+    T DeQueue();
+    ~LinkQueue();
+private:
+    Node<T>* front, *rear;
+};
+
+template <class T>
+bool LinkQueue<T>::Empty() {
+    return front == nullptr;
+}
+
+template <class T>
+T LinkQueue<T>::GetFront() {
+    if (Empty()) throw std::out_of_range("Queue is empty");
+    return front->data;
+}
+
+template <class T>
+void LinkQueue<T>::EnQueue(T x) {
+
+}
