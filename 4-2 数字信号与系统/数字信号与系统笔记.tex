@@ -143,8 +143,10 @@
 \newcommand{\Res}{\operatorname{Res}}
 \newcommand{\dfs}{\operatorname{DFS}}
 \newcommand{\dft}{\operatorname{DFT}}
+\newcommand{\fft}{\operatorname{FFT}}
 \newcommand{\idfs}{\operatorname{IDFS}}
 \newcommand{\idft}{\operatorname{IDFT}}
+\newcommand{\ifft}{\operatorname{IFFT}}
 
 
 \begin{document}
@@ -830,7 +832,7 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\symup{\pi}}^{\symup{
 \subsubsection{快速Fourier变换（Fast Fourier Transform，FFT）}
 
 \begin{enumerate}
-  \item 基2时间抽选法
+  \item 基2时间抽选法（DIT-FFT）
   
   要求$N=2^r,\,r \in \ZZ$
 
@@ -847,7 +849,9 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\symup{\pi}}^{\symup{
   \]
   
   矩阵表示：$\vect X[k] = \vect F_N^{(N)}\dots \vect F_N^{(4)}\vect F_N^{(2)} \vect P_N \vect x[n]$，
-  其中$P_N$为换位矩阵，$F_N^{(2^r)}$为$2^r$点DFT变换矩阵。
+  
+  其中$P_N$为换位矩阵，$F_N^{(2^r)}$为$2^r$点DIT变换矩阵。
+  FFT将矩阵$\vect W_N$变换为了数个稀疏矩阵的积，从而减少了计算量。
 
   \indent 一次抽选法结果是将$N$点DFT为两个$\dfrac{N}{2}$点DFT和一级蝶形复合。
 
@@ -911,10 +915,58 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\symup{\pi}}^{\symup{
   };
 \end{tikzpicture}
 \end{center}
-  \item 基2频率抽选法
+
+  \item 基2频率抽选法（DIF-FFT）
   
   将输入$x[n]$按照前后对半分开，输出$X[k]$逐项分解为偶数点子序列与奇数点子序列。
+
+  要求$N=2^r,\,r \in \ZZ$
+
+  \textbf{第一步}：蝶形复合。
+  \[
+  \left\{\begin{aligned}
+  x_1[n] &= x[n] + x\left[n+\dfrac{N}{2}\right], \quad n=0,1,\ldots,\frac{N}{2}-1\\
+  x_2[n] &= \left(x[n] - x\left[n+\dfrac{N}{2}\right]\right)W_N^{k}, \quad n=0,1,\ldots,\frac{N}{2}-1
+  \end{aligned}\right.
+  \]
+
+  \textbf{第二步}：奇偶分别作$\dfrac{N}{2}$点DFT变换。
+
+  记偶数项为$X_1[k]$，奇数项为$X_2[k]$。
+
+  矩阵表示：$\vect X[k] = \vect P_N \vect F_N^{(2)} \vect F_N^{(4)} \dots \vect F_N^{(N)} \vect x[n]$，
+  其中$P_N$为换位矩阵，$F_N^{(2^r)}$为$2^r$点DIT变换矩阵。
+
+\begin{methodbox}
+  \textbf{时间抽选法和频率抽选法信号流图互为转置}，即两信号流图
+\begin{itemize}
+  \item 时频序列互换，序号不变；
+  \item 信号流方向反向。
+\end{itemize}
+\end{methodbox}
+
+  \item 共轭法作FFT
+  
+  \[
+  x^\ast[n] = \idft\left\{X[k]\right\} = \frac{1}{N}\dft\left\{X^\ast[k]\right\}
+  \]
+
+  同理，
+  \[
+  x^\ast[n] = \ifft\left\{X[k]\right\} = \frac{1}{N}\fft\left\{X^\ast[k]\right\}
+  \]
 \end{enumerate}
+
+\begin{methodbox}[提高FFT计算效率的技巧]
+  \begin{enumerate}
+    \item 将两个实序列分别作为复序列的实部与虚部，
+    FFT后根据共轭对称性反求出两个实序列的DFT。
+
+    \item 用N点FFT计算2N点DFT，把$x[n]$按奇偶分开，将实部与虚部
+    运用性质1整合成复序列，然后再计算，可以节省一半以上的时间。
+  \end{enumerate}
+  
+\end{methodbox}
 
 \section{系统分析}
 

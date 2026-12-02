@@ -118,7 +118,73 @@
 
 \subsubsection{样本空间$\varOmega$}
 
+样本空间记为$\varOmega$，样本空间的元素称为样本点，用$\omega$表示。
+
 \subsubsection{事件域$\FF$}
+
+事件域$\FF$是样本空间$\varOmega$的子集所组成的集合，即$\FF \subset 2^\varOmega$。事件域中的元素称为事件，用$A, B, C, \ldots$表示。
+
+\begin{enumerate}
+  \item 事件关系
+  
+  \begin{itemize}
+    \item 包含：$A \subset B$
+    \item 相等：$A=B \iff A \subseteq B$且$B \subseteq A$
+    \item 互斥/互不相容：$AB = \varnothing$
+    \item 对立：$AB = \varnothing$且$A+B = \varOmega$
+  \end{itemize}
+
+  \item 事件运算
+  
+  \begin{itemize}
+    \item 和：$A \cup B$或$A + B$
+    \item 积：$A \cap B$或$AB$
+    \item 差：$A \setminus B$或$A - B$
+    \item 逆：$A^{C}$或$\bar{A}$
+  \end{itemize}
+
+  \item 事件运算法则
+  
+  \begin{itemize}
+    \item 交换律
+    \[
+    A+B=B+A,\qquad AB=BA
+    \]
+
+    \item 结合律
+    \[
+    \begin{aligned}
+    A+(B+ C)&=(A+ B)+C=A+B+C\\
+    A(BC)&=(AB)C=ABC
+    \end{aligned}
+    \]
+
+    \item 分配律
+    \[
+    \begin{aligned}
+    A+(B C)&=(A+ B)(A+ C)\\
+    A(B+ C)&=(AB)+(AC)=AB+ AC
+    \end{aligned}
+    \]
+
+    \item 对偶律
+    \[
+    \begin{aligned}
+    \overline{A B}&=\overline A+\overline B\\
+    \overline{A+ B}&=\overline A\overline B
+    \end{aligned}
+    \]
+
+    \item 逆与差
+    \[
+    \begin{aligned}
+    \overline A&=\varOmega-A,\qquad \overline{\overline A}=A\\
+    \overline A+ A&=\varOmega,\qquad \overline A A=\varnothing\\
+    A-B&=A\overline B=A-AB
+    \end{aligned}
+    \]
+\end{itemize}
+\end{enumerate}
 
 独立事件
 
@@ -416,24 +482,24 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
     名称 & 概率密度函数$f(\vect x)$ & 期望$E(\vect X)$ & 协方差矩阵$\vect C(\vect X)$ \\
     \midrule
     \shortstack[c]{2维均匀分布\\$U_G$} & & &\\
-    \shortstack[c]{$n$维正态分布\\$N_n(\vect\mu,\vect\varSigma)$} 
-    & $ \displaystyle f(\vect x)=(2\symup{\pi})^{-\frac{n}{2}}|\vect \varSigma|^{-\frac{1}{2}} \operatorname{exp}\left[-\frac{1}{2}(\vect x- \vect \mu)^{\top}\vect \varSigma^{-1}(\vect x-\vect\mu)\right] $ 
-    & $\vect\mu$ & $\vect\varSigma$ \\
+    \shortstack[c]{$n$维正态分布\\$N_n(\vect\mu,\vect\Sigma)$} 
+    & $ \displaystyle f(\vect x)=(2\symup{\pi})^{-\frac{n}{2}}|\vect \Sigma|^{-\frac{1}{2}} \operatorname{exp}\left[-\frac{1}{2}(\vect x- \vect \mu)^{\mathsf{T}}\vect \Sigma^{-1}(\vect x-\vect\mu)\right] $ 
+    & $\vect\mu$ & $\vect\Sigma$ \\
     \shortstack[c]{$n$维标准正态\\$N_n(\symbfup{0},\vect I_n)$} 
-    & $ \displaystyle \varphi(\vect x)=(2\symup{\pi})^{-\frac{n}{2}}\operatorname{exp}\left(-\frac{1}{2}\vect x^{\top}\vect x\right) $ 
+    & $ \displaystyle \varphi(\vect x)=(2\symup{\pi})^{-\frac{n}{2}}\operatorname{exp}\left(-\frac{1}{2}\vect x^{\mathsf{T}}\vect x\right) $ 
     & $\symbfup{0}$ & $\vect I_n$ \\
     \bottomrule
   \end{tabularx}
 \end{center}
 
-其中$\vect\mu\in\RR^n$，$\vect\varSigma\in\RR^{n\times n}$为正定矩阵。
+其中$\vect\mu\in\RR^n$，$\vect\Sigma\in\RR^{n\times n}$为正定矩阵。
 
 注：二维均匀分布的边缘分布\textbf{不一定是均匀分布}，但二维正态分布的边缘分布仍然是正态分布。
 
 正态分布的充要条件是边缘变量的任意线性组合都服从一维正态分布。
 
-若$\vect Y = \vect A \vect X$，$X \sim N(\vect \mu,\vect \varSigma)$
-则$\vect Y \sim N(\vect A \vect \mu,\vect A\vect \varSigma \vect A^{\top})$
+若$\vect Y = \vect A \vect X$，$\vect X \sim N(\vect \mu,\vect \Sigma)$
+则$\vect Y \sim N(\vect A \vect \mu,\vect A\vect \Sigma \vect A^{\mathsf{T}})$
 
 \subsection{数字特征}
 
@@ -453,6 +519,9 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
   \[
   E(X) = \int_{-\infty}^{+\infty} x f(x)\dd x
   \]
+
+  注：只有\textbf{级数$xP(X=x)$绝对收敛}的随机变量才有期望，否则期望不存在。
+  经典反例为Cauchy分布。
 
   \item 函数$Y=g(\vect{X})$
   
@@ -510,6 +579,10 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
   \[
   D(X) = E\left[(X-E(X))^2\right]
   \]
+
+  注：与期望相同，只有\textbf{级数$(x-E(X))^2P(X=x)$绝对收敛}的随机变量才有方差，否则方差不存在。
+  由此也可知，方差存在则期望必然存在，但期望存在则方差不一定存在。
+  不存在方差的典型分布有Cauchy分布。
 
   \begin{methodbox}[标准差$\sigma(X)$]
     为使度量单位相同，定义标准差（协方差）为
@@ -578,7 +651,7 @@ F(x, +\infty) \ne 0 \,\text{且}\, F(+\infty, y) \ne 0
   \item 定义
 
   \[
-  \operatorname{Cov}(X,Y) = E[(X-E(X)- E(Y))]
+  \operatorname{Cov}(X,Y) = E[(X-E(X))(Y-E(Y))]
   \]
 
   \item 重要计算公式
@@ -761,7 +834,7 @@ P\left(
 =\varPhi(x)
 \]
 
-\subsubsection{{Ляпунов}中心极限定理}
+\subsubsection{Ляпунов中心极限定理}
 
 记$\mu_k=E(X_k)$，$\sigma_k^2=D(X_k)$并令$\displaystyle B_n^2=\sum_{k=1}^{n}\sigma_k^2$。
 若满足{Ляпунов}条件

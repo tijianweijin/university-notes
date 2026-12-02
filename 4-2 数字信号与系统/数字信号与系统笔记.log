@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.5.16)  2 DEC 2026 10:56
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.5.16)  2 DEC 2026 11:26
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1463,26 +1463,26 @@ Package hyperref Info: Option `colorlinks' set `true' on input line 92.
  (./数字信号与系统笔记.aux)
 \openout1 = `数字信号与系统笔记.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 150.
-LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -1519,7 +1519,7 @@ LaTeX Font Info:    ... okay on input line 150.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 \c@lstlisting=\count396
-Package hyperref Info: Link coloring ON on input line 150.
+Package hyperref Info: Link coloring ON on input line 152.
 (./数字信号与系统笔记.out) (./数字信号与系统笔记.out)
 \@outlinefile=\write4
 \openout4 = `数字信号与系统笔记.out'.
@@ -1584,79 +1584,79 @@ Package fontspec Info:
 (fontspec)             <->"KaiTi/OT:script=hani;language=dflt;"
 
 LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 12.04628pt on input line 159.
+(Font)              scaled to size 12.04628pt on input line 161.
 LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 8.4324pt on input line 159.
+(Font)              scaled to size 8.4324pt on input line 161.
 LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 6.02315pt on input line 159.
+(Font)              scaled to size 6.02315pt on input line 161.
 LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 12.0437pt on input line 159.
+(Font)              scaled to size 12.0437pt on input line 161.
 LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 8.43059pt on input line 159.
+(Font)              scaled to size 8.43059pt on input line 161.
 LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 6.02185pt on input line 159.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 159.
+(Font)              scaled to size 6.02185pt on input line 161.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 161.
 (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 159.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 161.
  (c:/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Font shape `TU/SourceHanSerifSC-Regular.otf(0)/m/sl' in size <12.045> not available
-(Font)              Font shape `TU/SourceHanSerifSC-Regular.otf(0)/m/it' tried instead on input line 208.
+(Font)              Font shape `TU/SourceHanSerifSC-Regular.otf(0)/m/it' tried instead on input line 210.
  [1
 
 ] [2] [3] [4] [5]
-Overfull \hbox (18.02751pt too wide) in paragraph at lines 518--519
+Overfull \hbox (18.02751pt too wide) in paragraph at lines 520--521
  [] 
  []
 
 [6]
-Underfull \hbox (badness 10000) in alignment at lines 586--586
+Underfull \hbox (badness 10000) in alignment at lines 588--588
 [][][] 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 634--634
+Underfull \hbox (badness 10000) in paragraph at lines 636--636
 []|\TU/SourceHanSerifSC-Regular.otf(0)/b/n/12.045 复 频 域 微
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 634--634
+Underfull \hbox (badness 10000) in paragraph at lines 636--636
 []|\TU/SourceHanSerifSC-Regular.otf(0)/b/n/12.045 复 频 域 卷
  []
 
 [7] [8] [9] [10]
 LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 10.54048pt on input line 884.
+(Font)              scaled to size 10.54048pt on input line 888.
 LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 884.
+(Font)              scaled to size 7.00075pt on input line 888.
 LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 884.
+(Font)              scaled to size 5.00053pt on input line 888.
 LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 10.53824pt on input line 884.
+(Font)              scaled to size 10.53824pt on input line 888.
 LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 884.
+(Font)              scaled to size 6.99925pt on input line 888.
 LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 884.
+(Font)              scaled to size 4.99947pt on input line 888.
  [11] [12]
-Underfull \hbox (badness 10000) in paragraph at lines 964--964
+Underfull \hbox (badness 10000) in paragraph at lines 1016--1016
 []|\TU/SourceHanSerifSC-Regular.otf(0)/b/n/12.045 标 量 乘 法
  []
 
-[13]
-Underfull \hbox (badness 10000) in paragraph at lines 1039--1039
+[13] [14]
+Underfull \hbox (badness 10000) in paragraph at lines 1091--1091
 []|$[][] []\OML/cmm/m/it/12.045 
 [] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1039--1039
+Underfull \hbox (badness 10000) in paragraph at lines 1091--1091
 []|\TU/SourceHanSerifSC-Regular.otf(0)/b/n/12.045 复 频 域 分
  []
 
-[14] [15] [16] [17] [18] [19] (./数字信号与系统笔记.aux)
+[15] [16] [17] [18] [19] [20] (./数字信号与系统笔记.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2022/08/05>
@@ -1665,12 +1665,12 @@ Package rerunfilecheck Info: File `数字信号与系统笔记.out' has not chan
 (rerunfilecheck)             Checksum: 1D1F4FDD8B5B3D36599001238E36CAC7;5719.
  ) 
 Here is how much of TeX's memory you used:
- 39359 strings out of 468168
- 879826 string characters out of 5436524
- 1491957 words of memory out of 5000000
- 67378 multiletter control sequences out of 15000+600000
+ 39363 strings out of 468168
+ 879865 string characters out of 5436524
+ 1499241 words of memory out of 5000000
+ 67382 multiletter control sequences out of 15000+600000
  637445 words of font info for 158 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  116i,17n,121p,450b,1173s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 数字信号与系统笔记.pdf (19 pages).
+Output written on 数字信号与系统笔记.pdf (20 pages).
