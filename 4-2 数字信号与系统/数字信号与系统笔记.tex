@@ -1,6 +1,6 @@
-\documentclass[UTF8,fontset=fandol,zihao=5]{ctexart}
+\documentclass[UTF8,a4paper,zihao=-4,linespread=1.2]{ctexart}
 
-\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[left=20mm,right=20mm,top=25mm,bottom=30mm]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{booktabs,tabularx,array}
 \usepackage{xcolor}
@@ -9,15 +9,13 @@
 \usepackage{indentfirst}
 \usepackage{hyperref}
 \usepackage{float}
-
 \usepackage{tikz}
 \usepackage{diagbox}
-
 \usepackage{fontspec}
 \usepackage[bold-style=literal]{unicode-math}
 
 \setmainfont{NewCM10-Regular}
-\setsansfont{NewCMSans10-Regular}
+\setsansfont{NewCMSans10-Book}
 \setmonofont{NewCMMono10-Regular}
 \setmathfont[StylisticSet=2]{NewCMMath-Regular.otf}
 \setCJKmainfont[BoldFont=SourceHanSerifSC-Bold.otf,ItalicFont=FandolKai-Regular.otf]{SourceHanSerifSC-Regular.otf}
@@ -104,13 +102,13 @@
 \DeclareRobustCommand{\headingfont}{\sffamily}
 
 \ctexset{
-  section={format=\centering\heiti\headingfont\zihao{3}\color{main},
+  section={format=\centering\heiti\headingfont\fontsize{19pt}{23pt}\color{main},
             name={第,章},number=\chinese{section},aftername=\quad,
             beforeskip=0.9em,afterskip=0.5em},
-  subsection={format=\heiti\headingfont\zihao{5}\color{main},
+  subsection={format=\heiti\headingfont\zihao{-4}\color{main},
               name={,、},number=\chinese{subsection},aftername=,
               beforeskip=0.6em,afterskip=0.22em},
-  subsubsection={format=\heiti\headingfont\zihao{5}\color{main},
+  subsubsection={format=\heiti\headingfont\zihao{-4}\color{main},
                   number={（\chinese{subsubsection}）},aftername=,
                   beforeskip=0.55em,afterskip=0.15em}
 }
@@ -140,6 +138,7 @@
 \newcommand{\RRe}{\operatorname{Re}}
 \newcommand{\IIm}{\operatorname{Im}}
 \newcommand{\dtft}{\operatorname{DTFT}}
+\newcommand{\idtft}{\operatorname{IDTFT}}
 \newcommand{\zf}{\mathcal{Z}}
 \newcommand{\Res}{\operatorname{Res}}
 \newcommand{\dfs}{\operatorname{DFS}}
@@ -151,7 +150,7 @@
 \begin{document}
 
 \begin{center}
-  {\heiti\headingfont\bfseries\zihao{1}\color{main} 数字信号与系统笔记}\\[0.6em]
+  {\heiti\headingfont\bfseries\fontsize{31pt}{38pt}\color{main} 数字信号与系统笔记}\\[0.6em]
   {\kaishu 榆枋下}
 \end{center}
 
@@ -842,11 +841,14 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\symup{\pi}}^{\symup{
   \textbf{第二步}：蝶形复合。
   \[
   \left\{\begin{aligned}
-  X[k] &= X_1[k] + W_N^k X_2[k], \quad k=0,1,\cdots,\frac{N}{2}-1\\
+  X[k] &= X_1[k] + W_N^k X_2[k], \quad k=0,1,\ldots,\frac{N}{2}-1\\
   X\left[k+\frac{N}{2}\right] &= X_1[k] - W_N^k X_2[k], \quad k=0,1,\cdots,\frac{N}{2}-1
   \end{aligned}\right.
   \]
   
+  矩阵表示：$\vect X[k] = \vect F_N^{(N)}\dots \vect F_N^{(4)}\vect F_N^{(2)} \vect P_N \vect x[n]$，
+  其中$P_N$为换位矩阵，$F_N^{(2^r)}$为$2^r$点DFT变换矩阵。
+
   \indent 一次抽选法结果是将$N$点DFT为两个$\dfrac{N}{2}$点DFT和一级蝶形复合。
 
   \indent 分别对两个$\dfrac{N}{2}$点DFT进行抽选，得到四个$\dfrac{N}{4}$点DFT和两级蝶形复合，可以如此迭代下去。
@@ -857,7 +859,8 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\symup{\pi}}^{\symup{
   \indent 其乘法次数为$m_\mathrm{F} = \dfrac{N}{2}\log_2 N$，
   加法次数为$a_\mathrm{F} = N\log_2 N$。
 
-  \centering\textbf{蝶形图}
+\begin{center}
+\textbf{蝶形图}
 
   \begin{tikzpicture}[x=1cm,y=.80cm,text=ink]
   \node[font=\bfseries\large] at (5.4,1.55)
@@ -907,8 +910,10 @@ x[n] = \FF^{-1} \left\{ X(e^{\jj\omega}) \right\} = \int_{-\symup{\pi}}^{\symup{
     \(W_8=e^{-2\pi\mathrm{i}/8}\)
   };
 \end{tikzpicture}
-
+\end{center}
   \item 基2频率抽选法
+  
+  将输入$x[n]$按照前后对半分开，输出$X[k]$逐项分解为偶数点子序列与奇数点子序列。
 \end{enumerate}
 
 \section{系统分析}
@@ -982,7 +987,7 @@ y(t) = x(t) \ast h(t)
 
   \item 时变系统与时不变系统
   
-  时不变系统的运行规则不会随时间推移发生改变，亦即映射$\mathcal{T} : x(t) \mapsto y(t)$不是$t$的函数。
+  时不变系统的运行规则不会随时间推移发生改变，亦即映射$\mathcal{T} \colon x(t) \mapsto y(t)$不是$t$的函数。
 
   \begin{methodbox}[时不变系统的判定]
     \[\mathcal{T}\left\{x(t-t_0)\right\} = y(t-t_0)\]
