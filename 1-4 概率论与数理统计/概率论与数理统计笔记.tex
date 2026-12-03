@@ -140,7 +140,7 @@
     \item 和：$A \cup B$或$A + B$
     \item 积：$A \cap B$或$AB$
     \item 差：$A \setminus B$或$A - B$
-    \item 逆：$A^{C}$或$\bar{A}$
+    \item 逆：$A^{C}$或$\overline{A}$
   \end{itemize}
 
   \item 事件运算法则
@@ -153,26 +153,17 @@
 
     \item 结合律
     \[
-    \begin{aligned}
-    A+(B+ C)&=(A+ B)+C=A+B+C\\
-    A(BC)&=(AB)C=ABC
-    \end{aligned}
+    A+(B+ C)=(A+ B)+C=A+B+C,\qquad A(BC)=(AB)C=ABC
     \]
 
     \item 分配律
     \[
-    \begin{aligned}
-    A+(B C)&=(A+ B)(A+ C)\\
-    A(B+ C)&=(AB)+(AC)=AB+ AC
-    \end{aligned}
+    A+(B C)=(A+ B)(A+ C),\qquad A(B+ C)=AB+AC
     \]
 
     \item 对偶律
     \[
-    \begin{aligned}
-    \overline{A B}&=\overline A+\overline B\\
-    \overline{A+ B}&=\overline A\overline B
-    \end{aligned}
+    \overline{A B}=\overline A+\overline B,\qquad \overline{A+ B}=\overline A\overline B
     \]
 
     \item 逆与差
@@ -190,14 +181,40 @@
 
 $P(AB) = P(A)P(B)$
 $P(A|B) = P(A)$
-$P(A|B) = P(A|\bar{B})$
+$P(A|B) = P(A|\overline{B})$
+
+\begin{methodbox}
+  注意区分$\overline{AB}$和$\bar{A}\bar{B}$。
+\end{methodbox}
 
 \subsubsection{概率$P$}
 
 \begin{enumerate}
-  \item 定义
+  \item 公理化定义
 
-  $P$是定义在事件域$\FF$上的映射，将事件映射为$[0,1]$内的实数，即$P: \FF \to [0, 1]$。
+  $P$是定义在事件域$\FF$上的映射，将事件映射为$[0,1]$内的实数，即$P: \FF \to [0, 1]$
+  满足以下三个公理：
+
+  \begin{itemize}
+    \item 非负性：$P(A) \in [0,1]$。
+    \item 规范性：$P(\varOmega) = 1$。
+    \item 可列可加性：对于互不相容的事件序列$\{A_n\}_{n=1}^{\infty}$，有
+      $$
+      P\left(\bigcup_{i=1}^{\infty} A_i\right) = \sum_{i=1}^{\infty} P(A_i).
+      $$
+  \end{itemize}
+
+  \item 性质
+  \begin{itemize}
+    \item $P(\varnothing) = 0$
+    \item $P(\bar{A}) = 1 -P(A)$
+    \item 单调性：$B \subset A \Rightarrow P(A-B) = P(A) - P(B)$
+    \item 加法公式
+
+    \[
+    P(A+B)=P(A)+P(B)-P(AB)
+    \]
+  \end{itemize}
 
   注意两边的等号，\textbf{0和1均可取到}！
 
@@ -237,9 +254,38 @@ $P(A|B) = P(A|\bar{B})$
     \end{tabular}
 \end{table}
 
+\subsection{条件概率与独立}
+
+\subsection{条件概率}
+
+\begin{enumerate}
+  \item 条件概率
+  
+  \[
+  P(A\mid B) = \frac{P(AB)}{P(B)},\quad P(B) > 0
+  \]
+
+  \item 乘法公式
+  
+  \[
+  P(AB) = P(B)P(A\mid B),\quad P(B) > 0
+  \]
+
+\end{enumerate}
+
+\subsection{独立事件}
+
 \subsection{常见概型}
 
 \subsubsection{古典概型}
+
+特点：
+
+样本空间中的样本点只有有限个；
+
+每个基本事件发生的可能性相同.
+
+概率$P(A)=\dfrac{r}{n}$
 
 \subsubsection{几何概型}
 

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.5.16)  2 DEC 2026 21:43
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.5.16)  3 DEC 2026 10:47
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1586,209 +1586,211 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 123.
 
 LaTeX Font Info:    Font shape `TU/SourceHanSerifSC-Regular.otf(0)/m/sl' in size <10.53937> not available
-(Font)              Font shape `TU/SourceHanSerifSC-Regular.otf(0)/m/it' tried instead on input line 185.
+(Font)              Font shape `TU/SourceHanSerifSC-Regular.otf(0)/m/it' tried instead on input line 176.
 [1
 
 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 195.
+(hyperref)                removing `math shift' on input line 190.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 195.
-
-LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 16.0617pt on input line 246.
-LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 14.05399pt on input line 246.
-LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 16.05827pt on input line 246.
-LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 14.05098pt on input line 246.
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 246.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 246.
+(hyperref)                removing `math shift' on input line 190.
 
 [2]
+LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 16.0617pt on input line 292.
+LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(2)/m/n' will be
+(Font)              scaled to size 14.05399pt on input line 292.
+LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 16.05827pt on input line 292.
+LaTeX Font Info:    Font shape `TU/NewCMMath-Regular.otf(3)/m/n' will be
+(Font)              scaled to size 14.05098pt on input line 292.
+
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 254.
+(hyperref)                removing `math shift' on input line 292.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 254.
+(hyperref)                removing `math shift' on input line 292.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 268--268
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 300.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 300.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 314--314
 []|$[][][][][] [] [] [][][] []
  []
 
+[3]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 290.
+(hyperref)                removing `math shift' on input line 336.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 290.
+(hyperref)                removing `math shift' on input line 336.
 
-[3] [4]
-Underfull \hbox (badness 10000) in alignment at lines 461--461
+[4] [5]
+Underfull \hbox (badness 10000) in alignment at lines 507--507
 [][][][][] 
  []
 
-[5]
-Overfull \hbox (43.15948pt too wide) in alignment at lines 492--492
+[6]
+Overfull \hbox (43.15948pt too wide) in alignment at lines 538--538
 [][][][][]
  []
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 506.
+(hyperref)                removing `math shift' on input line 552.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 506.
+(hyperref)                removing `math shift' on input line 552.
 
-[6]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 574.
-
+[7]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 574.
-
-[7] [8]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 687.
+(hyperref)                removing `math shift' on input line 620.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 687.
+(hyperref)                removing `math shift' on input line 620.
 
-[9] [10] [11]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 888.
-
+[8] [9]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\bar' on input line 888.
+(hyperref)                removing `math shift' on input line 733.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 888.
+(hyperref)                removing `math shift' on input line 733.
+
+[10] [11] [12]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 934.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 900.
+(hyperref)                removing `\bar' on input line 934.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 900.
+(hyperref)                removing `math shift' on input line 934.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 900.
+(hyperref)                removing `math shift' on input line 946.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 912.
+(hyperref)                removing `superscript' on input line 946.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 912.
+(hyperref)                removing `math shift' on input line 946.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 918.
+(hyperref)                removing `math shift' on input line 958.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 918.
+(hyperref)                removing `math shift' on input line 958.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 918.
+(hyperref)                removing `math shift' on input line 964.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 918.
+(hyperref)                removing `math shift' on input line 964.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 918.
+(hyperref)                removing `math shift' on input line 964.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 924.
+(hyperref)                removing `subscript' on input line 964.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 924.
+(hyperref)                removing `math shift' on input line 964.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 924.
+(hyperref)                removing `math shift' on input line 970.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 924.
+(hyperref)                removing `math shift' on input line 970.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 924.
-
-[12]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 932.
+(hyperref)                removing `math shift' on input line 970.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 932.
+(hyperref)                removing `subscript' on input line 970.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 932.
+(hyperref)                removing `math shift' on input line 970.
+
+[13]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 978.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 950.
+(hyperref)                removing `superscript' on input line 978.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 950.
+(hyperref)                removing `math shift' on input line 978.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 962.
+(hyperref)                removing `math shift' on input line 996.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 962.
+(hyperref)                removing `math shift' on input line 996.
 
-[13] (./概率论与数理统计笔记.aux)
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1008.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1008.
+
+[14] (./概率论与数理统计笔记.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2022/08/05>
  ***********
 Package rerunfilecheck Info: File `概率论与数理统计笔记.out' has not changed.
-(rerunfilecheck)             Checksum: B852FD7387B969B429CCA55BF11095FB;5707.
+(rerunfilecheck)             Checksum: 70D45D61C5CF6D6B9937DE263D7B7A5C;6001.
  ) 
 Here is how much of TeX's memory you used:
- 39713 strings out of 468168
- 880656 string characters out of 5436524
- 1437431 words of memory out of 5000000
- 67758 multiletter control sequences out of 15000+600000
+ 39721 strings out of 468168
+ 880879 string characters out of 5436524
+ 1433431 words of memory out of 5000000
+ 67766 multiletter control sequences out of 15000+600000
  637045 words of font info for 143 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  116i,17n,121p,451b,2413s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 概率论与数理统计笔记.pdf (13 pages).
+Output written on 概率论与数理统计笔记.pdf (14 pages).
