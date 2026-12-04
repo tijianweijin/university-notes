@@ -408,5 +408,70 @@ T LinkQueue<T>::GetFront() {
 
 template <class T>
 void LinkQueue<T>::EnQueue(T x) {
+    Node<T>* p = new Node<T>;
+    p->data = x;
+    p->next = nullptr;
 
+    if (rear == nullptr) {
+        front = rear = p; // 注意：空队列是特殊情况，要单独讨论
+    } else {
+        rear->next = p;
+        rear = p;
+    }
+}
+
+template <class T>
+T LinkQueue<T>::DeQueue() {
+    if (Empty()) throw std::out_of_range("Queue is empty");
+    Node<T>* p =front;
+    x = p->data;
+    front = front->next;
+    if (front == nullptr) rear = nullptr; // 注意：空队列是特殊情况，要单独讨论
+    delete p;
+    return x;
+}
+
+template <class T>
+LinkQueue<T>::~LinkQueue() {
+    while (front != nullptr) {
+        Node<T>* p = front;
+        front = front->next;
+        delete p;
+    }
+    rear = nullptr;
+}
+
+// 写法二
+template <class T>
+LinkQueue<T>::~LinkQueue() {
+    while (front != NULL) {
+        rear = front->next;
+        delete front;
+        front = rear;
+    }
+}
+
+// 串
+const int STRSIZE = 100;
+class String {
+public:
+    String();
+    int StrLength();               
+    void StrAssign(const char* str); // C++风格输入字符串需要用const char*
+    int StrCmp(const char* str);
+    int StrIndex(const char* pattern);
+private:
+    char data[STRSIZE];
+    int length;
+}
+
+// 构造函数
+String::String(): data{}, length(0) {};
+
+int String::StrLength() {
+    return length;
+}
+
+void String::StrAssign(const char* str) {
+    
 }

@@ -97,9 +97,12 @@
 
 \newcommand{\ee}{\mathrm{e}}
 \newcommand{\ii}{\mathrm{i}}
-\newcommand{\dif}{\mathop{}\!\mathrm{d}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\dif}{\,\mathrm{d}}
 \newcommand{\s}{def}
 \newcommand{\EE}{\mathcal{E}}
+\newcommand{\uppi}{\symup{\pi}}
 
 \begin{document}
 \pagestyle{plain}
@@ -132,11 +135,11 @@
 \begin{center}
 \begin{tabularx}{0.98\textwidth}{>{\bfseries}p{1.5cm}X X X}
 \toprule
- & 自然坐标 & 直角坐标 & 极坐标 \\
+& 自然坐标 & 直角坐标 & 极坐标 \\
 \midrule
 位置 & \(s=f(t)\) & \(\vect r=x\vect i+y\vect j+z\vect k\) & \(\vect r=r\vect e_r\) \\
-速度 & \(\vect v=\dot s\vect e_t\) & \(\vect v=\dot x\vect i+\dot y\vect j+\dot z\vect k\) & \(\vect v=\dot r\vect e_r+r\dot\theta\vect e_\theta\) \\
-加速度 & \(\displaystyle\vect a=\dot v\vect e_t+\frac{v^2}{\rho}\vect e_n\) & \(\vect a=\ddot x\vect i+\ddot y\vect j+\ddot z\vect k\) & \(\displaystyle\vect a=(\ddot r-r\dot\theta^2)\vect e_r+(r\ddot\theta+2\dot r\dot\theta)\vect e_\theta\) \\
+速度 & \(\vect v=\dot s\vect e_\mathrm{t}\) & \(\vect v=\dot x\vect i+\dot y\vect j+\dot z\vect k\) & \(\vect v=\dot r\vect e_r+r\dot\theta\vect e_\theta\) \\
+加速度 & \(\displaystyle\vect a=\dot v\vect e_\mathrm{t}+\frac{v^2}{\rho}\vect e_\mathrm{n}\) & \(\vect a=\ddot x\vect i+\ddot y\vect j+\ddot z\vect k\) & \(\displaystyle\vect a=(\ddot r-r\dot\theta^2)\vect e_r+(r\ddot\theta+2\dot r\dot\theta)\vect e_\theta\) \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -1216,6 +1219,11 @@ $ \\
 定义光程差$\delta=\Delta\mathcal{L}$，
 由此可便宜计算相位差$\Delta\varphi=\dfrac{2\symup{\pi}}{\lambda}\delta$
 
+\begin{methodbox}[【技巧】光程差计算]
+  将原光路长为$l$的一段真空路径换为折射率为$n$的介质，
+  前后光程差为$\delta=(n-1)l$。
+\end{methodbox}
+
 \subsubsection{波动描述}
 
 光是电磁波。对于理想平面电磁波，有
@@ -1274,6 +1282,12 @@ I=\left<S\right>=\frac{1}{2}\varepsilon_0cE_0^2
 
 \subsection{Huygens-Fresnel原理}
 
+从同一波面上各点发出的次波是相干波，经过传播在空间某点相遇时的叠加是相干叠加。
+
+\[
+E = \int_S Fk(\varphi)\frac{\cos\left(\omega t-\dfrac{2\uppi r}{\lambda}\right)}{r}\dif S
+\]
+
 \subsection{干涉}
 
 \subsubsection{相干条件}
@@ -1299,15 +1313,25 @@ I=\left<S\right>=\frac{1}{2}\varepsilon_0cE_0^2
 I = \dfrac{1}{2}\varepsilon_0c|\tilde{E}|^2 = I_1 + I_2 + 2\sqrt{I_1}\sqrt{I_2}\cos \Delta \varphi
 \]
 
-当$\Delta \varphi = 2k\pi$，即$\delta = 2k\dfrac{\lambda_0}{2}$时，干涉为\textbf{相长干涉}，光强最大；
+当$\Delta \varphi = 2k\pi$，即
 
-当$\Delta \varphi = (2k+1)\pi$时，即$\delta = (2k+1)\dfrac{\lambda_0}{2}$时，干涉为\textbf{相消干涉}，光强最小。
+\[
+\delta = 2k\dfrac{\lambda_0}{2}
+\]
+
+时，干涉为\textbf{相长干涉}，光强最大；
+
+当$\Delta \varphi = (2k+1)\pi$时，即
+
+\[
+\delta = (2k+1)\dfrac{\lambda_0}{2}
+\]
+
+时，干涉为\textbf{相消干涉}，光强最小。
 
 以$\eta = \dfrac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}}$为清晰度量度。
 
 \subsubsection{分波阵面干涉}
-
-\subsubsection{分波阵面干涉实验}
 
 \begin{enumerate}
   \item Young干涉实验
@@ -1319,6 +1343,8 @@ I = \dfrac{1}{2}\varepsilon_0c|\tilde{E}|^2 = I_1 + I_2 + 2\sqrt{I_1}\sqrt{I_2}\
     \item 空间相干性：$b = \dfrac{B}{d} \lambda$，其中$b$为光源宽度，
     $B$为光源到狭缝距离。
   \end{enumerate}
+
+
 
   \item Lloyd干涉实验
   
@@ -1338,23 +1364,126 @@ I = \dfrac{1}{2}\varepsilon_0c|\tilde{E}|^2 = I_1 + I_2 + 2\sqrt{I_1}\sqrt{I_2}\
 \end{enumerate}
 
 \begin{methodbox}[半波损失]
-  光垂直入射或掠入射时，若光从光疏介质入射到光密介质，则反射时发生半波损失。
+  光垂直入射或掠入射时，若光从光疏介质入射到光密介质，反射时发生半波损失。
 \end{methodbox}
 
-\subsubsection{薄膜干涉——分振幅干涉}
+\subsubsection{分振幅干涉——薄膜干涉}
+
+薄膜干涉可以分为反射干涉和透射干涉。
+根据能量守恒定律，反射干涉增强处即透射干涉减弱处，反之同理。
 
 薄膜干涉的光程差为$\delta = 2nd\cos{\gamma} + \dfrac{\lambda_0}{2}$，
 若无半波损失则不需要加$\dfrac{\lambda_0}{2}$。
 
 \noindent\textbf{等厚干涉}
 
-\noindent\textbf{等倾干涉}\
+\begin{enumerate}
+  \item 劈尖干涉
+
+  \begin{enumerate}[label=(\arabic*)]
+    \item 垂直入射光程差$\delta = 2nd + \dfrac{\lambda_0}{2}$，
+    其中$d$为劈尖间距，若无半波损失则不需要加$\dfrac{\lambda_0}{2}$。
+    
+    \item 相邻明/暗条纹间距$\Delta x = \dfrac{\lambda}{2\sin\theta}$
+  \end{enumerate}
+
+  \item Newton环
+  
+  \begin{enumerate}[label=(\arabic*)]
+    \item 垂直入射光程差$\delta = 2nd + \dfrac{\lambda_0}{2}$。
+    
+    其中$r_k$为第$k$条暗环半径，$R$为凸透镜曲率半径，$d = \dfrac{r_k^2}{2R}$。
+    若无半波损失则不需要加$\dfrac{\lambda_0}{2}$。
+
+    \item 相邻明/暗条纹间距$\Delta x = \dfrac{\lambda}{2n\theta}$
+  \end{enumerate}
+
+\end{enumerate}
+
+\noindent\textbf{等倾干涉}
+  
+  等倾干涉的光程差和等厚干涉相同，故干涉条件也与等厚干涉相同。
+  由于相干光线平行，需要用薄透镜将其汇聚到光屏上，形成明暗圆环条纹。
+  
+  薄透镜具有等光程性，故不会改变光程差。
+
+  增透膜/增反膜
 
 \subsubsection{Michelson干涉仪}
+
+Michelson干涉仪的光程差为$\delta = 2\left|d_2 - d_1\right|$，
+
+\begin{enumerate}
+  \item 等厚干涉
+  
+  等厚干涉条纹向两镜交线方向凸，在交界处因两镜间距为近似为$0$，
+  可近似视作等厚干涉平行条纹。
+
+  \item 等倾干涉
+
+  等倾干涉条纹为明暗圆环条纹。
+  
+  注意：Michelson干涉仪的光程差为$\delta = 2\left|d_2 - d_1\right|$，
+  不要忘记\textbf{镜间距二倍}。
+\end{enumerate}
 
 \subsection{衍射}
 
 \subsubsection{Fraunhofer衍射}
+
+\begin{enumerate}
+  \item Fresnel半波带法
+  
+  \begin{enumerate}
+    \item 分布位置
+  \end{enumerate}
+
+  \item Fresnel积分法
+\end{enumerate}
+
+\subsubsection{光栅衍射}
+
+设透光部分为$a$，刻痕宽度为$b$，定义光栅常量为$d = a + b$。
+
+\begin{enumerate}
+  \item 光程差$\delta = d\sin\varphi$，其中$\varphi$为衍射角。
+  
+  \item 光栅方程
+  
+  \[
+  \delta = d\sin\varphi = \pm k\lambda,\quad k \in \NN
+  \]
+
+  \item 主极大（明条纹）
+    
+    当$\varphi = k\uppi$时，光屏上出现明条纹。$k=0$时称中央明条纹。
+
+    因为衍射角$\varphi$满足$\left|\varphi\right| \leq \dfrac{\uppi}{2}$，
+    所以主极大条纹的级数有限，为$k < \dfrac{d}{\lambda}$，
+    总共有$2\left\lfloor \dfrac{d}{\lambda} \right\rfloor+1$个主极大。
+
+  \item 极小（暗条纹）
+    
+    极小条件为
+
+    \[
+    N\delta = Nd\sin\varphi = \pm m\lambda,\quad m \in \NN\;\text{且}\; m \ne kN,\quad k \in \NN
+    \]
+
+    $N$个主极大间有$N-1$个极小，$N-1$个极小间又有$N-2$个次极大。
+    但次极大光强极小，与极小一起构成主极大间的暗背景。
+
+  \item 缺级
+  
+  当$k$为$\dfrac{d}{a}$的整数倍时，由于各狭缝均满足暗纹条件，
+  对应的主极大将消失，形成缺级。
+
+  \[
+  k = \frac{d}{a}k' = \frac{a+b}{a}k'
+  \]
+\end{enumerate}
+
+\subsubsection{衍射光谱}
 
 \section{量子力学基础}
 
